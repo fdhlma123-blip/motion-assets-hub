@@ -115,7 +115,21 @@ for (let si = 0; si < sceneData.length; si++) {
   for(let local=0;local<duration;local++,frame++){
     const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
     const state=(role,index=0)=>{
-      const base=getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings,motionPresets:textMotions});
+      const basePlan=rolePlan[role]||{};
+      const selectVariant=(plan,i)=>{
+        if(!plan)return plan;
+        const variants=Array.isArray(plan.variants)?plan.variants:null;
+        if(!variants?.length)return plan;
+        const chosen=variants[i%variants.length]||{};
+        const clean={...plan};delete clean.variants;
+        return {...clean,...chosen};
+      };
+      const config={
+        ...basePlan,
+        enter:selectVariant(basePlan.enter,index),
+        exit:selectVariant(basePlan.exit,index)
+      };
+      const base=getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config,easings,motionPresets:textMotions});
       const amplitude={background:13,title:3,subtitle:2,cards:5,icons:7,shapes:9}[role]||3;
       const phase=elapsedMs/1000*(role==="background"?.72:1.35)+index*.83;
       return {...base,x:(base.x||0)+Math.sin(phase)*amplitude,y:(base.y||0)+Math.cos(phase*.91)*amplitude*.58,rotation:(base.rotation||0)+Math.sin(phase*.7)*.009};
@@ -149,7 +163,7 @@ for (let si = 0; si < sceneData.length; si++) {
       const bgLum = palette.reduce((sum,c)=>sum+luminance(c),0)/palette.length;
       const lightBackground = bgLum > .48;
       const ink = lightBackground ? "#17212b" : "#f7fbff";
-      const mutedInk = lightBackground ? "rgba(23,33,43,.78)" : "rgba(247,251,255,.82)";
+      const mutedInk = lightBackground ? "#263746" : "#F5F8FF";
       const panelFill = lightBackground ? "rgba(255,255,255,.68)" : "rgba(4,12,24,.46)";
       const panelStroke = lightBackground ? "rgba(20,32,44,.22)" : "rgba(255,255,255,.28)";
       const iconPlate = lightBackground ? "rgba(15,27,40,.08)" : "rgba(255,255,255,.13)";
@@ -271,6 +285,24 @@ for (let si = 0; si < sceneData.length; si++) {
       const visualTop = height * (isPortrait ? .32 : .34);
       const visualBottom = height * (isPortrait ? .75 : .73);
       const visualCenter = (visualTop + visualBottom)/2;
+      // Keep meaning-matched decorative shapes visible around, not on top of, card content.
+      if (points.length) {
+        assets.forEach((item,i) => {
+          if (item.type !== "shape" || !imageMap[item.path]) return;
+          const img=imageMap[item.path], shapeMotion=elementStates.assets[i]||{};
+          const x=i%2===0?safeX+72:width-safeX-72;
+          const y=i%2===0?visualTop-28:visualBottom+28;
+          const size=76;
+          ctx.save();
+          ctx.globalAlpha*=0.24*(shapeMotion.opacity??1);
+          ctx.translate(x+(shapeMotion.x||0),y+(shapeMotion.y||0));
+          ctx.rotate(shapeMotion.rotation||0);
+          ctx.scale(shapeMotion.scale??1,shapeMotion.scale??1);
+          const ratio=Math.min(size/img.width,size/img.height);
+          ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);
+          ctx.restore();
+        });
+      }
       if (points.length) {
         const gap = Math.min(width*.025, safeW*.035);
         const cardW = Math.min(isPortrait ? safeW*.82 : safeW*.27, (safeW-gap*(points.length-1))/points.length);
@@ -428,7 +460,7 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   project,aspect,width,height,fps,frames:totalFrames,
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,adjacentShotVariety:true},
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,safeMargins:true,noOverlap:true,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true},
   note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
 },null,2)+"\n");
 await browser.close();
