@@ -109,7 +109,7 @@ jobs:
           }
           for (const file of catalog.files) if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
           console.log(`Catalog OK: ${catalog.files.length} unique paths`);
-          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/group-entrance.js"]) {
+          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js"]) {
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
             await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file,"utf8")).toString("base64")}`);
           }
@@ -135,6 +135,19 @@ jobs:
             const elements = [...(scene.points || []), ...(scene.assets || []), ...(scene.composition?.layers || [])];
             if (elements.some(item => item.motion || item.transition || item.background)) fail(`Element-level treatment found in scene ${scene.id}; treatments must be scene-scoped`);
           }
+          const roles = ["title","subtitle","cards","icons","shapes","background"];
+          for (const scene of loaded) {
+            if (!scene.elementMotion) fail(`Scene ${scene.id} is missing elementMotion`);
+            for (const role of roles) {
+              const plan = scene.elementMotion[role];
+              if (!plan?.enter?.type && !plan?.enter?.preset) fail(`Scene ${scene.id} missing independent ${role} entrance`);
+              if (!plan?.exit?.type) fail(`Scene ${scene.id} missing independent ${role} exit`);
+            }
+          }
+          for (let i=1;i<loaded.length;i++) for (const role of roles) {
+            const signature = p => JSON.stringify([p?.enter?.type||p?.enter?.preset,p?.exit?.type,p?.enter?.easing,p?.exit?.easing]);
+            if (signature(loaded[i-1].elementMotion[role]) === signature(loaded[i].elementMotion[role])) fail(`Adjacent scenes repeat ${role} motion combination`);
+          }
           for (let i=1;i<loaded.length;i++) for (const key of ["motion","transition","background"]) {
             const a=loaded[i-1][key]?.id||loaded[i-1][key], b=loaded[i][key]?.id||loaded[i][key];
             if (a && a===b) fail(`Adjacent scenes repeat ${key}: ${a}`);
@@ -153,7 +166,7 @@ jobs:
           test -s "videos/$PROJECT/out.mp4"
           test -s "videos/$PROJECT/contact-sheet.png"
           test -s "videos/$PROJECT/visual-qa.json"
-          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.sceneScopedMotion || !q.checks.sharedEntranceCurve || !q.checks.staggeredGroupEntrance) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
+          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.adjacentShotVariety) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
 
       - name: Upload MP4 artifact
