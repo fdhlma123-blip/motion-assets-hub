@@ -1,0 +1,82 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "text-size",
+      "frames": 145
+    },
+    {
+      "name": "text-size-reverse",
+      "frames": 145
+    },
+    {
+      "name": "text-size-strong",
+      "frames": 145
+    },
+    {
+      "name": "text-size-reverse-strong",
+      "frames": 145
+    },
+    {
+      "name": "focus-indicator",
+      "frames": 145
+    },
+    {
+      "name": "focus-indicator-reverse",
+      "frames": 145
+    },
+    {
+      "name": "focus-indicator-strong",
+      "frames": 145
+    },
+    {
+      "name": "focus-indicator-reverse-strong",
+      "frames": 145
+    },
+    {
+      "name": "reading-mode",
+      "frames": 145
+    },
+    {
+      "name": "reading-mode-reverse",
+      "frames": 145
+    },
+    {
+      "name": "reading-mode-strong",
+      "frames": 145
+    },
+    {
+      "name": "reading-mode-reverse-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.1999999999999993,
+  "gaps": {
+    "text-size legs / rule": 1.3000000000000007,
+    "text-size legs-solid / rule-solid": 1.2000000000000006,
+    "text-size bar / rule": 4.36055,
+    "text-size bar-solid / rule-solid": 4.26055,
+    "focus-indicator bracket-l / item-a": 1.301624051915181,
+    "focus-indicator bracket-l-solid / item-a-solid": 1.2016240519151808,
+    "focus-indicator bracket-l / item-b": 1.301624051915181,
+    "focus-indicator bracket-l-solid / item-b-solid": 1.2016240519151808,
+    "focus-indicator bracket-r / item-a": 1.3016240519151818,
+    "focus-indicator bracket-r-solid / item-a-solid": 1.2016240519151817,
+    "focus-indicator bracket-r / item-b": 1.3016240519151818,
+    "focus-indicator bracket-r-solid / item-b-solid": 1.2016240519151817,
+    "reading-mode title / page": 1.5,
+    "reading-mode l1 / page": 1.25028,
+    "reading-mode l2 / page": 1.25028,
+    "reading-mode l3 / page": 1.25028,
+    "reading-mode title / l1": 2.5,
+    "reading-mode l1 / l2": 2.5,
+    "reading-mode l2 / l3": 2.5
+  },
+  "checks": 22620,
+  "errors": [],
+  "exceptions": {
+    "high-contrast": "The half disk deliberately overlaps the ring. Both stay opaque; native checks require the other half to remain open.",
+    "accessibility": "Arm, torso and leg strokes meet as one figure.",
+    "wheelchair-access": "Seat/post and wheel band meet as the familiar wheelchair symbol."
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 76,
+  "nativeTransformNodes": 264,
+  "nativeTransformMaxCoordinateError": 0.000010000000003174137,
+  "checks": [
+    {
+      "name": "ai-agent",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "ai-agent-body"
+        },
+        {
+          "type": "rigid",
+          "part": "ai-agent-stalk"
+        },
+        {
+          "type": "rigid",
+          "part": "ai-agent-tip"
+        },
+        {
+          "type": "rigid",
+          "part": "ai-agent-lens"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "ai-agent-body"
+        },
+        {
+          "type": "rigid",
+          "part": "ai-agent-stalk"
+        },
+        {
+          "type": "rigid",
+          "part": "ai-agent-tip"
+        },
+        {
+          "type": "rigid",
+          "part": "ai-agent-lens"
+        }
+      ]
+    },
+    {
+      "name": "agent-team",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "agent-team-peerL"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-team-peerR"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-team-lead-frame"
+        }
+      ]
+    },
+    {
+      "name": "agent-team-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "agent-team-peerL"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-team-peerR"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-team-lead-frame"
+        }
+      ]
+    },
+    {
+      "name": "agent-workflow",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "agent-workflow-nodeA-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-workflow-nodeB-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-workflow-linkB"
+        },
+        {
+          "type": "rigid",
+          "part": "agent-workflow-packet"
+        }
+      ]
+    },
+    {
+      "name": "agent-workflow-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "agent-workflow-nodeA-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-workflow-nodeB-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "agent-workflow-linkB"
+        },
+        {
+          "type": "rigid",
+          "part": "agent-workflow-packet"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "agent-handoff-a-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "agent-handoff-b-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "agent-handoff-bead"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "agent-handoff-a-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "agent-handoff-b-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "agent-handoff-bead"
+        }
+      ]
+    },
+    {
+      "name": "approval-step",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "approval-step-beam"
+        },
+        {
+          "type": "rigid",
+          "part": "approval-step-token-frame"
+        }
+      ]
+    },
+    {
+      "name": "approval-step-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "approval-step-beam"
+        },
+        {
+          "type": "rigid",
+          "part": "approval-step-token-frame"
+        }
+      ]
+    },
+    {
+      "name": "guardrails",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "guardrails-lane-top"
+        },
+        {
+          "type": "rigid",
+          "part": "guardrails-disc-frame"
+        }
+      ]
+    },
+    {
+      "name": "guardrails-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "guardrails-lane-top"
+        },
+        {
+          "type": "rigid",
+          "part": "guardrails-disc-frame"
+        }
+      ]
+    },
+    {
+      "name": "model-router",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "model-router-hub-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "model-router-port-top"
+        },
+        {
+          "type": "rigid",
+          "part": "model-router-arm"
+        }
+      ]
+    },
+    {
+      "name": "model-router-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "model-router-hub-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "model-router-port-top"
+        },
+        {
+          "type": "rigid",
+          "part": "model-router-arm"
+        }
+      ]
+    },
+    {
+      "name": "model-training",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "model-training-bowl"
+        },
+        {
+          "type": "rigid",
+          "part": "model-training-ball"
+        }
+      ]
+    },
+    {
+      "name": "model-training-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "model-training-bowl"
+        },
+        {
+          "type": "rigid",
+          "part": "model-training-ball"
+        }
+      ]
+    },
+    {
+      "name": "fine-tune",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fine-tune-stem"
+        }
+      ]
+    },
+    {
+      "name": "fine-tune-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fine-tune-stem"
+        }
+      ]
+    },
+    {
+      "name": "inference",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "monotonic",
+          "part": "inference-in-mid",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "inference-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "monotonic",
+          "part": "inference-in-mid",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "local-model",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "local-model-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "local-model-core"
+        },
+        {
+          "type": "rigid",
+          "part": "local-model-pin-t1"
+        }
+      ]
+    },
+    {
+      "name": "local-model-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "local-model-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "local-model-core"
+        },
+        {
+          "type": "rigid",
+          "part": "local-model-pin-t1"
+        }
+      ]
+    },
+    {
+      "name": "model-deploy",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "model-deploy-model-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "model-deploy-dock"
+        }
+      ]
+    },
+    {
+      "name": "model-deploy-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "model-deploy-model-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "model-deploy-dock"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "usage-meter-dial"
+        },
+        {
+          "type": "fixed",
+          "part": "usage-meter-hub"
+        },
+        {
+          "type": "rigid",
+          "part": "usage-meter-needle"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "usage-meter-dial"
+        },
+        {
+          "type": "fixed",
+          "part": "usage-meter-hub"
+        },
+        {
+          "type": "rigid",
+          "part": "usage-meter-needle"
+        }
+      ]
+    },
+    {
+      "name": "ai-connection",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "ai-connection-node-a-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "ai-connection-node-b-frame"
+        }
+      ]
+    },
+    {
+      "name": "ai-connection-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "ai-connection-node-a-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "ai-connection-node-b-frame"
+        }
+      ]
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "tool-call",
+      "spec": "specs/tool-call.icon.json",
+      "specSha256": "ab51de8166f7c98fcc991a5da39fa646b58248658e584179af91b45c1415d7c8",
+      "actions": [
+        "tool-call",
+        "tool-call-reset",
+        "tool-call-strong",
+        "tool-call-reset-strong"
+      ]
+    },
+    {
+      "icon": "task-plan",
+      "spec": "specs/task-plan.icon.json",
+      "specSha256": "09c181cb4eaf3f2a6a5244821878f7d8a9a03821314adabc10cb4a2b3a595648",
+      "actions": [
+        "task-plan",
+        "task-plan-reset",
+        "task-plan-strong",
+        "task-plan-reset-strong"
+      ]
+    },
+    {
+      "icon": "model-evaluation",
+      "spec": "specs/model-evaluation.icon.json",
+      "specSha256": "5459268f39ce99c1d0dbe3e3641dfb3cbdc23ddf64a431c9eff1fb3df00770a4",
+      "actions": [
+        "model-evaluation",
+        "model-evaluation-strong"
+      ]
+    },
+    {
+      "icon": "confidence-score",
+      "spec": "specs/confidence-score.icon.json",
+      "specSha256": "ab60e03b6b9c6449688e7ae206a31db88b7c16cb9b0453cf22fb6c7746380293",
+      "actions": [
+        "confidence-score",
+        "confidence-score-reset",
+        "confidence-score-strong",
+        "confidence-score-reset-strong"
+      ]
+    },
+    {
+      "icon": "batch-inference",
+      "spec": "specs/batch-inference.icon.json",
+      "specSha256": "5288544edbd1b8b4ad239a9298566500144aea0cda6bcb35aef1899bfc2d98d1",
+      "actions": [
+        "batch-inference",
+        "batch-inference-reset",
+        "batch-inference-strong",
+        "batch-inference-reset-strong"
+      ]
+    },
+    {
+      "icon": "model-version",
+      "spec": "specs/model-version.icon.json",
+      "specSha256": "72e11ed436e0a646d78922d2be974cbddc1ee710d45e43dc3e48d164f5d54d33",
+      "actions": [
+        "model-version",
+        "model-version-reset",
+        "model-version-strong",
+        "model-version-reset-strong"
+      ]
+    }
+  ]
+}

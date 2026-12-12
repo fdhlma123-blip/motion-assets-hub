@@ -1,0 +1,414 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 60,
+  "nativeTransformNodes": 354,
+  "nativeTransformMaxCoordinateError": 0.000006000000002615025,
+  "checks": [
+    {
+      "name": "boolean-union",
+      "fixedParts": [
+        "boolean-union-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-union-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-union-strong",
+      "fixedParts": [
+        "boolean-union-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-union-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-subtract",
+      "fixedParts": [
+        "boolean-subtract-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-subtract-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-subtract-strong",
+      "fixedParts": [
+        "boolean-subtract-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-subtract-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-intersect",
+      "fixedParts": [
+        "boolean-intersect-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-intersect-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-intersect-strong",
+      "fixedParts": [
+        "boolean-intersect-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-intersect-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-exclude",
+      "fixedParts": [
+        "boolean-exclude-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-exclude-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "boolean-exclude-strong",
+      "fixedParts": [
+        "boolean-exclude-result-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "boolean-exclude-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "outline-stroke",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "outline-stroke-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "simplify-path",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "simplify-path-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "auto-layout",
+      "fixedParts": [
+        "auto-layout-container-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "auto-layout-container-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-layout-child-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-layout-child-1-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-layout-child-2-frame"
+        }
+      ]
+    },
+    {
+      "name": "auto-layout-strong",
+      "fixedParts": [
+        "auto-layout-container-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "auto-layout-container-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-layout-child-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-layout-child-1-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-layout-child-2-frame"
+        }
+      ]
+    },
+    {
+      "name": "detach-instance",
+      "fixedParts": [
+        "detach-instance-source-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "detach-instance-source-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "detach-instance-instance-frame"
+        }
+      ]
+    },
+    {
+      "name": "detach-instance-strong",
+      "fixedParts": [
+        "detach-instance-source-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "detach-instance-source-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "detach-instance-instance-frame"
+        }
+      ]
+    },
+    {
+      "name": "vectorize-image",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "vectorize-image-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "convert-to-curves",
+      "fixedParts": [
+        "convert-to-curves-letter"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "convert-to-curves-letter"
+        }
+      ]
+    },
+    {
+      "name": "convert-to-curves-strong",
+      "fixedParts": [
+        "convert-to-curves-letter"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "convert-to-curves-letter"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "offset-path",
+      "spec": "specs/offset-path.icon.json",
+      "specSha256": "e6ef729496c911c2082c68049776386b07e6265573c4383850285f9a1dbe1864",
+      "actions": [
+        "offset-path",
+        "offset-path-strong"
+      ]
+    },
+    {
+      "icon": "join-paths",
+      "spec": "specs/join-paths.icon.json",
+      "specSha256": "7b871a006cd99f9ba1e39e3ef7eb7f4962be0b6cb7e9bdae95f6b944ca254cea",
+      "actions": [
+        "join-paths",
+        "join-paths-reverse",
+        "join-paths-strong",
+        "join-paths-reverse-strong"
+      ]
+    },
+    {
+      "icon": "stroke-dash",
+      "spec": "specs/stroke-dash.icon.json",
+      "specSha256": "d765f9cb163064dac9ef214bc923f200d2f58fffe13ef6c5585ffa2d1a1b7fa9",
+      "actions": [
+        "stroke-dash",
+        "stroke-dash-strong"
+      ]
+    },
+    {
+      "icon": "component-instance",
+      "spec": "specs/component-instance.icon.json",
+      "specSha256": "fc92de3544b5ce8507acc7c7edf175fc6e4d48b6fca80d7ff05ab153da151d8c",
+      "actions": [
+        "component-instance",
+        "component-instance-strong"
+      ]
+    },
+    {
+      "icon": "pin-constraints",
+      "spec": "specs/pin-constraints.icon.json",
+      "specSha256": "44f8e6bed3bd8d51ff7fe0d57decabf877099a38e59114092abfb4d95f9096cf",
+      "actions": [
+        "pin-constraints",
+        "pin-constraints-strong"
+      ]
+    },
+    {
+      "icon": "artboard-frame",
+      "spec": "specs/artboard-frame.icon.json",
+      "specSha256": "21007faaf00eebea7fb1a593503d302ce1cc9f25d05828ad9ea1846b40228e93",
+      "actions": [
+        "artboard-frame",
+        "artboard-frame-strong"
+      ]
+    },
+    {
+      "icon": "export-slice",
+      "spec": "specs/export-slice.icon.json",
+      "specSha256": "bf3cbbe919a2208ce82f486309f30c960d83de4ac8c9c355ec741b9967ef93af",
+      "actions": [
+        "export-slice",
+        "export-slice-strong"
+      ]
+    },
+    {
+      "icon": "blend-steps",
+      "spec": "specs/blend-steps.icon.json",
+      "specSha256": "01d43fc714de6260a67424fa85f103bacaf219331809726b9a12786de1bcb37b",
+      "actions": [
+        "blend-steps",
+        "blend-steps-strong"
+      ]
+    },
+    {
+      "icon": "gradient-stops",
+      "spec": "specs/gradient-stops.icon.json",
+      "specSha256": "4006ca51c5dafddfe731b7b325e77f668852582f931c3335d026ef10ffea1f40",
+      "actions": [
+        "gradient-stops",
+        "gradient-stops-strong"
+      ]
+    },
+    {
+      "icon": "path-direction",
+      "spec": "specs/path-direction.icon.json",
+      "specSha256": "fb0b49deddb3a0ceb1be26b91bcfe0b1ceec5980074d5813bf55d0d19afedbb6",
+      "actions": [
+        "path-direction",
+        "path-direction-strong"
+      ]
+    }
+  ]
+}

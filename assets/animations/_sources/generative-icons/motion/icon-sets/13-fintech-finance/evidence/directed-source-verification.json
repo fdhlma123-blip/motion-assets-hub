@@ -1,0 +1,602 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 64,
+  "nativeTransformNodes": 244,
+  "nativeTransformMaxCoordinateError": 0.000009999999999621423,
+  "checks": [
+    {
+      "name": "bank-account",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "bank-account-ledger-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "bank-account-ledger-solid"
+        },
+        {
+          "type": "monotonic",
+          "part": "bank-account-balance",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "bank-account-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "bank-account-ledger-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "bank-account-ledger-solid"
+        },
+        {
+          "type": "monotonic",
+          "part": "bank-account-balance",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "currency-exchange",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "currency-exchange-coin-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "currency-exchange-channel-a-arc"
+        }
+      ]
+    },
+    {
+      "name": "currency-exchange-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "currency-exchange-coin-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "currency-exchange-channel-a-arc"
+        }
+      ]
+    },
+    {
+      "name": "savings",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "savings-jar-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "savings-jar-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "savings-coin-new"
+        }
+      ]
+    },
+    {
+      "name": "savings-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "savings-jar-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "savings-jar-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "savings-coin-new"
+        }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "withdraw-slot-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "withdraw-slot-solid"
+        }
+      ]
+    },
+    {
+      "name": "withdraw-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "withdraw-slot-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "withdraw-slot-solid"
+        }
+      ]
+    },
+    {
+      "name": "payment-terminal",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "payment-terminal-housing-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "payment-terminal-housing-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "payment-terminal-key-center"
+        }
+      ]
+    },
+    {
+      "name": "payment-terminal-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "payment-terminal-housing-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "payment-terminal-housing-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "payment-terminal-key-center"
+        }
+      ]
+    },
+    {
+      "name": "contactless-payment",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "contactless-payment-phone-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "contactless-payment-signal-2"
+        }
+      ]
+    },
+    {
+      "name": "contactless-payment-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "contactless-payment-phone-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "contactless-payment-signal-2"
+        }
+      ]
+    },
+    {
+      "name": "recurring-payment",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "recurring-payment-calendar-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "recurring-payment-clock-hand"
+        }
+      ]
+    },
+    {
+      "name": "recurring-payment-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "recurring-payment-calendar-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "recurring-payment-clock-hand"
+        }
+      ]
+    },
+    {
+      "name": "receipt",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "opaque",
+          "part": "receipt-paper-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "receipt-paper"
+        }
+      ]
+    },
+    {
+      "name": "receipt-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "opaque",
+          "part": "receipt-paper-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "receipt-paper"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "invoice-paper"
+        },
+        {
+          "type": "opaque",
+          "part": "invoice-paper-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "invoice-seal-frame"
+        }
+      ]
+    },
+    {
+      "name": "invoice-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "invoice-paper"
+        },
+        {
+          "type": "opaque",
+          "part": "invoice-paper-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "invoice-seal-frame"
+        }
+      ]
+    },
+    {
+      "name": "transaction-history",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "transaction-history-timeline"
+        },
+        {
+          "type": "rigid",
+          "part": "transaction-history-entry-2"
+        },
+        {
+          "type": "monotonic",
+          "part": "transaction-history-entry-2",
+          "measure": "y",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "transaction-history-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "transaction-history-timeline"
+        },
+        {
+          "type": "rigid",
+          "part": "transaction-history-entry-2"
+        },
+        {
+          "type": "monotonic",
+          "part": "transaction-history-entry-2",
+          "measure": "y",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "investment",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "investment-principal-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "investment-stem",
+          "measure": "height"
+        },
+        {
+          "type": "rigid",
+          "part": "investment-branch-left-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "investment-branch-right-frame"
+        }
+      ]
+    },
+    {
+      "name": "investment-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "investment-principal-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "investment-stem",
+          "measure": "height"
+        },
+        {
+          "type": "rigid",
+          "part": "investment-branch-left-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "investment-branch-right-frame"
+        }
+      ]
+    },
+    {
+      "name": "calculator",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "calculator-body-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "calculator-body-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "calculator-key-5"
+        }
+      ]
+    },
+    {
+      "name": "calculator-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "calculator-body-frame"
+        },
+        {
+          "type": "opaque",
+          "part": "calculator-body-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "calculator-key-5"
+        }
+      ]
+    },
+    {
+      "name": "vault",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "vault-door-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "vault-hub"
+        },
+        {
+          "type": "rigid",
+          "part": "vault-spoke-0"
+        }
+      ]
+    },
+    {
+      "name": "vault-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "vault-door-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "vault-hub"
+        },
+        {
+          "type": "rigid",
+          "part": "vault-spoke-0"
+        }
+      ]
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "bank",
+      "spec": "specs/bank.icon.json",
+      "specSha256": "b989d0a24f7a7f932da6809a2e0243c255368bd7ec536cd70e9dda969495236c",
+      "actions": [
+        "bank",
+        "bank-reset",
+        "bank-strong",
+        "bank-reset-strong"
+      ]
+    },
+    {
+      "icon": "bank-transfer",
+      "spec": "specs/bank-transfer.icon.json",
+      "specSha256": "2a09f49d4b4db448ef9888d975f7d8f90e3877370831678758e9c0ba714db82b",
+      "actions": [
+        "bank-transfer",
+        "bank-transfer-strong"
+      ]
+    },
+    {
+      "icon": "deposit",
+      "spec": "specs/deposit.icon.json",
+      "specSha256": "9932e907883217cfce9e64aa83e7ffbf12d35486e258b9938095bfbd1a71357a",
+      "actions": [
+        "deposit",
+        "deposit-reset",
+        "deposit-strong",
+        "deposit-reset-strong"
+      ]
+    },
+    {
+      "icon": "refund",
+      "spec": "specs/refund.icon.json",
+      "specSha256": "0c73994f27e0df5733058483222d9fe0ba0f3a60059994abe4f5d4ffe9e1b215",
+      "actions": [
+        "refund",
+        "refund-strong"
+      ]
+    },
+    {
+      "icon": "bill-payment",
+      "spec": "specs/bill-payment.icon.json",
+      "specSha256": "26c9589938009fdc25eb372b46d3bec66ee61791d5b4709225a3f37f227daed7",
+      "actions": [
+        "bill-payment",
+        "bill-payment-reset",
+        "bill-payment-strong",
+        "bill-payment-reset-strong"
+      ]
+    },
+    {
+      "icon": "budget",
+      "spec": "specs/budget.icon.json",
+      "specSha256": "84063ae98fa99714e70e51c80e73814ec3c9f8f279df8db3d6dc1ff6bb0793e8",
+      "actions": [
+        "budget",
+        "budget-strong"
+      ]
+    },
+    {
+      "icon": "portfolio",
+      "spec": "specs/portfolio.icon.json",
+      "specSha256": "e7aabc2d5cf949c5aeecf16692ae16a2a7964caf22aa827ef850f8ace9572e5a",
+      "actions": [
+        "portfolio",
+        "portfolio-strong"
+      ]
+    }
+  ]
+}

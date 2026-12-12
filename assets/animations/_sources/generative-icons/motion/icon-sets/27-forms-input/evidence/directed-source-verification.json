@@ -1,0 +1,696 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 74,
+  "nativeTransformNodes": 84,
+  "nativeTransformMaxCoordinateError": 0.000009999999999621423,
+  "checks": [
+    {
+      "name": "checkbox",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "checkbox-box-frame"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "checkbox-box-frame"
+        }
+      ]
+    },
+    {
+      "name": "radio-button",
+      "fixedParts": [
+        "radio-button-ring-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "radio-button-ring-frame"
+        }
+      ]
+    },
+    {
+      "name": "radio-button-strong",
+      "fixedParts": [
+        "radio-button-ring-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "radio-button-ring-frame"
+        }
+      ]
+    },
+    {
+      "name": "toggle-switch",
+      "fixedParts": [
+        "toggle-switch-track-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "toggle-switch-track-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "toggle-switch-knob"
+        }
+      ]
+    },
+    {
+      "name": "toggle-switch-strong",
+      "fixedParts": [
+        "toggle-switch-track-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "toggle-switch-track-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "toggle-switch-knob"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "fixedParts": [
+        "text-field-field-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "text-field-field-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "text-field-caret"
+        }
+      ]
+    },
+    {
+      "name": "text-field-strong",
+      "fixedParts": [
+        "text-field-field-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "text-field-field-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "text-field-caret"
+        }
+      ]
+    },
+    {
+      "name": "select-field",
+      "fixedParts": [
+        "select-field-field",
+        "select-field-value"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "select-field-field"
+        },
+        {
+          "type": "fixed",
+          "part": "select-field-value"
+        },
+        {
+          "type": "rigid",
+          "part": "select-field-panel"
+        },
+        {
+          "type": "rigid",
+          "part": "select-field-option"
+        }
+      ]
+    },
+    {
+      "name": "select-field-strong",
+      "fixedParts": [
+        "select-field-field",
+        "select-field-value"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "select-field-field"
+        },
+        {
+          "type": "fixed",
+          "part": "select-field-value"
+        },
+        {
+          "type": "rigid",
+          "part": "select-field-panel"
+        },
+        {
+          "type": "rigid",
+          "part": "select-field-option"
+        }
+      ]
+    },
+    {
+      "name": "multiple-choice",
+      "fixedParts": [
+        "multiple-choice-box-1",
+        "multiple-choice-check-1",
+        "multiple-choice-label-1",
+        "multiple-choice-label-2"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "multiple-choice-box-1"
+        },
+        {
+          "type": "fixed",
+          "part": "multiple-choice-check-1"
+        },
+        {
+          "type": "fixed",
+          "part": "multiple-choice-label-1"
+        },
+        {
+          "type": "fixed",
+          "part": "multiple-choice-label-2"
+        },
+        {
+          "type": "rigid",
+          "part": "multiple-choice-box-2"
+        }
+      ]
+    },
+    {
+      "name": "multiple-choice-strong",
+      "fixedParts": [
+        "multiple-choice-box-1",
+        "multiple-choice-check-1",
+        "multiple-choice-label-1",
+        "multiple-choice-label-2"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "multiple-choice-box-1"
+        },
+        {
+          "type": "fixed",
+          "part": "multiple-choice-check-1"
+        },
+        {
+          "type": "fixed",
+          "part": "multiple-choice-label-1"
+        },
+        {
+          "type": "fixed",
+          "part": "multiple-choice-label-2"
+        },
+        {
+          "type": "rigid",
+          "part": "multiple-choice-box-2"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "fixedParts": [
+        "signature-baseline"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "signature-baseline"
+        },
+        {
+          "type": "rigid",
+          "part": "signature-pen"
+        }
+      ]
+    },
+    {
+      "name": "signature-strong",
+      "fixedParts": [
+        "signature-baseline"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "signature-baseline"
+        },
+        {
+          "type": "rigid",
+          "part": "signature-pen"
+        }
+      ]
+    },
+    {
+      "name": "form-builder",
+      "fixedParts": [
+        "form-builder-sheet",
+        "form-builder-text-field",
+        "form-builder-radio",
+        "form-builder-radio-label"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "form-builder-sheet"
+        },
+        {
+          "type": "fixed",
+          "part": "form-builder-text-field"
+        },
+        {
+          "type": "fixed",
+          "part": "form-builder-radio"
+        },
+        {
+          "type": "fixed",
+          "part": "form-builder-radio-label"
+        }
+      ]
+    },
+    {
+      "name": "form-builder-strong",
+      "fixedParts": [
+        "form-builder-sheet",
+        "form-builder-text-field",
+        "form-builder-radio",
+        "form-builder-radio-label"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "form-builder-sheet"
+        },
+        {
+          "type": "fixed",
+          "part": "form-builder-text-field"
+        },
+        {
+          "type": "fixed",
+          "part": "form-builder-radio"
+        },
+        {
+          "type": "fixed",
+          "part": "form-builder-radio-label"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "fixedParts": [
+        "qr-code-finder-0",
+        "qr-code-finder-1",
+        "qr-code-finder-2",
+        "qr-code-finder-0-dot",
+        "qr-code-finder-1-dot",
+        "qr-code-finder-2-dot",
+        "qr-code-static-0",
+        "qr-code-static-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-0"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-1"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-2"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-0-dot"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-1-dot"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-2-dot"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-static-0"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-static-1"
+        },
+        {
+          "type": "rigid",
+          "part": "qr-code-module-0"
+        },
+        {
+          "type": "rigid",
+          "part": "qr-code-module-1"
+        }
+      ]
+    },
+    {
+      "name": "qr-code-strong",
+      "fixedParts": [
+        "qr-code-finder-0",
+        "qr-code-finder-1",
+        "qr-code-finder-2",
+        "qr-code-finder-0-dot",
+        "qr-code-finder-1-dot",
+        "qr-code-finder-2-dot",
+        "qr-code-static-0",
+        "qr-code-static-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-0"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-1"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-2"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-0-dot"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-1-dot"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-finder-2-dot"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-static-0"
+        },
+        {
+          "type": "fixed",
+          "part": "qr-code-static-1"
+        },
+        {
+          "type": "rigid",
+          "part": "qr-code-module-0"
+        },
+        {
+          "type": "rigid",
+          "part": "qr-code-module-1"
+        }
+      ]
+    },
+    {
+      "name": "barcode",
+      "fixedParts": [
+        "barcode-bar-0",
+        "barcode-bar-1",
+        "barcode-bar-2",
+        "barcode-bar-3",
+        "barcode-bar-4",
+        "barcode-bar-wide"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "barcode-bar-0"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-1"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-2"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-3"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-4"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-wide"
+        },
+        {
+          "type": "rigid",
+          "part": "barcode-laser"
+        }
+      ]
+    },
+    {
+      "name": "barcode-strong",
+      "fixedParts": [
+        "barcode-bar-0",
+        "barcode-bar-1",
+        "barcode-bar-2",
+        "barcode-bar-3",
+        "barcode-bar-4",
+        "barcode-bar-wide"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "barcode-bar-0"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-1"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-2"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-3"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-4"
+        },
+        {
+          "type": "fixed",
+          "part": "barcode-bar-wide"
+        },
+        {
+          "type": "rigid",
+          "part": "barcode-laser"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "number-field",
+      "spec": "specs/number-field.icon.json",
+      "specSha256": "8fd830735cdf91613289bcd1732b57d2e0686add81437ca6ee6603e08457adf9",
+      "actions": [
+        "number-field",
+        "number-field-reset",
+        "number-field-strong",
+        "number-field-reset-strong"
+      ]
+    },
+    {
+      "icon": "required-field",
+      "spec": "specs/required-field.icon.json",
+      "specSha256": "a373b2f72dbd4dbfb7ec6fbff0d0392e3c6dcbb54e26af804d8009fe94940b71",
+      "actions": [
+        "required-field",
+        "required-field-strong"
+      ]
+    },
+    {
+      "icon": "field-error",
+      "spec": "specs/field-error.icon.json",
+      "specSha256": "d6fa0a23e5fa4312c4705bfc24be133c6fd8e50fab07aa4f2efb18609bd682ec",
+      "actions": [
+        "field-error",
+        "field-error-strong"
+      ]
+    },
+    {
+      "icon": "password-strength",
+      "spec": "specs/password-strength.icon.json",
+      "specSha256": "33cfbf948e5e4d8f2320252f9e79f7cbf2f3f075c226159d95a58bd00bbb67f0",
+      "actions": [
+        "password-strength",
+        "password-strength-reverse",
+        "password-strength-strong",
+        "password-strength-reverse-strong"
+      ]
+    },
+    {
+      "icon": "range-slider",
+      "spec": "specs/range-slider.icon.json",
+      "specSha256": "8e5f0761c02ab7b50ec08671dce97e13908fb2c2871508cc8d53be17cf563110",
+      "actions": [
+        "range-slider",
+        "range-slider-reverse",
+        "range-slider-strong",
+        "range-slider-reverse-strong"
+      ]
+    },
+    {
+      "icon": "wheel-picker",
+      "spec": "specs/wheel-picker.icon.json",
+      "specSha256": "13e47a78def4397d6ee2374e74abbf442ea1d13820a05ededa75077595323885",
+      "actions": [
+        "wheel-picker",
+        "wheel-picker-reverse",
+        "wheel-picker-strong",
+        "wheel-picker-reverse-strong"
+      ]
+    },
+    {
+      "icon": "autofill",
+      "spec": "specs/autofill.icon.json",
+      "specSha256": "872a141b713618ab51be7aec2b925efe29b932d37539ff3bec40a9a10e9b4fb0",
+      "actions": [
+        "autofill",
+        "autofill-reverse",
+        "autofill-strong",
+        "autofill-reverse-strong"
+      ]
+    },
+    {
+      "icon": "text-area",
+      "spec": "specs/text-area.icon.json",
+      "specSha256": "673c7064599eca01cbe5c9d689a18b3a885d09ba0bd9d2c0de02637a13ef7dc0",
+      "actions": [
+        "text-area",
+        "text-area-reverse",
+        "text-area-strong",
+        "text-area-reverse-strong"
+      ]
+    },
+    {
+      "icon": "captcha",
+      "spec": "specs/captcha.icon.json",
+      "specSha256": "8deb8017fb86c0bbf1a24e434f54a5898afcdfd98ae9ff8ccfd0225873b54781",
+      "actions": [
+        "captcha",
+        "captcha-reverse",
+        "captcha-strong",
+        "captcha-reverse-strong"
+      ]
+    },
+    {
+      "icon": "character-count",
+      "spec": "specs/character-count.icon.json",
+      "specSha256": "55958502f7323b9aaa2a844b91ec262f1adb8695bfa1cedcd4d305d2f080f2c9",
+      "actions": [
+        "character-count",
+        "character-count-reverse",
+        "character-count-strong",
+        "character-count-reverse-strong"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 58,
+  "nativeTransformNodes": 138,
+  "nativeTransformMaxCoordinateError": 0.00000900000000214618,
+  "checks": [
+    {
+      "name": "sort-order",
+      "fixedParts": [
+        "sort-order-bar-mid"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "sort-order-bar-mid"
+        },
+        {
+          "type": "rigid",
+          "part": "sort-order-arrow-stem"
+        },
+        {
+          "type": "rigid",
+          "part": "sort-order-arrow-head"
+        }
+      ]
+    },
+    {
+      "name": "sort-order-strong",
+      "fixedParts": [
+        "sort-order-bar-mid"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "sort-order-bar-mid"
+        },
+        {
+          "type": "rigid",
+          "part": "sort-order-arrow-stem"
+        },
+        {
+          "type": "rigid",
+          "part": "sort-order-arrow-head"
+        }
+      ]
+    },
+    {
+      "name": "show-columns",
+      "fixedParts": [
+        "show-columns-frame-frame",
+        "show-columns-divider-1",
+        "show-columns-bar-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "show-columns-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "show-columns-divider-1"
+        },
+        {
+          "type": "fixed",
+          "part": "show-columns-bar-1"
+        },
+        {
+          "type": "rigid",
+          "part": "show-columns-bar-2"
+        }
+      ]
+    },
+    {
+      "name": "show-columns-strong",
+      "fixedParts": [
+        "show-columns-frame-frame",
+        "show-columns-divider-1",
+        "show-columns-bar-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "show-columns-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "show-columns-divider-1"
+        },
+        {
+          "type": "fixed",
+          "part": "show-columns-bar-1"
+        },
+        {
+          "type": "rigid",
+          "part": "show-columns-bar-2"
+        }
+      ]
+    },
+    {
+      "name": "group-rows",
+      "fixedParts": [
+        "group-rows-header"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "group-rows-header"
+        },
+        {
+          "type": "rigid",
+          "part": "group-rows-row-1"
+        },
+        {
+          "type": "rigid",
+          "part": "group-rows-row-2"
+        }
+      ]
+    },
+    {
+      "name": "group-rows-strong",
+      "fixedParts": [
+        "group-rows-header"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "group-rows-header"
+        },
+        {
+          "type": "rigid",
+          "part": "group-rows-row-1"
+        },
+        {
+          "type": "rigid",
+          "part": "group-rows-row-2"
+        }
+      ]
+    },
+    {
+      "name": "pivot-table",
+      "fixedParts": [
+        "pivot-table-frame-frame",
+        "pivot-table-header",
+        "pivot-table-left"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "pivot-table-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "pivot-table-header"
+        },
+        {
+          "type": "fixed",
+          "part": "pivot-table-left"
+        },
+        {
+          "type": "rigid",
+          "part": "pivot-table-bar"
+        }
+      ]
+    },
+    {
+      "name": "pivot-table-strong",
+      "fixedParts": [
+        "pivot-table-frame-frame",
+        "pivot-table-header",
+        "pivot-table-left"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "pivot-table-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "pivot-table-header"
+        },
+        {
+          "type": "fixed",
+          "part": "pivot-table-left"
+        },
+        {
+          "type": "rigid",
+          "part": "pivot-table-bar"
+        }
+      ]
+    },
+    {
+      "name": "formula",
+      "fixedParts": [
+        "formula-f-stem",
+        "formula-f-bar"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "formula-f-stem"
+        },
+        {
+          "type": "fixed",
+          "part": "formula-f-bar"
+        },
+        {
+          "type": "rigid",
+          "part": "formula-caret"
+        }
+      ]
+    },
+    {
+      "name": "formula-strong",
+      "fixedParts": [
+        "formula-f-stem",
+        "formula-f-bar"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "formula-f-stem"
+        },
+        {
+          "type": "fixed",
+          "part": "formula-f-bar"
+        },
+        {
+          "type": "rigid",
+          "part": "formula-caret"
+        }
+      ]
+    },
+    {
+      "name": "scatter-plot",
+      "fixedParts": [
+        "scatter-plot-axes"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "scatter-plot-axes"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-0"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-1"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-2"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-3"
+        }
+      ]
+    },
+    {
+      "name": "scatter-plot-strong",
+      "fixedParts": [
+        "scatter-plot-axes"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "scatter-plot-axes"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-0"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-1"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-2"
+        },
+        {
+          "type": "rigid",
+          "part": "scatter-plot-dot-3"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "fixedParts": [
+        "heatmap-cell-02-frame",
+        "heatmap-cell-10-frame",
+        "heatmap-cell-12-frame",
+        "heatmap-cell-20-frame",
+        "heatmap-cell-21-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-02-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-10-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-12-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-20-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-21-frame"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-strong",
+      "fixedParts": [
+        "heatmap-cell-02-frame",
+        "heatmap-cell-10-frame",
+        "heatmap-cell-12-frame",
+        "heatmap-cell-20-frame",
+        "heatmap-cell-21-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-02-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-10-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-12-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-20-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "heatmap-cell-21-frame"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "funnel-chart-stage-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "funnel-chart-stage-1-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "funnel-chart-stage-2-frame"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "funnel-chart-stage-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "funnel-chart-stage-1-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "funnel-chart-stage-2-frame"
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "fixedParts": [
+        "dashboard-header-frame",
+        "dashboard-bar"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "dashboard-header-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "dashboard-bar"
+        },
+        {
+          "type": "rigid",
+          "part": "dashboard-widget-left-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "dashboard-widget-right-frame"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-strong",
+      "fixedParts": [
+        "dashboard-header-frame",
+        "dashboard-bar"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "dashboard-header-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "dashboard-bar"
+        },
+        {
+          "type": "rigid",
+          "part": "dashboard-widget-left-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "dashboard-widget-right-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "resize-column",
+      "spec": "specs/resize-column.icon.json",
+      "specSha256": "7197c71988520d7ba0efebb4f264dee490707cb41886db65dcbc39f702a08e11",
+      "actions": [
+        "resize-column",
+        "resize-column-strong"
+      ]
+    },
+    {
+      "icon": "freeze-column",
+      "spec": "specs/freeze-column.icon.json",
+      "specSha256": "8d84dbf447cf9b9dc4e70b23829091e7a07a1924ac2c73f772df39d7a95f76bb",
+      "actions": [
+        "freeze-column",
+        "freeze-column-strong"
+      ]
+    },
+    {
+      "icon": "sum",
+      "spec": "specs/sum.icon.json",
+      "specSha256": "11bf9112af6452afa48c9bd6204d604040819d2880173eb0efb5cb1fdcaf7848",
+      "actions": [
+        "sum",
+        "sum-strong"
+      ]
+    },
+    {
+      "icon": "percentage",
+      "spec": "specs/percentage.icon.json",
+      "specSha256": "b887a4647082bb63a106e5475e5499f7105a3ded9155550a5b100657e9adfdb1",
+      "actions": [
+        "percentage",
+        "percentage-strong"
+      ]
+    },
+    {
+      "icon": "line-chart",
+      "spec": "specs/line-chart.icon.json",
+      "specSha256": "48e153f859b3ef72c313dee1cb0a0a10251b243b0b1a973d24d0aa8c17765ab6",
+      "actions": [
+        "line-chart",
+        "line-chart-reset",
+        "line-chart-strong",
+        "line-chart-reset-strong"
+      ]
+    },
+    {
+      "icon": "pie-chart",
+      "spec": "specs/pie-chart.icon.json",
+      "specSha256": "1ff383992919e2ba23784d5b4ec1e3c79cf85da839c537e616408f532fcfe0e5",
+      "actions": [
+        "pie-chart",
+        "pie-chart-strong"
+      ]
+    },
+    {
+      "icon": "radar-chart",
+      "spec": "specs/radar-chart.icon.json",
+      "specSha256": "f8af70391347be8936093ffe3a74c693eb9489c374dcec220f88df92195d35ae",
+      "actions": [
+        "radar-chart",
+        "radar-chart-reset",
+        "radar-chart-strong",
+        "radar-chart-reset-strong"
+      ]
+    },
+    {
+      "icon": "merge-cells",
+      "spec": "specs/merge-cells.icon.json",
+      "specSha256": "9cb8e90ae1a7c1f3bdcc2bd3957c23c5753d238aee093071a46c996467ccfc7b",
+      "actions": [
+        "merge-cells",
+        "merge-cells-strong"
+      ]
+    },
+    {
+      "icon": "insert-row",
+      "spec": "specs/insert-row.icon.json",
+      "specSha256": "b47d96a2a4671e832f3a0ff8ea5696116c473be936aedf745fac627b9a0eda9f",
+      "actions": [
+        "insert-row",
+        "insert-row-strong"
+      ]
+    },
+    {
+      "icon": "forecast",
+      "spec": "specs/forecast.icon.json",
+      "specSha256": "1fa6f29e16cd1d32036af8bb369db0ecd0917f6fd4dd7d6f0095678dfdca5b41",
+      "actions": [
+        "forecast",
+        "forecast-strong"
+      ]
+    },
+    {
+      "icon": "candlestick-chart",
+      "spec": "specs/candlestick-chart.icon.json",
+      "specSha256": "7eb5c9866f8592f966b5c5b2b19461ff218a5f9594dca45e4217936b79b91d88",
+      "actions": [
+        "candlestick-chart",
+        "candlestick-chart-strong"
+      ]
+    }
+  ]
+}

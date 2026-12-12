@@ -1,0 +1,426 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 50,
+  "nativeTransformNodes": 124,
+  "nativeTransformMaxCoordinateError": 0.00001000000000139778,
+  "checks": [
+    {
+      "name": "coffee-cup",
+      "fixedParts": [
+        "coffee-cup-body-frame",
+        "coffee-cup-handle"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "coffee-cup-body-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "coffee-cup-handle"
+        }
+      ]
+    },
+    {
+      "name": "coffee-cup-strong",
+      "fixedParts": [
+        "coffee-cup-body-frame",
+        "coffee-cup-handle"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "coffee-cup-body-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "coffee-cup-handle"
+        }
+      ]
+    },
+    {
+      "name": "tea-cup",
+      "fixedParts": [
+        "tea-cup-saucer"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "tea-cup-saucer"
+        }
+      ]
+    },
+    {
+      "name": "tea-cup-strong",
+      "fixedParts": [
+        "tea-cup-saucer"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "tea-cup-saucer"
+        }
+      ]
+    },
+    {
+      "name": "wine-glass",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "wine-glass-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "frying-pan",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "frying-pan-pan"
+        },
+        {
+          "type": "rigid",
+          "part": "frying-pan-handle"
+        }
+      ]
+    },
+    {
+      "name": "frying-pan-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "frying-pan-pan"
+        },
+        {
+          "type": "rigid",
+          "part": "frying-pan-handle"
+        }
+      ]
+    },
+    {
+      "name": "kettle",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "kettle-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "kettle-spout"
+        }
+      ]
+    },
+    {
+      "name": "kettle-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "kettle-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "kettle-spout"
+        }
+      ]
+    },
+    {
+      "name": "toaster",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "toaster-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "blender",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "blender-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "pizza",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "pizza-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "cake",
+      "fixedParts": [
+        "cake-cake-frame",
+        "cake-candle"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "cake-cake-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "cake-candle"
+        }
+      ]
+    },
+    {
+      "name": "cake-strong",
+      "fixedParts": [
+        "cake-cake-frame",
+        "cake-candle"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "cake-cake-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "cake-candle"
+        }
+      ]
+    },
+    {
+      "name": "ice-cream",
+      "fixedParts": [
+        "ice-cream-cone-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "ice-cream-cone-frame"
+        }
+      ]
+    },
+    {
+      "name": "ice-cream-strong",
+      "fixedParts": [
+        "ice-cream-cone-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "ice-cream-cone-frame"
+        }
+      ]
+    },
+    {
+      "name": "bread",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "bread-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "restaurant-menu",
+      "fixedParts": [
+        "restaurant-menu-page-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "restaurant-menu-page-frame"
+        }
+      ]
+    },
+    {
+      "name": "restaurant-menu-strong",
+      "fixedParts": [
+        "restaurant-menu-page-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "restaurant-menu-page-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "beer-mug",
+      "spec": "specs/beer-mug.icon.json",
+      "specSha256": "1165e75e852dd5749f5cbde0034b5e54b1ed0c8868df89a75e4f5d195674210e",
+      "actions": [
+        "beer-mug",
+        "beer-mug-strong"
+      ]
+    },
+    {
+      "icon": "cocktail",
+      "spec": "specs/cocktail.icon.json",
+      "specSha256": "3aba85c4e64435cc9e518bbbe4f92daac5f74f2deee3d661b42602318dcaa9cd",
+      "actions": [
+        "cocktail",
+        "cocktail-strong"
+      ]
+    },
+    {
+      "icon": "cooking-pot",
+      "spec": "specs/cooking-pot.icon.json",
+      "specSha256": "ceed5e66ccdebd2d742fbb6421370d75948b46a1d9d3b6bbfc497448c5507bb6",
+      "actions": [
+        "cooking-pot",
+        "cooking-pot-strong"
+      ]
+    },
+    {
+      "icon": "chef-hat",
+      "spec": "specs/chef-hat.icon.json",
+      "specSha256": "1dd07712b0c0ffb9ae5191abf055e686e7645cb042a2e2f9dce9c15d2e61af98",
+      "actions": [
+        "chef-hat",
+        "chef-hat-strong"
+      ]
+    },
+    {
+      "icon": "cutlery",
+      "spec": "specs/cutlery.icon.json",
+      "specSha256": "723b08bb599b5a9cd1da95d8d675607346929bea4a680aa8b8c3716ea0580192",
+      "actions": [
+        "cutlery",
+        "cutlery-strong"
+      ]
+    },
+    {
+      "icon": "burger",
+      "spec": "specs/burger.icon.json",
+      "specSha256": "f2bbff7691b0be4553702e3771baa9482a621d44c9a10a63118bca4064063d05",
+      "actions": [
+        "burger",
+        "burger-strong"
+      ]
+    },
+    {
+      "icon": "noodle-bowl",
+      "spec": "specs/noodle-bowl.icon.json",
+      "specSha256": "8d033dc36aaac49acccac7cb3b6a690e53be2f781760c3f8818bf9358cf01698",
+      "actions": [
+        "noodle-bowl",
+        "noodle-bowl-strong"
+      ]
+    },
+    {
+      "icon": "recipe-book",
+      "spec": "specs/recipe-book.icon.json",
+      "specSha256": "a6e26431baea03c864f483e6a509817ca0dbc06ebe23f07d43f563ee8e1fe4f5",
+      "actions": [
+        "recipe-book",
+        "recipe-book-strong"
+      ]
+    }
+  ]
+}

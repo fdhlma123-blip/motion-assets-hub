@@ -1,0 +1,413 @@
+{
+  "name": "Heart & Bell",
+  "id": "01-heart-bell",
+  "version": "4.1",
+  "defaultStyle": "outline",
+  "defaultMotion": "light",
+  "runtime": "@lottiefiles/dotlottie-web@0.80.0",
+  "icons": [
+    {
+      "name": "heart",
+      "icon": "heart",
+      "motionId": "light",
+      "motionLabel": "Light motion",
+      "heading": "One clear beat.",
+      "description": "A short response. A gentle return.",
+      "label": "Heart",
+      "intent": "The heart gives one short acknowledgement beat and returns to its anchored resting pose.",
+      "width": 32,
+      "height": 32,
+      "fps": 60,
+      "frames": 144,
+      "duration": 2.4,
+      "active": 0.42,
+      "rest": 27,
+      "keyPoses": [
+        0,
+        0.045,
+        0.13,
+        0.15,
+        0.23,
+        0.3,
+        0.42
+      ],
+      "layers": 5,
+      "slots": [
+        "color.primary",
+        "style.outline.light",
+        "style.outline.regular",
+        "style.outline.bold",
+        "style.solid",
+        "style.tint",
+        "style.outline.width"
+      ],
+      "nativeSha256": "ab4455213c8f5249e78c7d39c1abd10bddac9e6e202d8779dfcea1fe2f6af094",
+      "sourceSha256": "d5cf8449b2927b10d8b618c5a7952ea8d4a25cad515e750a5f51167fe7410026",
+      "primary": {
+        "dark": "#00ddb3",
+        "light": "#008c76"
+      },
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "strokeWidth": {
+        "min": 1.5,
+        "default": 2,
+        "max": 2.5,
+        "presets": [
+          1.5,
+          2,
+          2.5
+        ],
+        "units": "32-unit construction grid"
+      },
+      "motions": [
+        {
+          "name": "heart",
+          "icon": "heart",
+          "motionId": "light",
+          "motionLabel": "Light motion",
+          "heading": "One clear beat.",
+          "description": "A short response. A gentle return.",
+          "label": "Heart",
+          "intent": "The heart gives one short acknowledgement beat and returns to its anchored resting pose.",
+          "width": 32,
+          "height": 32,
+          "fps": 60,
+          "frames": 144,
+          "duration": 2.4,
+          "active": 0.42,
+          "rest": 27,
+          "keyPoses": [
+            0,
+            0.045,
+            0.13,
+            0.15,
+            0.23,
+            0.3,
+            0.42
+          ],
+          "layers": 5,
+          "slots": [
+            "color.primary",
+            "style.outline.light",
+            "style.outline.regular",
+            "style.outline.bold",
+            "style.solid",
+            "style.tint",
+            "style.outline.width"
+          ],
+          "nativeSha256": "ab4455213c8f5249e78c7d39c1abd10bddac9e6e202d8779dfcea1fe2f6af094",
+          "sourceSha256": "d5cf8449b2927b10d8b618c5a7952ea8d4a25cad515e750a5f51167fe7410026",
+          "primary": {
+            "dark": "#00ddb3",
+            "light": "#008c76"
+          },
+          "styles": [
+            "outline",
+            "solid",
+            "duotone"
+          ],
+          "strokeWidth": {
+            "min": 1.5,
+            "default": 2,
+            "max": 2.5,
+            "presets": [
+              1.5,
+              2,
+              2.5
+            ],
+            "units": "32-unit construction grid"
+          },
+          "bytes": 29596,
+          "sha256": "d78c029b6276fbe7fdd7572f95c35c21dc122c0bc2624bd17df08a503d974efe"
+        },
+        {
+          "name": "heart-strong",
+          "icon": "heart",
+          "motionId": "strong",
+          "motionLabel": "Strong motion",
+          "heading": "A heart you can feel.",
+          "description": "A deeper squeeze. A bigger beat. A soft return.",
+          "label": "Heart",
+          "intent": "The heart squeezes, springs upward and outward into one decisive pulse, corrects twice with shrinking amplitude, and settles to its anchored resting pose.",
+          "width": 32,
+          "height": 32,
+          "fps": 60,
+          "frames": 144,
+          "duration": 2.4,
+          "active": 0.49,
+          "rest": 31.200000000000003,
+          "keyPoses": [
+            0,
+            0.05,
+            0.15,
+            0.27,
+            0.37,
+            0.46,
+            0.49
+          ],
+          "layers": 5,
+          "slots": [
+            "color.primary",
+            "style.outline.light",
+            "style.outline.regular",
+            "style.outline.bold",
+            "style.solid",
+            "style.tint",
+            "style.outline.width"
+          ],
+          "nativeSha256": "77f28107501d34e28d293a16517b551ec579e0daeb11a82f62ba8d67eb4fd66b",
+          "sourceSha256": "d5cf8449b2927b10d8b618c5a7952ea8d4a25cad515e750a5f51167fe7410026",
+          "primary": {
+            "dark": "#00ddb3",
+            "light": "#008c76"
+          },
+          "styles": [
+            "outline",
+            "solid",
+            "duotone"
+          ],
+          "strokeWidth": {
+            "min": 1.5,
+            "default": 2,
+            "max": 2.5,
+            "presets": [
+              1.5,
+              2,
+              2.5
+            ],
+            "units": "32-unit construction grid"
+          },
+          "bytes": 29598,
+          "sha256": "bc042c12c7eee542bc34925c132e3ce46c298c2ac6a7387b714d50afcde1345a"
+        }
+      ],
+      "bytes": 29596,
+      "sha256": "d78c029b6276fbe7fdd7572f95c35c21dc122c0bc2624bd17df08a503d974efe"
+    },
+    {
+      "name": "bell",
+      "icon": "bell",
+      "motionId": "light",
+      "continuous": false,
+      "previewReset": false,
+      "cycleDegrees": 0,
+      "source": "gai-icon/2",
+      "motionLabel": "Light motion",
+      "direction": "forward",
+      "stateful": false,
+      "startState": "rest",
+      "endState": "rest",
+      "heading": "Bell",
+      "description": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+      "label": "Bell",
+      "intent": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+      "width": 32,
+      "height": 32,
+      "fps": 60,
+      "frames": 144,
+      "duration": 2.4,
+      "active": 0.56,
+      "rest": 37,
+      "keyPoses": [
+        0,
+        0.11200000000000002,
+        0.22400000000000003,
+        0.336,
+        0.44800000000000006,
+        0.56
+      ],
+      "layers": 27,
+      "slots": [
+        "color.primary",
+        "style.outline.light",
+        "style.outline.regular",
+        "style.outline.bold",
+        "style.solid",
+        "style.tint",
+        "style.outline.width"
+      ],
+      "nativeSha256": "0cf145ad09c9d70a84679a990a42056fc7581374fe739b8d0c8719ba381ea782",
+      "sourceSha256": "1d6e60d69c756564bac3543c37781cc306217368e505b242b7ab4509e37b71b1",
+      "planSha256": "e86ed25e49d3d4ebdfd1052b08fcd1f34582c683c70835d0465b631bc584f2a4",
+      "scriptSha256": "9763402905a4d152708bf3c3baf981cb6bc93bb700999cfcaa9aa4ee1d5dd4d3",
+      "brief": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+      "constraints": [],
+      "definitionsSha256": "1d6e60d69c756564bac3543c37781cc306217368e505b242b7ab4509e37b71b1",
+      "primary": {
+        "dark": "#00ddb3",
+        "light": "#008c76"
+      },
+      "duotoneFill": true,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "strokeWidth": {
+        "min": 1.5,
+        "default": 2,
+        "max": 2.5,
+        "presets": [
+          1.5,
+          2,
+          2.5
+        ],
+        "units": "32-unit construction grid"
+      },
+      "motions": [
+        {
+          "name": "bell",
+          "icon": "bell",
+          "motionId": "light",
+          "continuous": false,
+          "previewReset": false,
+          "cycleDegrees": 0,
+          "source": "gai-icon/2",
+          "motionLabel": "Light motion",
+          "direction": "forward",
+          "stateful": false,
+          "startState": "rest",
+          "endState": "rest",
+          "heading": "Bell",
+          "description": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+          "label": "Bell",
+          "intent": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+          "width": 32,
+          "height": 32,
+          "fps": 60,
+          "frames": 144,
+          "duration": 2.4,
+          "active": 0.56,
+          "rest": 37,
+          "keyPoses": [
+            0,
+            0.11200000000000002,
+            0.22400000000000003,
+            0.336,
+            0.44800000000000006,
+            0.56
+          ],
+          "layers": 27,
+          "slots": [
+            "color.primary",
+            "style.outline.light",
+            "style.outline.regular",
+            "style.outline.bold",
+            "style.solid",
+            "style.tint",
+            "style.outline.width"
+          ],
+          "nativeSha256": "0cf145ad09c9d70a84679a990a42056fc7581374fe739b8d0c8719ba381ea782",
+          "sourceSha256": "1d6e60d69c756564bac3543c37781cc306217368e505b242b7ab4509e37b71b1",
+          "planSha256": "e86ed25e49d3d4ebdfd1052b08fcd1f34582c683c70835d0465b631bc584f2a4",
+          "scriptSha256": "9763402905a4d152708bf3c3baf981cb6bc93bb700999cfcaa9aa4ee1d5dd4d3",
+          "brief": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+          "constraints": [],
+          "definitionsSha256": "1d6e60d69c756564bac3543c37781cc306217368e505b242b7ab4509e37b71b1",
+          "primary": {
+            "dark": "#00ddb3",
+            "light": "#008c76"
+          },
+          "duotoneFill": true,
+          "styles": [
+            "outline",
+            "solid",
+            "duotone"
+          ],
+          "strokeWidth": {
+            "min": 1.5,
+            "default": 2,
+            "max": 2.5,
+            "presets": [
+              1.5,
+              2,
+              2.5
+            ],
+            "units": "32-unit construction grid"
+          },
+          "bytes": 4875,
+          "sha256": "4190e7bfa014351e0adf2ff6e689d8494d10f72a72d872bbbbfd2d9af28cdc91"
+        },
+        {
+          "name": "bell-strong",
+          "icon": "bell",
+          "motionId": "strong",
+          "continuous": false,
+          "previewReset": false,
+          "cycleDegrees": 0,
+          "source": "gai-icon/2",
+          "motionLabel": "Strong motion",
+          "direction": "forward",
+          "stateful": false,
+          "startState": "rest",
+          "endState": "rest",
+          "heading": "Bell",
+          "description": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+          "label": "Bell",
+          "intent": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+          "width": 32,
+          "height": 32,
+          "fps": 60,
+          "frames": 144,
+          "duration": 2.4,
+          "active": 0.76,
+          "rest": 48,
+          "keyPoses": [
+            0,
+            0.15200000000000002,
+            0.30400000000000005,
+            0.45599999999999996,
+            0.6080000000000001,
+            0.76
+          ],
+          "layers": 27,
+          "slots": [
+            "color.primary",
+            "style.outline.light",
+            "style.outline.regular",
+            "style.outline.bold",
+            "style.solid",
+            "style.tint",
+            "style.outline.width"
+          ],
+          "nativeSha256": "162579a46ab11d557e4ebde8ae730f185fd22af70fc0346ba66df7d5481c8be5",
+          "sourceSha256": "1d6e60d69c756564bac3543c37781cc306217368e505b242b7ab4509e37b71b1",
+          "planSha256": "e86ed25e49d3d4ebdfd1052b08fcd1f34582c683c70835d0465b631bc584f2a4",
+          "scriptSha256": "9763402905a4d152708bf3c3baf981cb6bc93bb700999cfcaa9aa4ee1d5dd4d3",
+          "brief": "The bell rings. Light: the bell swings out from its mount, the clapper trails it and strikes, a ring arc flicks out on each side and fades as it spreads, and the swing decays back to rest in smaller beats. Strong: a wider swing that rings twice, once at each end of the swing, and the clapper chases the bell through a longer decay. The mount never moves.",
+          "constraints": [],
+          "definitionsSha256": "1d6e60d69c756564bac3543c37781cc306217368e505b242b7ab4509e37b71b1",
+          "primary": {
+            "dark": "#00ddb3",
+            "light": "#008c76"
+          },
+          "duotoneFill": true,
+          "styles": [
+            "outline",
+            "solid",
+            "duotone"
+          ],
+          "strokeWidth": {
+            "min": 1.5,
+            "default": 2,
+            "max": 2.5,
+            "presets": [
+              1.5,
+              2,
+              2.5
+            ],
+            "units": "32-unit construction grid"
+          },
+          "bytes": 4877,
+          "sha256": "f6ae464f2361796f56304d8d9eca8898de93f8600de3418b0e026c42580e0d4a"
+        }
+      ],
+      "bytes": 4875,
+      "sha256": "4190e7bfa014351e0adf2ff6e689d8494d10f72a72d872bbbbfd2d9af28cdc91"
+    }
+  ]
+}

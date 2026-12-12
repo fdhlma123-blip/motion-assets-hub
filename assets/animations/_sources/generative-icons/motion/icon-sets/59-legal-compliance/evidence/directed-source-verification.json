@@ -1,0 +1,575 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 60,
+  "nativeTransformNodes": 234,
+  "nativeTransformMaxCoordinateError": 0.000010221319380221416,
+  "checks": [
+    {
+      "name": "gavel",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "gavel-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "gavel-handle"
+        },
+        {
+          "type": "rigid",
+          "part": "gavel-block"
+        }
+      ]
+    },
+    {
+      "name": "gavel-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "gavel-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "gavel-handle"
+        },
+        {
+          "type": "rigid",
+          "part": "gavel-block"
+        }
+      ]
+    },
+    {
+      "name": "contract",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "contract-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "rubber-stamp",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "rubber-stamp-knob-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "rubber-stamp-base-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "rubber-stamp-neck"
+        }
+      ]
+    },
+    {
+      "name": "rubber-stamp-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "rubber-stamp-knob-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "rubber-stamp-base-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "rubber-stamp-neck"
+        }
+      ]
+    },
+    {
+      "name": "official-seal",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "official-seal-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "policy",
+      "fixedParts": [
+        "policy-roll-top-frame",
+        "policy-clause-0"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "policy-roll-top-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "policy-clause-0"
+        }
+      ]
+    },
+    {
+      "name": "policy-strong",
+      "fixedParts": [
+        "policy-roll-top-frame",
+        "policy-clause-0"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "policy-roll-top-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "policy-clause-0"
+        }
+      ]
+    },
+    {
+      "name": "compliance-check",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "compliance-check-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "redact",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "redact-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "consent",
+      "fixedParts": [
+        "consent-statement-0",
+        "consent-statement-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "consent-statement-0"
+        },
+        {
+          "type": "fixed",
+          "part": "consent-statement-1"
+        }
+      ]
+    },
+    {
+      "name": "consent-strong",
+      "fixedParts": [
+        "consent-statement-0",
+        "consent-statement-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "consent-statement-0"
+        },
+        {
+          "type": "fixed",
+          "part": "consent-statement-1"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner",
+      "fixedParts": [
+        "cookie-banner-screen-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "cookie-banner-screen-frame"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-strong",
+      "fixedParts": [
+        "cookie-banner-screen-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "cookie-banner-screen-frame"
+        }
+      ]
+    },
+    {
+      "name": "data-retention",
+      "fixedParts": [
+        "data-retention-top",
+        "data-retention-side-l",
+        "data-retention-side-r",
+        "data-retention-band",
+        "data-retention-bottom"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "data-retention-top"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-side-l"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-side-r"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-band"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-bottom"
+        },
+        {
+          "type": "rigid",
+          "part": "data-retention-clock-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "data-retention-hand"
+        }
+      ]
+    },
+    {
+      "name": "data-retention-strong",
+      "fixedParts": [
+        "data-retention-top",
+        "data-retention-side-l",
+        "data-retention-side-r",
+        "data-retention-band",
+        "data-retention-bottom"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "data-retention-top"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-side-l"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-side-r"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-band"
+        },
+        {
+          "type": "fixed",
+          "part": "data-retention-bottom"
+        },
+        {
+          "type": "rigid",
+          "part": "data-retention-clock-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "data-retention-hand"
+        }
+      ]
+    },
+    {
+      "name": "whistleblower",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "whistleblower-whistle-frame"
+        }
+      ]
+    },
+    {
+      "name": "whistleblower-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "whistleblower-whistle-frame"
+        }
+      ]
+    },
+    {
+      "name": "evidence-bag",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "evidence-bag-bag-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "evidence-bag-band"
+        }
+      ]
+    },
+    {
+      "name": "evidence-bag-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "evidence-bag-bag-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "evidence-bag-band"
+        }
+      ]
+    },
+    {
+      "name": "legal-hold",
+      "fixedParts": [
+        "legal-hold-doc-frame",
+        "legal-hold-line-0",
+        "legal-hold-line-1",
+        "legal-hold-line-2"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "legal-hold-doc-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "legal-hold-line-0"
+        },
+        {
+          "type": "fixed",
+          "part": "legal-hold-line-1"
+        },
+        {
+          "type": "fixed",
+          "part": "legal-hold-line-2"
+        },
+        {
+          "type": "rigid",
+          "part": "legal-hold-body-frame"
+        }
+      ]
+    },
+    {
+      "name": "legal-hold-strong",
+      "fixedParts": [
+        "legal-hold-doc-frame",
+        "legal-hold-line-0",
+        "legal-hold-line-1",
+        "legal-hold-line-2"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "legal-hold-doc-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "legal-hold-line-0"
+        },
+        {
+          "type": "fixed",
+          "part": "legal-hold-line-1"
+        },
+        {
+          "type": "fixed",
+          "part": "legal-hold-line-2"
+        },
+        {
+          "type": "rigid",
+          "part": "legal-hold-body-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "justice-scale",
+      "spec": "specs/justice-scale.icon.json",
+      "specSha256": "f03e28b22b331da9412433f74e51c737c0e018c17b357b78758d6315c8398655",
+      "actions": [
+        "justice-scale",
+        "justice-scale-strong"
+      ]
+    },
+    {
+      "icon": "courthouse",
+      "spec": "specs/courthouse.icon.json",
+      "specSha256": "cef294aeadf179701d64c672dfa05bd6fd8e97c675f5b98e3bf9801cd9d0e050",
+      "actions": [
+        "courthouse",
+        "courthouse-strong"
+      ]
+    },
+    {
+      "icon": "gdpr-shield",
+      "spec": "specs/gdpr-shield.icon.json",
+      "specSha256": "eb6c61d8613cf33dbd82e4457f90a6ff3fcc5cd8cea51210a708b7dc40eaff90",
+      "actions": [
+        "gdpr-shield",
+        "gdpr-shield-strong"
+      ]
+    },
+    {
+      "icon": "audit",
+      "spec": "specs/audit.icon.json",
+      "specSha256": "044f0c67eef4bc8608215bf3666d55b18b6c37cc687ae891c11f18a8dd6a705d",
+      "actions": [
+        "audit",
+        "audit-strong"
+      ]
+    },
+    {
+      "icon": "terms-of-service",
+      "spec": "specs/terms-of-service.icon.json",
+      "specSha256": "fad92ce7aa41947580fb52b95659ad2534ebb942a5bdb026583b682a187a5124",
+      "actions": [
+        "terms-of-service",
+        "terms-of-service-reverse",
+        "terms-of-service-strong",
+        "terms-of-service-reverse-strong"
+      ]
+    },
+    {
+      "icon": "disclaimer",
+      "spec": "specs/disclaimer.icon.json",
+      "specSha256": "46755433f91307c1839f82d881f913180b46a32d9bd4155f0b1f8ca3a469d8a2",
+      "actions": [
+        "disclaimer",
+        "disclaimer-strong"
+      ]
+    },
+    {
+      "icon": "copyright",
+      "spec": "specs/copyright.icon.json",
+      "specSha256": "80caa653137733b3d22fa413f48714a32d4365a8cab0e6c6b5cea5a51bc0f5c3",
+      "actions": [
+        "copyright",
+        "copyright-strong"
+      ]
+    }
+  ]
+}

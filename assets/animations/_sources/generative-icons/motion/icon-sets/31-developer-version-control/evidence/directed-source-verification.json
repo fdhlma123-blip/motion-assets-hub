@@ -1,0 +1,486 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 66,
+  "nativeTransformNodes": 34,
+  "nativeTransformMaxCoordinateError": 0.000007313881166481906,
+  "checks": [
+    {
+      "name": "git-branch",
+      "fixedParts": [
+        "git-branch-root",
+        "git-branch-base",
+        "git-branch-trunk"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "git-branch-root"
+        },
+        {
+          "type": "fixed",
+          "part": "git-branch-base"
+        },
+        {
+          "type": "fixed",
+          "part": "git-branch-trunk"
+        }
+      ]
+    },
+    {
+      "name": "git-branch-strong",
+      "fixedParts": [
+        "git-branch-root",
+        "git-branch-base",
+        "git-branch-trunk"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "git-branch-root"
+        },
+        {
+          "type": "fixed",
+          "part": "git-branch-base"
+        },
+        {
+          "type": "fixed",
+          "part": "git-branch-trunk"
+        }
+      ]
+    },
+    {
+      "name": "git-merge",
+      "fixedParts": [
+        "git-merge-left",
+        "git-merge-right",
+        "git-merge-target",
+        "git-merge-lane-left",
+        "git-merge-trunk"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "git-merge-left"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-right"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-target"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-lane-left"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-trunk"
+        }
+      ]
+    },
+    {
+      "name": "git-merge-strong",
+      "fixedParts": [
+        "git-merge-left",
+        "git-merge-right",
+        "git-merge-target",
+        "git-merge-lane-left",
+        "git-merge-trunk"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "git-merge-left"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-right"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-target"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-lane-left"
+        },
+        {
+          "type": "fixed",
+          "part": "git-merge-trunk"
+        }
+      ]
+    },
+    {
+      "name": "git-stash",
+      "fixedParts": [
+        "git-stash-tray"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "git-stash-tray"
+        },
+        {
+          "type": "rigid",
+          "part": "git-stash-card-frame"
+        }
+      ]
+    },
+    {
+      "name": "git-stash-strong",
+      "fixedParts": [
+        "git-stash-tray"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "git-stash-tray"
+        },
+        {
+          "type": "rigid",
+          "part": "git-stash-card-frame"
+        }
+      ]
+    },
+    {
+      "name": "breakpoint",
+      "fixedParts": [
+        "breakpoint-gutter",
+        "breakpoint-line-1",
+        "breakpoint-line-2",
+        "breakpoint-line-3"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "breakpoint-gutter"
+        },
+        {
+          "type": "fixed",
+          "part": "breakpoint-line-1"
+        },
+        {
+          "type": "fixed",
+          "part": "breakpoint-line-2"
+        },
+        {
+          "type": "fixed",
+          "part": "breakpoint-line-3"
+        }
+      ]
+    },
+    {
+      "name": "breakpoint-strong",
+      "fixedParts": [
+        "breakpoint-gutter",
+        "breakpoint-line-1",
+        "breakpoint-line-2",
+        "breakpoint-line-3"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "breakpoint-gutter"
+        },
+        {
+          "type": "fixed",
+          "part": "breakpoint-line-1"
+        },
+        {
+          "type": "fixed",
+          "part": "breakpoint-line-2"
+        },
+        {
+          "type": "fixed",
+          "part": "breakpoint-line-3"
+        }
+      ]
+    },
+    {
+      "name": "debug-step",
+      "fixedParts": [
+        "debug-step-line-1",
+        "debug-step-line-2",
+        "debug-step-line-3"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "debug-step-line-1"
+        },
+        {
+          "type": "fixed",
+          "part": "debug-step-line-2"
+        },
+        {
+          "type": "fixed",
+          "part": "debug-step-line-3"
+        },
+        {
+          "type": "rigid",
+          "part": "debug-step-pointer"
+        }
+      ]
+    },
+    {
+      "name": "debug-step-strong",
+      "fixedParts": [
+        "debug-step-line-1",
+        "debug-step-line-2",
+        "debug-step-line-3"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "debug-step-line-1"
+        },
+        {
+          "type": "fixed",
+          "part": "debug-step-line-2"
+        },
+        {
+          "type": "fixed",
+          "part": "debug-step-line-3"
+        },
+        {
+          "type": "rigid",
+          "part": "debug-step-pointer"
+        }
+      ]
+    },
+    {
+      "name": "webhook",
+      "fixedParts": [
+        "webhook-source"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "webhook-source"
+        },
+        {
+          "type": "rigid",
+          "part": "webhook-hook"
+        },
+        {
+          "type": "rigid",
+          "part": "webhook-payload"
+        }
+      ]
+    },
+    {
+      "name": "webhook-strong",
+      "fixedParts": [
+        "webhook-source"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "webhook-source"
+        },
+        {
+          "type": "rigid",
+          "part": "webhook-hook"
+        },
+        {
+          "type": "rigid",
+          "part": "webhook-payload"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "repository",
+      "spec": "specs/repository.icon.json",
+      "specSha256": "1438089c21d6bc7602edbce6ba0eb0e1b18fd326677fae04b8321a6f4622d93d",
+      "actions": [
+        "repository",
+        "repository-strong"
+      ]
+    },
+    {
+      "icon": "git-commit",
+      "spec": "specs/git-commit.icon.json",
+      "specSha256": "54cdd026a0e820b909291f02f81722ae03350d749b4203fa6d82725ecd90f2de",
+      "actions": [
+        "git-commit",
+        "git-commit-reset",
+        "git-commit-strong",
+        "git-commit-reset-strong"
+      ]
+    },
+    {
+      "icon": "pull-request",
+      "spec": "specs/pull-request.icon.json",
+      "specSha256": "f86ee0584fb89b4093822de96b51d4bd10c76175d066f215adc73f4f99c6a930",
+      "actions": [
+        "pull-request",
+        "pull-request-strong"
+      ]
+    },
+    {
+      "icon": "repository-fork",
+      "spec": "specs/repository-fork.icon.json",
+      "specSha256": "5c0dc3abc9350eb96dde2cb60a5582f7a04ff1d728715feec6af3b321ad29eac",
+      "actions": [
+        "repository-fork",
+        "repository-fork-strong"
+      ]
+    },
+    {
+      "icon": "merge-conflict",
+      "spec": "specs/merge-conflict.icon.json",
+      "specSha256": "bf1d8009db220edcc22527efebe8c9468a0f8638df6ea7be46a2c71949016bf9",
+      "actions": [
+        "merge-conflict",
+        "merge-conflict-reset",
+        "merge-conflict-strong",
+        "merge-conflict-reset-strong"
+      ]
+    },
+    {
+      "icon": "debug",
+      "spec": "specs/debug.icon.json",
+      "specSha256": "24d6d26348f374be8a53f9f13f3d5bdb4fa6852a41ef51d92c45c8641ecdcbf8",
+      "actions": [
+        "debug",
+        "debug-strong"
+      ]
+    },
+    {
+      "icon": "regular-expression",
+      "spec": "specs/regular-expression.icon.json",
+      "specSha256": "4cee83205bf704a73fe1209c72043ba09b6738393d718994d481b58c024b958e",
+      "actions": [
+        "regular-expression",
+        "regular-expression-strong"
+      ]
+    },
+    {
+      "icon": "cherry-pick",
+      "spec": "specs/cherry-pick.icon.json",
+      "specSha256": "a51c2504d32e2cbd567cca752e68f11876ee5d5d5b274e3df4621601d3263ff8",
+      "actions": [
+        "cherry-pick",
+        "cherry-pick-reset",
+        "cherry-pick-strong",
+        "cherry-pick-reset-strong"
+      ]
+    },
+    {
+      "icon": "git-rebase",
+      "spec": "specs/git-rebase.icon.json",
+      "specSha256": "f2612dc92ac18553b6181b01438fb6610c55a8c9b9bf601593f340358cf105fd",
+      "actions": [
+        "git-rebase",
+        "git-rebase-reset",
+        "git-rebase-strong",
+        "git-rebase-reset-strong"
+      ]
+    },
+    {
+      "icon": "git-compare",
+      "spec": "specs/git-compare.icon.json",
+      "specSha256": "6d8686b2e4fc92618a1db1feb567e84cdd0f954e4ee065c55b247a1d2e7bf2d5",
+      "actions": [
+        "git-compare",
+        "git-compare-strong"
+      ]
+    },
+    {
+      "icon": "code-diff",
+      "spec": "specs/code-diff.icon.json",
+      "specSha256": "807e28dd68740395320dbb3dea8ef9ebd10f330fa437ddb4fdcc9e0d416ec16a",
+      "actions": [
+        "code-diff",
+        "code-diff-reset",
+        "code-diff-strong",
+        "code-diff-reset-strong"
+      ]
+    },
+    {
+      "icon": "logs",
+      "spec": "specs/logs.icon.json",
+      "specSha256": "6fb8fd0225e06a844895bcafca5ad959f67abad55540b0405f54a90096fb98eb",
+      "actions": [
+        "logs",
+        "logs-reset",
+        "logs-strong",
+        "logs-reset-strong"
+      ]
+    },
+    {
+      "icon": "feature-flag",
+      "spec": "specs/feature-flag.icon.json",
+      "specSha256": "1482353ee9ec2b7548d138c97034397dd87a482fea63464f411a4d94a601946e",
+      "actions": [
+        "feature-flag",
+        "feature-flag-reverse",
+        "feature-flag-strong",
+        "feature-flag-reverse-strong"
+      ]
+    },
+    {
+      "icon": "build",
+      "spec": "specs/build.icon.json",
+      "specSha256": "c787c368520f7da2f1289cde69c62ce488fdd50b370bece8c2c1071e92495a1e",
+      "actions": [
+        "build",
+        "build-strong"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 72,
+  "nativeTransformNodes": 228,
+  "nativeTransformMaxCoordinateError": 0.000010000000000509601,
+  "checks": [
+    {
+      "name": "storefront",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "storefront-header"
+        },
+        {
+          "type": "fixed",
+          "part": "storefront-facade"
+        }
+      ]
+    },
+    {
+      "name": "storefront-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "storefront-header"
+        },
+        {
+          "type": "fixed",
+          "part": "storefront-facade"
+        }
+      ]
+    },
+    {
+      "name": "basket",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "basket-body"
+        },
+        {
+          "type": "fixed",
+          "part": "basket-rim"
+        }
+      ]
+    },
+    {
+      "name": "basket-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "basket-body"
+        },
+        {
+          "type": "fixed",
+          "part": "basket-rim"
+        }
+      ]
+    },
+    {
+      "name": "product-variants",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "product-variants-swatch-one"
+        },
+        {
+          "type": "rigid",
+          "part": "product-variants-swatch-two"
+        }
+      ]
+    },
+    {
+      "name": "product-variants-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "product-variants-swatch-one"
+        },
+        {
+          "type": "rigid",
+          "part": "product-variants-swatch-two"
+        }
+      ]
+    },
+    {
+      "name": "discount",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "discount-badge"
+        }
+      ]
+    },
+    {
+      "name": "discount-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "discount-badge"
+        }
+      ]
+    },
+    {
+      "name": "loyalty-points",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "loyalty-points-card"
+        },
+        {
+          "type": "rigid",
+          "part": "loyalty-points-stamp-foot"
+        }
+      ]
+    },
+    {
+      "name": "loyalty-points-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "loyalty-points-card"
+        },
+        {
+          "type": "rigid",
+          "part": "loyalty-points-stamp-foot"
+        }
+      ]
+    },
+    {
+      "name": "subscription-box",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "subscription-box-body"
+        },
+        {
+          "type": "rigid",
+          "part": "subscription-box-hand"
+        }
+      ]
+    },
+    {
+      "name": "subscription-box-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "subscription-box-body"
+        },
+        {
+          "type": "rigid",
+          "part": "subscription-box-hand"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "checkout-console"
+        },
+        {
+          "type": "rigid",
+          "part": "checkout-drawer"
+        }
+      ]
+    },
+    {
+      "name": "checkout-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "checkout-console"
+        },
+        {
+          "type": "rigid",
+          "part": "checkout-drawer"
+        }
+      ]
+    },
+    {
+      "name": "order-confirmed",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "order-confirmed-sheet"
+        }
+      ]
+    },
+    {
+      "name": "order-confirmed-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "order-confirmed-sheet"
+        }
+      ]
+    },
+    {
+      "name": "open-package",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "open-package-box"
+        },
+        {
+          "type": "rigid",
+          "part": "open-package-flap-left"
+        },
+        {
+          "type": "rigid",
+          "part": "open-package-flap-right"
+        }
+      ]
+    },
+    {
+      "name": "open-package-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "open-package-box"
+        },
+        {
+          "type": "rigid",
+          "part": "open-package-flap-left"
+        },
+        {
+          "type": "rigid",
+          "part": "open-package-flap-right"
+        }
+      ]
+    },
+    {
+      "name": "packing-tape",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "packing-tape-rim"
+        }
+      ]
+    },
+    {
+      "name": "packing-tape-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "packing-tape-rim"
+        }
+      ]
+    },
+    {
+      "name": "return-package",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "return-package-parcel"
+        },
+        {
+          "type": "opaque",
+          "part": "return-package-parcel"
+        }
+      ]
+    },
+    {
+      "name": "return-package-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "return-package-parcel"
+        },
+        {
+          "type": "opaque",
+          "part": "return-package-parcel"
+        }
+      ]
+    },
+    {
+      "name": "delivery-truck",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "delivery-truck-cargo"
+        },
+        {
+          "type": "rigid",
+          "part": "delivery-truck-wheel-left"
+        }
+      ]
+    },
+    {
+      "name": "delivery-truck-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "delivery-truck-cargo"
+        },
+        {
+          "type": "rigid",
+          "part": "delivery-truck-wheel-left"
+        }
+      ]
+    },
+    {
+      "name": "warehouse",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "warehouse-building"
+        },
+        {
+          "type": "fixed",
+          "part": "warehouse-jambs"
+        }
+      ]
+    },
+    {
+      "name": "warehouse-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "warehouse-building"
+        },
+        {
+          "type": "fixed",
+          "part": "warehouse-jambs"
+        }
+      ]
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "shopping-bag",
+      "spec": "specs/shopping-bag.icon.json",
+      "specSha256": "40e06fa86cbc2fc7c68ea05cbe4995ff486ab17f76a9fecaa066b945f18674c2",
+      "actions": [
+        "shopping-bag",
+        "shopping-bag-reverse",
+        "shopping-bag-strong",
+        "shopping-bag-reverse-strong"
+      ]
+    },
+    {
+      "icon": "product-tag",
+      "spec": "specs/product-tag.icon.json",
+      "specSha256": "cd92d6809ed2fb3a976220bf15b6137bc6356fe6cea1cc9ae3f5d231c1eeb7c0",
+      "actions": [
+        "product-tag",
+        "product-tag-strong"
+      ]
+    },
+    {
+      "icon": "coupon",
+      "spec": "specs/coupon.icon.json",
+      "specSha256": "b77efc05ef420a410cb32f0b12495d164619b7d52889890ae7a57a3cd5602846",
+      "actions": [
+        "coupon",
+        "coupon-reverse",
+        "coupon-strong",
+        "coupon-reverse-strong"
+      ]
+    },
+    {
+      "icon": "gift-card",
+      "spec": "specs/gift-card.icon.json",
+      "specSha256": "56d2d5b0465e88ca5754bbff88d098e26f2df13547cf0ae76e64befc3fd9e2b4",
+      "actions": [
+        "gift-card",
+        "gift-card-strong"
+      ]
+    },
+    {
+      "icon": "order-tracking",
+      "spec": "specs/order-tracking.icon.json",
+      "specSha256": "3f7871aed2f6442b5e8b71c1ae5796dbca6a466f113a86b661ff32815c22232d",
+      "actions": [
+        "order-tracking",
+        "order-tracking-reverse",
+        "order-tracking-strong",
+        "order-tracking-reverse-strong"
+      ]
+    },
+    {
+      "icon": "pickup-locker",
+      "spec": "specs/pickup-locker.icon.json",
+      "specSha256": "ebb085272e3b04863ff669afa08a34a29a3865d564149621c1f0cb446827a530",
+      "actions": [
+        "pickup-locker",
+        "pickup-locker-reverse",
+        "pickup-locker-strong",
+        "pickup-locker-reverse-strong"
+      ]
+    },
+    {
+      "icon": "inventory",
+      "spec": "specs/inventory.icon.json",
+      "specSha256": "4cbf065d620aa28f3881c975619e6e7f553979f728451d010a148d5eedb65e47",
+      "actions": [
+        "inventory",
+        "inventory-reverse",
+        "inventory-strong",
+        "inventory-reverse-strong"
+      ]
+    }
+  ]
+}

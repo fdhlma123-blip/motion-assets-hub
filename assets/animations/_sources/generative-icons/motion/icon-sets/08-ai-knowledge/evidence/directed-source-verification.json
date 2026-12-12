@@ -1,0 +1,598 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 76,
+  "nativeTransformNodes": 332,
+  "nativeTransformMaxCoordinateError": 0.000010012106248069585,
+  "checks": [
+    {
+      "name": "knowledge-base",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "knowledge-base-shelf"
+        },
+        {
+          "type": "rigid",
+          "part": "knowledge-base-volume-1-frame"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-base-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "knowledge-base-shelf"
+        },
+        {
+          "type": "rigid",
+          "part": "knowledge-base-volume-1-frame"
+        }
+      ]
+    },
+    {
+      "name": "semantic-search",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "semantic-search-lens-frame"
+        },
+        {
+          "type": "inside",
+          "part": "semantic-search-meaning",
+          "box": [
+            8,
+            9,
+            19,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "name": "semantic-search-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "semantic-search-lens-frame"
+        },
+        {
+          "type": "inside",
+          "part": "semantic-search-meaning",
+          "box": [
+            8,
+            9,
+            19,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "citations-mark-1-ball-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "citations-mark-2-ball-frame"
+        }
+      ]
+    },
+    {
+      "name": "citations-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "citations-mark-1-ball-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "citations-mark-2-ball-frame"
+        }
+      ]
+    },
+    {
+      "name": "embeddings",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "embeddings-axes"
+        },
+        {
+          "type": "fixed",
+          "part": "embeddings-point-1"
+        },
+        {
+          "type": "fixed",
+          "part": "embeddings-vector-1"
+        },
+        {
+          "type": "rigid",
+          "part": "embeddings-token"
+        }
+      ]
+    },
+    {
+      "name": "embeddings-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "embeddings-axes"
+        },
+        {
+          "type": "fixed",
+          "part": "embeddings-point-1"
+        },
+        {
+          "type": "fixed",
+          "part": "embeddings-vector-1"
+        },
+        {
+          "type": "rigid",
+          "part": "embeddings-token"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-graph",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "knowledge-graph-hub-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "knowledge-graph-node-c-frame"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-graph-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "knowledge-graph-hub-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "knowledge-graph-node-c-frame"
+        }
+      ]
+    },
+    {
+      "name": "retrieve-context",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "retrieve-context-slot-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "retrieve-context-card-frame"
+        }
+      ]
+    },
+    {
+      "name": "retrieve-context-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "retrieve-context-slot-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "retrieve-context-card-frame"
+        }
+      ]
+    },
+    {
+      "name": "vector-store",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "vector-store-crate-frame"
+        }
+      ]
+    },
+    {
+      "name": "vector-store-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "vector-store-crate-frame"
+        }
+      ]
+    },
+    {
+      "name": "dataset",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "monotonic",
+          "part": "dataset-table-frame-frame",
+          "measure": "height"
+        }
+      ]
+    },
+    {
+      "name": "dataset-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "monotonic",
+          "part": "dataset-table-frame-frame",
+          "measure": "height"
+        }
+      ]
+    },
+    {
+      "name": "clustering",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "clustering-ring-a-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "clustering-ring-b-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "clustering-s1"
+        }
+      ]
+    },
+    {
+      "name": "clustering-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "clustering-ring-a-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "clustering-ring-b-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "clustering-s1"
+        }
+      ]
+    },
+    {
+      "name": "fact-check",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fact-check-stamp-frame"
+        }
+      ]
+    },
+    {
+      "name": "fact-check-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fact-check-stamp-frame"
+        }
+      ]
+    },
+    {
+      "name": "index-data",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "index-data-divider-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "index-data-e1",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "index-data-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "index-data-divider-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "index-data-e1",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "deduplicate",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "deduplicate-a-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "deduplicate-b-frame"
+        }
+      ]
+    },
+    {
+      "name": "deduplicate-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "deduplicate-a-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "deduplicate-b-frame"
+        }
+      ]
+    },
+    {
+      "name": "data-cleaning",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "data-cleaning-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "data-cleaning-handle"
+        }
+      ]
+    },
+    {
+      "name": "data-cleaning-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "data-cleaning-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "data-cleaning-handle"
+        }
+      ]
+    },
+    {
+      "name": "context-attach",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "context-attach-card-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "context-attach-pin-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "context-attach-pin-needle"
+        }
+      ]
+    },
+    {
+      "name": "context-attach-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "context-attach-card-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "context-attach-pin-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "context-attach-pin-needle"
+        }
+      ]
+    },
+    {
+      "name": "long-term-memory",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "long-term-memory-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "long-term-memory-dial"
+        }
+      ]
+    },
+    {
+      "name": "long-term-memory-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "long-term-memory-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "long-term-memory-dial"
+        }
+      ]
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "document-chat",
+      "spec": "specs/document-chat.icon.json",
+      "specSha256": "fbf9666d2c1453e0823c5647f0aeb625021d14634e7dbc02b66e57187defc9d4",
+      "actions": [
+        "document-chat",
+        "document-chat-reset",
+        "document-chat-strong",
+        "document-chat-reset-strong"
+      ]
+    },
+    {
+      "icon": "source-grounding",
+      "spec": "specs/source-grounding.icon.json",
+      "specSha256": "b5d51a002458f886d64655fe88b18e904c341008604edfa8d396a5ddff9f869c",
+      "actions": [
+        "source-grounding",
+        "source-grounding-strong"
+      ]
+    },
+    {
+      "icon": "classification",
+      "spec": "specs/classification.icon.json",
+      "specSha256": "3d2b8fa8fdd7d87f0d012f7674f56edff6a9a57aa787ec7ad48963ec1820e415",
+      "actions": [
+        "classification",
+        "classification-reset",
+        "classification-strong",
+        "classification-reset-strong"
+      ]
+    },
+    {
+      "icon": "entity-extraction",
+      "spec": "specs/entity-extraction.icon.json",
+      "specSha256": "17ba35e5fe3909c520ae6530ed51fc44072c0b181aeff2cbf8c4417620618f31",
+      "actions": [
+        "entity-extraction",
+        "entity-extraction-reset",
+        "entity-extraction-strong",
+        "entity-extraction-reset-strong"
+      ]
+    },
+    {
+      "icon": "source-rank",
+      "spec": "specs/source-rank.icon.json",
+      "specSha256": "81940093dcd7e4ea88534e924be4d62973e25148d21971bfdc7df86c06484434",
+      "actions": [
+        "source-rank",
+        "source-rank-reset",
+        "source-rank-strong",
+        "source-rank-reset-strong"
+      ]
+    }
+  ]
+}

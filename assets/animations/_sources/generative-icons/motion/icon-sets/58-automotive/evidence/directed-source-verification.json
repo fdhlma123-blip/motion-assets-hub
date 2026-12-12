@@ -1,0 +1,506 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 56,
+  "nativeTransformNodes": 206,
+  "nativeTransformMaxCoordinateError": 0.000009999999999621423,
+  "checks": [
+    {
+      "name": "electric-car",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "electric-car-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "electric-car-wheel-rear"
+        }
+      ]
+    },
+    {
+      "name": "electric-car-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "electric-car-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "electric-car-wheel-rear"
+        }
+      ]
+    },
+    {
+      "name": "parking-brake",
+      "fixedParts": [
+        "parking-brake-ring",
+        "parking-brake-p"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "parking-brake-ring",
+          "profile": "light"
+        },
+        {
+          "type": "fixed",
+          "part": "parking-brake-p",
+          "profile": "light"
+        }
+      ]
+    },
+    {
+      "name": "parking-brake-strong",
+      "fixedParts": [
+        "parking-brake-ring",
+        "parking-brake-p"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "parking-brake-ring",
+          "profile": "light"
+        },
+        {
+          "type": "fixed",
+          "part": "parking-brake-p",
+          "profile": "light"
+        }
+      ]
+    },
+    {
+      "name": "tire-pressure",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "tire-pressure-mark"
+        },
+        {
+          "type": "rigid",
+          "part": "tire-pressure-dot"
+        }
+      ]
+    },
+    {
+      "name": "tire-pressure-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "tire-pressure-mark"
+        },
+        {
+          "type": "rigid",
+          "part": "tire-pressure-dot"
+        }
+      ]
+    },
+    {
+      "name": "seatbelt",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "seatbelt-torso-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "seatbelt-head"
+        }
+      ]
+    },
+    {
+      "name": "seatbelt-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "seatbelt-torso-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "seatbelt-head"
+        }
+      ]
+    },
+    {
+      "name": "headlights",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "headlights-lamp-frame"
+        }
+      ]
+    },
+    {
+      "name": "headlights-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "headlights-lamp-frame"
+        }
+      ]
+    },
+    {
+      "name": "car-key",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "car-key-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "car-key-blade"
+        }
+      ]
+    },
+    {
+      "name": "car-key-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "car-key-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "car-key-blade"
+        }
+      ]
+    },
+    {
+      "name": "car-battery",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "car-battery-box-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "car-battery-cap-0"
+        }
+      ]
+    },
+    {
+      "name": "car-battery-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "car-battery-box-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "car-battery-cap-0"
+        }
+      ]
+    },
+    {
+      "name": "car-navigation",
+      "fixedParts": [
+        "car-navigation-screen-frame",
+        "car-navigation-start"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "car-navigation-screen-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "car-navigation-start"
+        },
+        {
+          "type": "rigid",
+          "part": "car-navigation-pin"
+        },
+        {
+          "type": "inside",
+          "part": "car-navigation-route",
+          "box": [
+            6.4,
+            9.4,
+            25.6,
+            22.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-navigation-strong",
+      "fixedParts": [
+        "car-navigation-screen-frame",
+        "car-navigation-start"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "car-navigation-screen-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "car-navigation-start"
+        },
+        {
+          "type": "rigid",
+          "part": "car-navigation-pin"
+        },
+        {
+          "type": "inside",
+          "part": "car-navigation-route",
+          "box": [
+            6.4,
+            9.4,
+            25.6,
+            22.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-wash",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "car-wash-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "car-wash-roof"
+        }
+      ]
+    },
+    {
+      "name": "car-wash-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "car-wash-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "car-wash-roof"
+        }
+      ]
+    },
+    {
+      "name": "engine-oil",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "engine-oil-can-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "engine-oil-spout"
+        }
+      ]
+    },
+    {
+      "name": "engine-oil-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "engine-oil-can-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "engine-oil-spout"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "car",
+      "spec": "specs/car.icon.json",
+      "specSha256": "dca8a61b1059b5884321744072717ef470dace52de6581d8667f13782362cbd6",
+      "actions": [
+        "car",
+        "car-strong"
+      ]
+    },
+    {
+      "icon": "fuel-pump",
+      "spec": "specs/fuel-pump.icon.json",
+      "specSha256": "9b6b92a8e7149498183366505ed934da4ec06a11127fa32f3af5c7b3d131fc77",
+      "actions": [
+        "fuel-pump",
+        "fuel-pump-strong"
+      ]
+    },
+    {
+      "icon": "speedometer",
+      "spec": "specs/speedometer.icon.json",
+      "specSha256": "5eda2277ced223ef9f1cec129027fb4148e38958ba8e0e68c23168709619f37f",
+      "actions": [
+        "speedometer",
+        "speedometer-strong"
+      ]
+    },
+    {
+      "icon": "engine",
+      "spec": "specs/engine.icon.json",
+      "specSha256": "7727d6149c49158031471dbcd61139ac881a0ebad1ab538b9aec70fc548de3f8",
+      "actions": [
+        "engine",
+        "engine-strong"
+      ]
+    },
+    {
+      "icon": "wiper",
+      "spec": "specs/wiper.icon.json",
+      "specSha256": "d3a73dc8a1037e3b876fcb02eee89f6f71f47a902e4919781b1065d96850f2c8",
+      "actions": [
+        "wiper",
+        "wiper-strong"
+      ]
+    },
+    {
+      "icon": "steering-wheel",
+      "spec": "specs/steering-wheel.icon.json",
+      "specSha256": "627685a5f55940342480b91680c32475111f5acd9f5145982cad5c5cdb7ab654",
+      "actions": [
+        "steering-wheel",
+        "steering-wheel-strong"
+      ]
+    },
+    {
+      "icon": "car-lock",
+      "spec": "specs/car-lock.icon.json",
+      "specSha256": "5dac75005979c59f67e8a7e4d341e6e31f68f87d0ae684e57f6d5234742f224c",
+      "actions": [
+        "car-lock",
+        "car-lock-reverse",
+        "car-lock-strong",
+        "car-lock-reverse-strong"
+      ]
+    },
+    {
+      "icon": "gear-shift",
+      "spec": "specs/gear-shift.icon.json",
+      "specSha256": "ce13cdc2c54924e72e03a7f19b5d04a84f1f1a3b1f4e0ced2a807e67b1809284",
+      "actions": [
+        "gear-shift",
+        "gear-shift-reverse",
+        "gear-shift-strong",
+        "gear-shift-reverse-strong"
+      ]
+    },
+    {
+      "icon": "car-window",
+      "spec": "specs/car-window.icon.json",
+      "specSha256": "8ea8cf343c84d187d1814f2d332f7b45a8f3aa65df0b07c6e900c61945572940",
+      "actions": [
+        "car-window",
+        "car-window-reverse",
+        "car-window-strong",
+        "car-window-reverse-strong"
+      ]
+    },
+    {
+      "icon": "trunk",
+      "spec": "specs/trunk.icon.json",
+      "specSha256": "886bb05d6a911227194fb9e52df5d62fcd6853c012fca3fc0c7dc040c9ecfec9",
+      "actions": [
+        "trunk",
+        "trunk-reverse",
+        "trunk-strong",
+        "trunk-reverse-strong"
+      ]
+    }
+  ]
+}

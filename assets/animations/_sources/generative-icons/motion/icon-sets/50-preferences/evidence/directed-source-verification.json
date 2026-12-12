@@ -1,0 +1,542 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 58,
+  "nativeTransformNodes": 176,
+  "nativeTransformMaxCoordinateError": 0.000010000000003174137,
+  "checks": [
+    {
+      "name": "currency",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "currency-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "appearance",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "appearance-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "appearance-handle"
+        }
+      ]
+    },
+    {
+      "name": "appearance-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "appearance-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "appearance-handle"
+        }
+      ]
+    },
+    {
+      "name": "dark-mode",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "dark-mode-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "quiet-hours",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "quiet-hours-bell-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "quiet-hours-clapper"
+        }
+      ]
+    },
+    {
+      "name": "quiet-hours-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "quiet-hours-bell-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "quiet-hours-clapper"
+        }
+      ]
+    },
+    {
+      "name": "privacy-shield",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "privacy-shield-shield-frame"
+        }
+      ]
+    },
+    {
+      "name": "privacy-shield-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "privacy-shield-shield-frame"
+        }
+      ]
+    },
+    {
+      "name": "auto-rotate",
+      "fixedParts": [
+        "auto-rotate-arrow-a",
+        "auto-rotate-head-a",
+        "auto-rotate-arrow-b",
+        "auto-rotate-head-b"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "auto-rotate-arrow-a"
+        },
+        {
+          "type": "fixed",
+          "part": "auto-rotate-head-a"
+        },
+        {
+          "type": "fixed",
+          "part": "auto-rotate-arrow-b"
+        },
+        {
+          "type": "fixed",
+          "part": "auto-rotate-head-b"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-rotate-phone-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-rotate-speaker"
+        }
+      ]
+    },
+    {
+      "name": "auto-rotate-strong",
+      "fixedParts": [
+        "auto-rotate-arrow-a",
+        "auto-rotate-head-a",
+        "auto-rotate-arrow-b",
+        "auto-rotate-head-b"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "auto-rotate-arrow-a"
+        },
+        {
+          "type": "fixed",
+          "part": "auto-rotate-head-a"
+        },
+        {
+          "type": "fixed",
+          "part": "auto-rotate-arrow-b"
+        },
+        {
+          "type": "fixed",
+          "part": "auto-rotate-head-b"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-rotate-phone-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "auto-rotate-speaker"
+        }
+      ]
+    },
+    {
+      "name": "sound-toggle",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "sound-toggle-speaker-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "sound-toggle-wave-0"
+        },
+        {
+          "type": "rigid",
+          "part": "sound-toggle-wave-1"
+        }
+      ]
+    },
+    {
+      "name": "sound-toggle-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "sound-toggle-speaker-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "sound-toggle-wave-0"
+        },
+        {
+          "type": "rigid",
+          "part": "sound-toggle-wave-1"
+        }
+      ]
+    },
+    {
+      "name": "battery-saver",
+      "fixedParts": [
+        "battery-saver-body-frame",
+        "battery-saver-stub"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "battery-saver-body-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "battery-saver-stub"
+        }
+      ]
+    },
+    {
+      "name": "battery-saver-strong",
+      "fixedParts": [
+        "battery-saver-body-frame",
+        "battery-saver-stub"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "battery-saver-body-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "battery-saver-stub"
+        }
+      ]
+    },
+    {
+      "name": "mobile-data",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "mobile-data-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "reset-settings",
+      "fixedParts": [
+        "reset-settings-track-0",
+        "reset-settings-track-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "reset-settings-track-0"
+        },
+        {
+          "type": "fixed",
+          "part": "reset-settings-track-1"
+        },
+        {
+          "type": "rigid",
+          "part": "reset-settings-ring"
+        },
+        {
+          "type": "rigid",
+          "part": "reset-settings-knob-0"
+        },
+        {
+          "type": "rigid",
+          "part": "reset-settings-knob-1"
+        }
+      ]
+    },
+    {
+      "name": "reset-settings-strong",
+      "fixedParts": [
+        "reset-settings-track-0",
+        "reset-settings-track-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "reset-settings-track-0"
+        },
+        {
+          "type": "fixed",
+          "part": "reset-settings-track-1"
+        },
+        {
+          "type": "rigid",
+          "part": "reset-settings-ring"
+        },
+        {
+          "type": "rigid",
+          "part": "reset-settings-knob-0"
+        },
+        {
+          "type": "rigid",
+          "part": "reset-settings-knob-1"
+        }
+      ]
+    },
+    {
+      "name": "startup-apps",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "startup-apps-body"
+        },
+        {
+          "type": "rigid",
+          "part": "startup-apps-fin-l"
+        },
+        {
+          "type": "rigid",
+          "part": "startup-apps-fin-r"
+        }
+      ]
+    },
+    {
+      "name": "startup-apps-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "startup-apps-body"
+        },
+        {
+          "type": "rigid",
+          "part": "startup-apps-fin-l"
+        },
+        {
+          "type": "rigid",
+          "part": "startup-apps-fin-r"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "language",
+      "spec": "specs/language.icon.json",
+      "specSha256": "47c7e62cbe79bccde1ecca507fcc45abdcf404deb6dd62a2039dec4a5efec05a",
+      "actions": [
+        "language",
+        "language-strong"
+      ]
+    },
+    {
+      "icon": "region",
+      "spec": "specs/region.icon.json",
+      "specSha256": "1508153bb444f80c6f8ed064aa0686bbf1bbd90663b7e6992715d714b5696410",
+      "actions": [
+        "region",
+        "region-strong"
+      ]
+    },
+    {
+      "icon": "shortcut-key",
+      "spec": "specs/shortcut-key.icon.json",
+      "specSha256": "622e6948059a1bb733868f41cc50c7609e9ae64dd1c55891c294cbf6a9f286d6",
+      "actions": [
+        "shortcut-key",
+        "shortcut-key-strong"
+      ]
+    },
+    {
+      "icon": "mouse",
+      "spec": "specs/mouse.icon.json",
+      "specSha256": "ee021217372aebcb9f6d256ae72f28a55e1046ce436bfd457811a1f26665325f",
+      "actions": [
+        "mouse",
+        "mouse-strong"
+      ]
+    },
+    {
+      "icon": "haptic-feedback",
+      "spec": "specs/haptic-feedback.icon.json",
+      "specSha256": "708067bf75f1263f59296ac1b57365c021c2dcf37ccf39bddff0f561f38d1b4b",
+      "actions": [
+        "haptic-feedback",
+        "haptic-feedback-strong"
+      ]
+    },
+    {
+      "icon": "auto-update",
+      "spec": "specs/auto-update.icon.json",
+      "specSha256": "a7f4cee0a2ff4aedb56400874413dc7a8e79744ee56e4274ca3a762c302cce49",
+      "actions": [
+        "auto-update",
+        "auto-update-strong"
+      ]
+    },
+    {
+      "icon": "pointer-speed",
+      "spec": "specs/pointer-speed.icon.json",
+      "specSha256": "436d2afb17bed4323d40c331200cda9b5ce71c57dec75a72df796aa553f5eee2",
+      "actions": [
+        "pointer-speed",
+        "pointer-speed-strong"
+      ]
+    },
+    {
+      "icon": "advanced-settings",
+      "spec": "specs/advanced-settings.icon.json",
+      "specSha256": "25579024972d92dc8f7e00573e1c4a6030151c8535ad1a17a6c640a20d328a56",
+      "actions": [
+        "advanced-settings",
+        "advanced-settings-strong"
+      ]
+    },
+    {
+      "icon": "trackpad",
+      "spec": "specs/trackpad.icon.json",
+      "specSha256": "4a52821a385942323a70069d86c0f43b0d4cb9d355101a2378b131c4a6e973b9",
+      "actions": [
+        "trackpad",
+        "trackpad-strong"
+      ]
+    }
+  ],
+  "clearance": {
+    "rules": 66,
+    "minimums": {
+      "appearance handle clear of the band": 3.9700208369308614,
+      "privacy-shield eye clear of the shield wall at Bold": 2.5,
+      "auto-rotate phone / arrow-a": 1.6737538908291265,
+      "auto-rotate phone / arrow-b": 1.6318574598326716,
+      "auto-rotate phone / head-a": 1.0792397863323244,
+      "auto-rotate phone / head-b": 1.050985955847683,
+      "sound-toggle wave-0 / wave-1": 1.4989910918381435,
+      "battery-saver leaf clear of the battery wall at Bold": 0.8301801440429699,
+      "battery-saver charge block clear of the battery wall at Bold": 2.1499999999999986,
+      "mobile-data down arrow / bar-0": 1.5,
+      "mobile-data up arrow / down head": 1.9675600000000006,
+      "mobile-data bar-0 / bar-1": 1.5,
+      "reset-settings knob-0 / ring": 2.245088225241424,
+      "reset-settings knob-1 / ring": 1.8271498264277484,
+      "reset-settings knob-0 / knob-1": 2.3999999999999986
+    },
+    "errors": []
+  }
+}

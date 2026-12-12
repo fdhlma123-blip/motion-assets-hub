@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "callback",
+      "frames": 145
+    },
+    {
+      "name": "callback-reset",
+      "frames": 145
+    },
+    {
+      "name": "callback-strong",
+      "frames": 145
+    },
+    {
+      "name": "callback-reset-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.962565488281246,
+  "gaps": {
+    "callback receiver remains visible": 1,
+    "callback return route above receiver": 1.683003403386639,
+    "callback return head above receiver": 1.7369849655375669,
+    "callback full inner barb clear of curved stem": 1.3197242606081359
+  },
+  "checks": 3646,
+  "errors": [],
+  "exceptions": {
+    "support-ticket": "Body and stub share a closed seam at the source, open during tear and close during preview reset. These intentionally adjoining parts are not treated as unrelated gap pairs. Both rims must remain complete and fully opaque.",
+    "help-center": "Rigid 90-degree symmetry; equivalent aggregate endpoints require current native raster proof.",
+    "support-agent": "Band/earpiece and boom/hinge intentionally share opaque endpoints."
+  }
+}

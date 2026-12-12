@@ -1,0 +1,169 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "heart-rate",
+      "frames": 145
+    },
+    {
+      "name": "heart-rate-reset",
+      "frames": 145
+    },
+    {
+      "name": "heart-rate-strong",
+      "frames": 145
+    },
+    {
+      "name": "heart-rate-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "dumbbell",
+      "frames": 145
+    },
+    {
+      "name": "dumbbell-strong",
+      "frames": 145
+    },
+    {
+      "name": "running",
+      "frames": 145
+    },
+    {
+      "name": "running-strong",
+      "frames": 145
+    },
+    {
+      "name": "water-intake",
+      "frames": 145
+    },
+    {
+      "name": "water-intake-reset",
+      "frames": 145
+    },
+    {
+      "name": "water-intake-strong",
+      "frames": 145
+    },
+    {
+      "name": "water-intake-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "sleep-tracking",
+      "frames": 145
+    },
+    {
+      "name": "sleep-tracking-strong",
+      "frames": 145
+    },
+    {
+      "name": "syringe",
+      "frames": 145
+    },
+    {
+      "name": "syringe-reset",
+      "frames": 145
+    },
+    {
+      "name": "syringe-strong",
+      "frames": 145
+    },
+    {
+      "name": "syringe-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "weight-scale",
+      "frames": 145
+    },
+    {
+      "name": "weight-scale-reset",
+      "frames": 145
+    },
+    {
+      "name": "weight-scale-strong",
+      "frames": 145
+    },
+    {
+      "name": "weight-scale-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "blood-pressure",
+      "frames": 145
+    },
+    {
+      "name": "blood-pressure-reset",
+      "frames": 145
+    },
+    {
+      "name": "blood-pressure-strong",
+      "frames": 145
+    },
+    {
+      "name": "blood-pressure-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "yoga",
+      "frames": 145
+    },
+    {
+      "name": "yoga-reset",
+      "frames": 145
+    },
+    {
+      "name": "yoga-strong",
+      "frames": 145
+    },
+    {
+      "name": "yoga-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "jump-rope",
+      "frames": 145
+    },
+    {
+      "name": "jump-rope-strong",
+      "frames": 145
+    },
+    {
+      "name": "dna",
+      "frames": 145
+    },
+    {
+      "name": "dna-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.1,
+  "gaps": {
+    "heart-rate trace / heart-frame": 1.4395431207184397,
+    "dumbbell plate-lo / plate-li": 0.9999919272395528,
+    "dumbbell plate-ri / plate-ro": 0.999991605529722,
+    "running head-frame / torso": 1.3459512921945227,
+    "running head-frame / arm-f": 0.6623426605203924,
+    "sleep-tracking z-near / moon-frame": 0.9798320208597273,
+    "sleep-tracking z-near / z-far": 1.6455099999999998,
+    "syringe thumb / flange": 1.000001790178111,
+    "weight-scale window / body": 1.3088299999999995,
+    "weight-scale needle / window": 0.9750619064119759,
+    "blood-pressure needle / dial-frame": 1.0994972733747823,
+    "blood-pressure bulb-frame / dial-frame": 2.29332496212884,
+    "yoga spiral / roll-frame": 0.9988889748870347,
+    "jump-rope handle-l-frame / handle-r-frame": 11.501441512908935,
+    "dna rung-0 / strand-a": 1.0886407938062033,
+    "dna rung-0 / strand-b": 1.0886407938062024,
+    "dna rung-1 / strand-a": 1.0944394941273163,
+    "dna rung-1 / strand-b": 1.0944394941273163,
+    "dna rung-2 / strand-a": 1.0893213017760743,
+    "dna rung-2 / strand-b": 1.0893213017760726,
+    "dna rung-0 / rung-1": 1.3399999999999999,
+    "dna rung-1 / rung-2": 1.3399999999999999
+  },
+  "checks": 45534,
+  "errors": [],
+  "exceptions": {}
+}

@@ -1,0 +1,607 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 60,
+  "nativeTransformNodes": 156,
+  "nativeTransformMaxCoordinateError": 0.000010535892222662824,
+  "checks": [
+    {
+      "name": "pen-tool",
+      "fixedParts": [
+        "pen-tool-path",
+        "pen-tool-start",
+        "pen-tool-anchor"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "pen-tool-path"
+        },
+        {
+          "type": "fixed",
+          "part": "pen-tool-start"
+        },
+        {
+          "type": "fixed",
+          "part": "pen-tool-anchor"
+        },
+        {
+          "type": "rigid",
+          "part": "pen-tool-nib"
+        },
+        {
+          "type": "rigid",
+          "part": "pen-tool-barrel"
+        }
+      ]
+    },
+    {
+      "name": "pen-tool-strong",
+      "fixedParts": [
+        "pen-tool-path",
+        "pen-tool-start",
+        "pen-tool-anchor"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "pen-tool-path"
+        },
+        {
+          "type": "fixed",
+          "part": "pen-tool-start"
+        },
+        {
+          "type": "fixed",
+          "part": "pen-tool-anchor"
+        },
+        {
+          "type": "rigid",
+          "part": "pen-tool-nib"
+        },
+        {
+          "type": "rigid",
+          "part": "pen-tool-barrel"
+        }
+      ]
+    },
+    {
+      "name": "brush",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "brush-bristles-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "brush-ferrule"
+        },
+        {
+          "type": "rigid",
+          "part": "brush-handle"
+        }
+      ]
+    },
+    {
+      "name": "brush-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "brush-bristles-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "brush-ferrule"
+        },
+        {
+          "type": "rigid",
+          "part": "brush-handle"
+        }
+      ]
+    },
+    {
+      "name": "corner-radius",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "corner-radius-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "line-tool",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "line-tool-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "rectangle-tool",
+      "fixedParts": [
+        "rectangle-tool-origin"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "rectangle-tool-origin"
+        }
+      ]
+    },
+    {
+      "name": "rectangle-tool-strong",
+      "fixedParts": [
+        "rectangle-tool-origin"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "rectangle-tool-origin"
+        }
+      ]
+    },
+    {
+      "name": "ellipse-tool",
+      "fixedParts": [
+        "ellipse-tool-anchor"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "ellipse-tool-anchor"
+        }
+      ]
+    },
+    {
+      "name": "ellipse-tool-strong",
+      "fixedParts": [
+        "ellipse-tool-anchor"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "ellipse-tool-anchor"
+        }
+      ]
+    },
+    {
+      "name": "polygon-tool",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "polygon-tool-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "fill-bucket",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fill-bucket-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "fill-bucket-handle"
+        }
+      ]
+    },
+    {
+      "name": "fill-bucket-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fill-bucket-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "fill-bucket-handle"
+        }
+      ]
+    },
+    {
+      "name": "eyedropper",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "eyedropper-cone"
+        },
+        {
+          "type": "rigid",
+          "part": "eyedropper-tube"
+        },
+        {
+          "type": "rigid",
+          "part": "eyedropper-collar"
+        }
+      ]
+    },
+    {
+      "name": "eyedropper-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "eyedropper-cone"
+        },
+        {
+          "type": "rigid",
+          "part": "eyedropper-tube"
+        },
+        {
+          "type": "rigid",
+          "part": "eyedropper-collar"
+        }
+      ]
+    },
+    {
+      "name": "group-objects",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "group-objects-square"
+        },
+        {
+          "type": "rigid",
+          "part": "group-objects-circle"
+        }
+      ]
+    },
+    {
+      "name": "group-objects-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "group-objects-square"
+        },
+        {
+          "type": "rigid",
+          "part": "group-objects-circle"
+        }
+      ]
+    },
+    {
+      "name": "align-objects",
+      "fixedParts": [
+        "align-objects-guide"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "align-objects-guide"
+        },
+        {
+          "type": "rigid",
+          "part": "align-objects-block-0"
+        },
+        {
+          "type": "rigid",
+          "part": "align-objects-block-1"
+        },
+        {
+          "type": "rigid",
+          "part": "align-objects-block-2"
+        }
+      ]
+    },
+    {
+      "name": "align-objects-strong",
+      "fixedParts": [
+        "align-objects-guide"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "align-objects-guide"
+        },
+        {
+          "type": "rigid",
+          "part": "align-objects-block-0"
+        },
+        {
+          "type": "rigid",
+          "part": "align-objects-block-1"
+        },
+        {
+          "type": "rigid",
+          "part": "align-objects-block-2"
+        }
+      ]
+    },
+    {
+      "name": "magic-wand",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "magic-wand-stick"
+        }
+      ]
+    },
+    {
+      "name": "magic-wand-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "magic-wand-stick"
+        }
+      ]
+    },
+    {
+      "name": "transform-tool",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "transform-tool-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "rotate-tool",
+      "fixedParts": [
+        "rotate-tool-arc",
+        "rotate-tool-head"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "rotate-tool-arc"
+        },
+        {
+          "type": "fixed",
+          "part": "rotate-tool-head"
+        },
+        {
+          "type": "rigid",
+          "part": "rotate-tool-square-frame"
+        }
+      ]
+    },
+    {
+      "name": "rotate-tool-strong",
+      "fixedParts": [
+        "rotate-tool-arc",
+        "rotate-tool-head"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "rotate-tool-arc"
+        },
+        {
+          "type": "fixed",
+          "part": "rotate-tool-head"
+        },
+        {
+          "type": "rigid",
+          "part": "rotate-tool-square-frame"
+        }
+      ]
+    },
+    {
+      "name": "snap-to-grid",
+      "fixedParts": [
+        "snap-to-grid-dot-7-7",
+        "snap-to-grid-dot-25-25"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "snap-to-grid-dot-7-7"
+        },
+        {
+          "type": "fixed",
+          "part": "snap-to-grid-dot-25-25"
+        },
+        {
+          "type": "rigid",
+          "part": "snap-to-grid-object-frame"
+        }
+      ]
+    },
+    {
+      "name": "snap-to-grid-strong",
+      "fixedParts": [
+        "snap-to-grid-dot-7-7",
+        "snap-to-grid-dot-25-25"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "snap-to-grid-dot-7-7"
+        },
+        {
+          "type": "fixed",
+          "part": "snap-to-grid-dot-25-25"
+        },
+        {
+          "type": "rigid",
+          "part": "snap-to-grid-object-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "eraser",
+      "spec": "specs/eraser.icon.json",
+      "specSha256": "0c2b20196e827630aa25fc8515c1aeda119f6ae1d1c0c1a6ca85274113ff8bac",
+      "actions": [
+        "eraser",
+        "eraser-reverse",
+        "eraser-strong",
+        "eraser-reverse-strong"
+      ]
+    },
+    {
+      "icon": "lasso-select",
+      "spec": "specs/lasso-select.icon.json",
+      "specSha256": "3dbbb10a3efdd92a86af698fbd774a9bda69b837ed8836adcc1de6b6fb9e18bb",
+      "actions": [
+        "lasso-select",
+        "lasso-select-strong"
+      ]
+    },
+    {
+      "icon": "mirror-tool",
+      "spec": "specs/mirror-tool.icon.json",
+      "specSha256": "9f69f2fc35a6d5cefa75d9e4602b4b922c05e38546b8f41020f3a6403fb11a10",
+      "actions": [
+        "mirror-tool",
+        "mirror-tool-strong"
+      ]
+    },
+    {
+      "icon": "ruler-guides",
+      "spec": "specs/ruler-guides.icon.json",
+      "specSha256": "08fabfcaae0ce82f0f8b97c0a8466da5973ff4dec58e40f37153f1b53415e338",
+      "actions": [
+        "ruler-guides",
+        "ruler-guides-strong"
+      ]
+    },
+    {
+      "icon": "scissors",
+      "spec": "specs/scissors.icon.json",
+      "specSha256": "8b0ce50a0caa62448eecac05deef3f98cd89e297664b2fdc6cf93b1e4670d810",
+      "actions": [
+        "scissors",
+        "scissors-strong"
+      ]
+    }
+  ]
+}

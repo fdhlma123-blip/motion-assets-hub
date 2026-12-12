@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "checks": 13316,
+  "actions": [
+    {
+      "name": "overfitting",
+      "frames": 145
+    },
+    {
+      "name": "overfitting-strong",
+      "frames": 145
+    },
+    {
+      "name": "hyperparameter",
+      "frames": 145
+    },
+    {
+      "name": "hyperparameter-strong",
+      "frames": 145
+    },
+    {
+      "name": "distillation",
+      "frames": 145
+    },
+    {
+      "name": "distillation-strong",
+      "frames": 145
+    },
+    {
+      "name": "data-shuffle",
+      "frames": 145
+    },
+    {
+      "name": "data-shuffle-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.1999999999999993,
+  "minimumAdapterGap": 32,
+  "maximumGpuJointError": 0,
+  "maximumRailJointError": 0.000009999999999621423
+}

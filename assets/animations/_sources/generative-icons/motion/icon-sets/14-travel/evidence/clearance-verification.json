@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "suitcase",
+      "paintedBoundsChecked": 1450
+    },
+    {
+      "name": "suitcase-retract",
+      "paintedBoundsChecked": 1450
+    },
+    {
+      "name": "suitcase-strong",
+      "paintedBoundsChecked": 1450
+    },
+    {
+      "name": "suitcase-retract-strong",
+      "paintedBoundsChecked": 1450
+    },
+    {
+      "name": "hotel",
+      "paintedBoundsChecked": 1595
+    },
+    {
+      "name": "hotel-strong",
+      "paintedBoundsChecked": 1595
+    },
+    {
+      "name": "map",
+      "paintedBoundsChecked": 1015
+    },
+    {
+      "name": "map-strong",
+      "paintedBoundsChecked": 1015
+    },
+    {
+      "name": "route",
+      "paintedBoundsChecked": 1152
+    },
+    {
+      "name": "route-reset",
+      "paintedBoundsChecked": 866
+    },
+    {
+      "name": "route-strong",
+      "paintedBoundsChecked": 1146
+    },
+    {
+      "name": "route-reset-strong",
+      "paintedBoundsChecked": 866
+    }
+  ],
+  "minimumPaintedMargin": 3.0263999999999998,
+  "attachmentChecks": 1447,
+  "negativeSpaceChecks": 0
+}

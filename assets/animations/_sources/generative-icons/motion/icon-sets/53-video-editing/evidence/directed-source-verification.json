@@ -1,0 +1,482 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 70,
+  "nativeTransformNodes": 78,
+  "nativeTransformMaxCoordinateError": 0.000011172699664996344,
+  "checks": [
+    {
+      "name": "cut-clip",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "cut-clip-clip-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "cut-clip-blade-handle"
+        },
+        {
+          "type": "rigid",
+          "part": "cut-clip-blade-stem"
+        }
+      ]
+    },
+    {
+      "name": "cut-clip-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "cut-clip-clip-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "cut-clip-blade-handle"
+        },
+        {
+          "type": "rigid",
+          "part": "cut-clip-blade-stem"
+        }
+      ]
+    },
+    {
+      "name": "rotate-clip",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "rotate-clip-frame-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "rotate-clip-play"
+        }
+      ]
+    },
+    {
+      "name": "rotate-clip-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "rotate-clip-frame-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "rotate-clip-play"
+        }
+      ]
+    },
+    {
+      "name": "green-screen",
+      "fixedParts": [
+        "green-screen-head",
+        "green-screen-shoulders"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "green-screen-head"
+        },
+        {
+          "type": "fixed",
+          "part": "green-screen-shoulders"
+        }
+      ]
+    },
+    {
+      "name": "green-screen-strong",
+      "fixedParts": [
+        "green-screen-head",
+        "green-screen-shoulders"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "green-screen-head"
+        },
+        {
+          "type": "fixed",
+          "part": "green-screen-shoulders"
+        }
+      ]
+    },
+    {
+      "name": "resolution",
+      "fixedParts": [
+        "resolution-frame-frame",
+        "resolution-axis-v",
+        "resolution-axis-h"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "resolution-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "resolution-axis-v"
+        },
+        {
+          "type": "fixed",
+          "part": "resolution-axis-h"
+        }
+      ]
+    },
+    {
+      "name": "resolution-strong",
+      "fixedParts": [
+        "resolution-frame-frame",
+        "resolution-axis-v",
+        "resolution-axis-h"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "resolution-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "resolution-axis-v"
+        },
+        {
+          "type": "fixed",
+          "part": "resolution-axis-h"
+        }
+      ]
+    },
+    {
+      "name": "voiceover",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "voiceover-capsule-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "voiceover-cradle"
+        }
+      ]
+    },
+    {
+      "name": "voiceover-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "voiceover-capsule-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "voiceover-cradle"
+        }
+      ]
+    },
+    {
+      "name": "screen-record",
+      "fixedParts": [
+        "screen-record-screen-frame",
+        "screen-record-neck",
+        "screen-record-base"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "screen-record-screen-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "screen-record-neck"
+        },
+        {
+          "type": "fixed",
+          "part": "screen-record-base"
+        }
+      ]
+    },
+    {
+      "name": "screen-record-strong",
+      "fixedParts": [
+        "screen-record-screen-frame",
+        "screen-record-neck",
+        "screen-record-base"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "screen-record-screen-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "screen-record-neck"
+        },
+        {
+          "type": "fixed",
+          "part": "screen-record-base"
+        }
+      ]
+    },
+    {
+      "name": "add-caption",
+      "fixedParts": [
+        "add-caption-frame-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "add-caption-frame-frame"
+        }
+      ]
+    },
+    {
+      "name": "add-caption-strong",
+      "fixedParts": [
+        "add-caption-frame-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "add-caption-frame-frame"
+        }
+      ]
+    },
+    {
+      "name": "render-progress",
+      "fixedParts": [
+        "render-progress-frame-frame",
+        "render-progress-track"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "render-progress-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "render-progress-track"
+        }
+      ]
+    },
+    {
+      "name": "render-progress-strong",
+      "fixedParts": [
+        "render-progress-frame-frame",
+        "render-progress-track"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "render-progress-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "render-progress-track"
+        }
+      ]
+    }
+  ],
+  "drawingChecks": {
+    "frames": 2900,
+    "contracts": [
+      "cut-clip: blade handle remains joined to stem",
+      "voiceover: centred waveform bars with 1-unit painted clearance",
+      "screen-record: monitor stand joins screen and foot"
+    ],
+    "minimumArrowClipGap": null,
+    "minimumWaveformGap": 1.3999999999999986
+  },
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "trim-clip",
+      "spec": "specs/trim-clip.icon.json",
+      "specSha256": "62ac3b4b1820e98314cfad2a9f3df73bb520819932071fe06d7c5b7eb8f8db1f",
+      "actions": [
+        "trim-clip",
+        "trim-clip-reverse",
+        "trim-clip-strong",
+        "trim-clip-reverse-strong"
+      ]
+    },
+    {
+      "icon": "transition",
+      "spec": "specs/transition.icon.json",
+      "specSha256": "98e0018752c0dc9330c4aa78e3bd0e83c28025bcabaadb1d9c568a5d68ee0117",
+      "actions": [
+        "transition",
+        "transition-reverse",
+        "transition-strong",
+        "transition-reverse-strong"
+      ]
+    },
+    {
+      "icon": "speed-ramp",
+      "spec": "specs/speed-ramp.icon.json",
+      "specSha256": "4fa62abd9d17d7239486eee261600d6cbb95ecc72d69a1b2b76cc11db144aa4a",
+      "actions": [
+        "speed-ramp",
+        "speed-ramp-reset",
+        "speed-ramp-strong",
+        "speed-ramp-reset-strong"
+      ]
+    },
+    {
+      "icon": "reverse-clip",
+      "spec": "specs/reverse-clip.icon.json",
+      "specSha256": "9a8772a73ad312866acea32c2306769de57bfc0c681c7cdae39dacbf20166f38",
+      "actions": [
+        "reverse-clip",
+        "reverse-clip-reverse",
+        "reverse-clip-strong",
+        "reverse-clip-reverse-strong"
+      ]
+    },
+    {
+      "icon": "stabilize",
+      "spec": "specs/stabilize.icon.json",
+      "specSha256": "0487b008caf06a18d33f9eb133a65e1ee838074cc833169a6a99b2ab938dab8a",
+      "actions": [
+        "stabilize",
+        "stabilize-strong"
+      ]
+    },
+    {
+      "icon": "thumbnail",
+      "spec": "specs/thumbnail.icon.json",
+      "specSha256": "5468b7f6a461c4bee3188a6844647dc1a0eb35af1ae3b048df6367a720f739c9",
+      "actions": [
+        "thumbnail",
+        "thumbnail-strong"
+      ]
+    },
+    {
+      "icon": "export-video",
+      "spec": "specs/export-video.icon.json",
+      "specSha256": "6d0f6e3aac0c16a0c3dd1024d33e0f44ff7cf8fc336109bb38f97852e1b89283",
+      "actions": [
+        "export-video",
+        "export-video-strong"
+      ]
+    },
+    {
+      "icon": "aspect-ratio",
+      "spec": "specs/aspect-ratio.icon.json",
+      "specSha256": "976aab06757a762cd0e4269634c90c37409f2be42ec99025af1128dbb8a81df0",
+      "actions": [
+        "aspect-ratio",
+        "aspect-ratio-reverse",
+        "aspect-ratio-strong",
+        "aspect-ratio-reverse-strong"
+      ]
+    },
+    {
+      "icon": "mute-track",
+      "spec": "specs/mute-track.icon.json",
+      "specSha256": "acdc3f4946c239b9282428ce5b2533fbcc5cef19176d75cc086b851d5deae6d9",
+      "actions": [
+        "mute-track",
+        "mute-track-reverse",
+        "mute-track-strong",
+        "mute-track-reverse-strong"
+      ]
+    },
+    {
+      "icon": "clapperboard",
+      "spec": "specs/clapperboard.icon.json",
+      "specSha256": "cb61b7eba57eb91af78ce9a06e2514ed3947bbce833f067f10d78395abdbea01",
+      "actions": [
+        "clapperboard",
+        "clapperboard-strong"
+      ]
+    },
+    {
+      "icon": "merge-clips",
+      "spec": "specs/merge-clips.icon.json",
+      "specSha256": "e1afa37e8ec9a501d355cafac8244c4438305ea8e3e191e6e8ed0a9f70946ed9",
+      "actions": [
+        "merge-clips",
+        "merge-clips-reverse",
+        "merge-clips-strong",
+        "merge-clips-reverse-strong"
+      ]
+    },
+    {
+      "icon": "video-filter",
+      "spec": "specs/video-filter.icon.json",
+      "specSha256": "8ab90a0be12f275114c106f6353723f4ad1878297a2127ed2390026a38b4f040",
+      "actions": [
+        "video-filter",
+        "video-filter-reverse",
+        "video-filter-strong",
+        "video-filter-reverse-strong"
+      ]
+    }
+  ]
+}

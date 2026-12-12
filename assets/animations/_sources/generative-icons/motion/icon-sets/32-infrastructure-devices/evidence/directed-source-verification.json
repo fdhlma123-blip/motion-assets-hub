@@ -1,0 +1,340 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 42,
+  "nativeTransformNodes": 26,
+  "nativeTransformMaxCoordinateError": 0.000010788997132138434,
+  "checks": [
+    {
+      "name": "hard-drive",
+      "fixedParts": [
+        "hard-drive-body-frame",
+        "hard-drive-hub",
+        "hard-drive-status-1",
+        "hard-drive-status-2"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "hard-drive-body-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "hard-drive-hub"
+        },
+        {
+          "type": "fixed",
+          "part": "hard-drive-status-1"
+        },
+        {
+          "type": "fixed",
+          "part": "hard-drive-status-2"
+        },
+        {
+          "type": "rigid",
+          "part": "hard-drive-platter"
+        },
+        {
+          "type": "rigid",
+          "part": "hard-drive-platter-solid"
+        }
+      ]
+    },
+    {
+      "name": "hard-drive-strong",
+      "fixedParts": [
+        "hard-drive-body-frame",
+        "hard-drive-hub",
+        "hard-drive-status-1",
+        "hard-drive-status-2"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "hard-drive-body-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "hard-drive-hub"
+        },
+        {
+          "type": "fixed",
+          "part": "hard-drive-status-1"
+        },
+        {
+          "type": "fixed",
+          "part": "hard-drive-status-2"
+        },
+        {
+          "type": "rigid",
+          "part": "hard-drive-platter"
+        },
+        {
+          "type": "rigid",
+          "part": "hard-drive-platter-solid"
+        }
+      ]
+    },
+    {
+      "name": "load-balancer",
+      "fixedParts": [
+        "load-balancer-hub-frame",
+        "load-balancer-trunk",
+        "load-balancer-branch-l",
+        "load-balancer-branch-r",
+        "load-balancer-target-r-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "load-balancer-hub-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-trunk"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-branch-l"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-branch-r"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-target-r-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "load-balancer-packet"
+        },
+        {
+          "type": "rigid",
+          "part": "load-balancer-target-l-frame"
+        }
+      ]
+    },
+    {
+      "name": "load-balancer-strong",
+      "fixedParts": [
+        "load-balancer-hub-frame",
+        "load-balancer-trunk",
+        "load-balancer-branch-l",
+        "load-balancer-branch-r",
+        "load-balancer-target-r-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "load-balancer-hub-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-trunk"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-branch-l"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-branch-r"
+        },
+        {
+          "type": "fixed",
+          "part": "load-balancer-target-r-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "load-balancer-packet"
+        },
+        {
+          "type": "rigid",
+          "part": "load-balancer-target-l-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "server",
+      "spec": "specs/server.icon.json",
+      "specSha256": "69b89b9af04acc43301e89d37b1683152d3dc8681ecd4615101bb82f70786f49",
+      "actions": [
+        "server",
+        "server-strong"
+      ]
+    },
+    {
+      "icon": "database",
+      "spec": "specs/database.icon.json",
+      "specSha256": "ab9e101a645dc2263d7d52a19a7678b7ea88474a75931d0ce9774e0ed733d9f6",
+      "actions": [
+        "database",
+        "database-strong"
+      ]
+    },
+    {
+      "icon": "processor",
+      "spec": "specs/processor.icon.json",
+      "specSha256": "6cbda41c967128c0c22c9c9c0c2aea4e9bfc586ad92607969ff450aef8328bff",
+      "actions": [
+        "processor",
+        "processor-strong"
+      ]
+    },
+    {
+      "icon": "memory-chip",
+      "spec": "specs/memory-chip.icon.json",
+      "specSha256": "f3f974fc0807baa01e5b12224e32e6f5cdc8001eeb2df0cd5e949ca7966f83b7",
+      "actions": [
+        "memory-chip",
+        "memory-chip-strong"
+      ]
+    },
+    {
+      "icon": "ethernet",
+      "spec": "specs/ethernet.icon.json",
+      "specSha256": "5080b1c59da06a3a9238673d2c39f6f3dfa4ae06d7716ce8f9858d9697de2512",
+      "actions": [
+        "ethernet",
+        "ethernet-strong"
+      ]
+    },
+    {
+      "icon": "router",
+      "spec": "specs/router.icon.json",
+      "specSha256": "339af0624380175843a3520d949b3573dd162860d41e6484ac2fec598bf61cf1",
+      "actions": [
+        "router",
+        "router-strong"
+      ]
+    },
+    {
+      "icon": "firewall",
+      "spec": "specs/firewall.icon.json",
+      "specSha256": "1b32431a61f3c1632cd92b3c2d0c807e6b8e4d947b93a0076b240730d0097373",
+      "actions": [
+        "firewall",
+        "firewall-strong"
+      ]
+    },
+    {
+      "icon": "usb-drive",
+      "spec": "specs/usb-drive.icon.json",
+      "specSha256": "688877a71428ca96231d3a7fda4ec7ef0f3e3593e3a3e25c54483a4d6719a812",
+      "actions": [
+        "usb-drive",
+        "usb-drive-strong"
+      ]
+    },
+    {
+      "icon": "network-switch",
+      "spec": "specs/network-switch.icon.json",
+      "specSha256": "1b3c73261819912034353f59784d909ce0def39efe71c13cbddd1936039c50aa",
+      "actions": [
+        "network-switch",
+        "network-switch-strong"
+      ]
+    },
+    {
+      "icon": "cooling-fan",
+      "spec": "specs/cooling-fan.icon.json",
+      "specSha256": "384e39367b0afb4620909a4e83ea02474de228a04d8169e956173978c2590771",
+      "actions": [
+        "cooling-fan",
+        "cooling-fan-strong"
+      ]
+    },
+    {
+      "icon": "sd-card",
+      "spec": "specs/sd-card.icon.json",
+      "specSha256": "d19c0093d4e0b531596ef4c7b5610ce0ea6ce53db919166f475fd9b8c29204a9",
+      "actions": [
+        "sd-card",
+        "sd-card-strong"
+      ]
+    },
+    {
+      "icon": "satellite-dish",
+      "spec": "specs/satellite-dish.icon.json",
+      "specSha256": "1b6db06edf2fcb149fc79056ecdac73f344fedaca801aeec10a308929243ca1d",
+      "actions": [
+        "satellite-dish",
+        "satellite-dish-strong"
+      ]
+    },
+    {
+      "icon": "smartwatch",
+      "spec": "specs/smartwatch.icon.json",
+      "specSha256": "924be149c07707080caa7e4e92ac271f54efcb9052a3367b348c4c51f1ac6d5c",
+      "actions": [
+        "smartwatch",
+        "smartwatch-strong"
+      ]
+    },
+    {
+      "icon": "tablet",
+      "spec": "specs/tablet.icon.json",
+      "specSha256": "c383ff0d75246b797aa9c0828cf042ae02a265b214192ca7540f5e7ee65f612f",
+      "actions": [
+        "tablet",
+        "tablet-strong"
+      ]
+    },
+    {
+      "icon": "projector",
+      "spec": "specs/projector.icon.json",
+      "specSha256": "0fe866ed89562ee8ea38ace0a5b439022f9c258ab7776348253cbef517cd170a",
+      "actions": [
+        "projector",
+        "projector-strong"
+      ]
+    },
+    {
+      "icon": "drone",
+      "spec": "specs/drone.icon.json",
+      "specSha256": "c21db3164baa88ec9ea5d87693ce402537733d8319c8fc42600afa76e42f6737",
+      "actions": [
+        "drone",
+        "drone-strong"
+      ]
+    },
+    {
+      "icon": "remote-control",
+      "spec": "specs/remote-control.icon.json",
+      "specSha256": "baa30cd91496481d3637e57474e85b94f6fcf97222574c972ae3f34b1d429065",
+      "actions": [
+        "remote-control",
+        "remote-control-strong"
+      ]
+    },
+    {
+      "icon": "circuit-board",
+      "spec": "specs/circuit-board.icon.json",
+      "specSha256": "352e68efeb970d8e6faf29755f312feba4f5ab654ad6031731e6485590adf3a9",
+      "actions": [
+        "circuit-board",
+        "circuit-board-strong"
+      ]
+    }
+  ]
+}

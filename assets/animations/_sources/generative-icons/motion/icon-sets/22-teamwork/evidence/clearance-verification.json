@@ -1,0 +1,469 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "team-presence",
+      "frames": 145
+    },
+    {
+      "name": "team-presence-reset",
+      "frames": 145
+    },
+    {
+      "name": "team-presence-strong",
+      "frames": 145
+    },
+    {
+      "name": "team-presence-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "assign-task",
+      "frames": 145
+    },
+    {
+      "name": "assign-task-reset",
+      "frames": 145
+    },
+    {
+      "name": "assign-task-strong",
+      "frames": 145
+    },
+    {
+      "name": "assign-task-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "delegate-task",
+      "frames": 145
+    },
+    {
+      "name": "delegate-task-reset",
+      "frames": 145
+    },
+    {
+      "name": "delegate-task-strong",
+      "frames": 145
+    },
+    {
+      "name": "delegate-task-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "task-handoff",
+      "frames": 145
+    },
+    {
+      "name": "task-handoff-reset",
+      "frames": 145
+    },
+    {
+      "name": "task-handoff-strong",
+      "frames": 145
+    },
+    {
+      "name": "task-handoff-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "task-dependency",
+      "frames": 145
+    },
+    {
+      "name": "task-dependency-reset",
+      "frames": 145
+    },
+    {
+      "name": "task-dependency-strong",
+      "frames": 145
+    },
+    {
+      "name": "task-dependency-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "shared-goal",
+      "frames": 145
+    },
+    {
+      "name": "shared-goal-reset",
+      "frames": 145
+    },
+    {
+      "name": "shared-goal-strong",
+      "frames": 145
+    },
+    {
+      "name": "shared-goal-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "kanban-board",
+      "frames": 145
+    },
+    {
+      "name": "kanban-board-reset",
+      "frames": 145
+    },
+    {
+      "name": "kanban-board-strong",
+      "frames": 145
+    },
+    {
+      "name": "kanban-board-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "sprint-cycle",
+      "frames": 145
+    },
+    {
+      "name": "sprint-cycle-strong",
+      "frames": 145
+    },
+    {
+      "name": "team-roadmap",
+      "frames": 145
+    },
+    {
+      "name": "team-roadmap-reset",
+      "frames": 145
+    },
+    {
+      "name": "team-roadmap-strong",
+      "frames": 145
+    },
+    {
+      "name": "team-roadmap-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "milestone",
+      "frames": 145
+    },
+    {
+      "name": "milestone-strong",
+      "frames": 145
+    },
+    {
+      "name": "shared-document",
+      "frames": 145
+    },
+    {
+      "name": "shared-document-reset",
+      "frames": 145
+    },
+    {
+      "name": "shared-document-strong",
+      "frames": 145
+    },
+    {
+      "name": "shared-document-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "co-edit",
+      "frames": 145
+    },
+    {
+      "name": "co-edit-reset",
+      "frames": 145
+    },
+    {
+      "name": "co-edit-strong",
+      "frames": 145
+    },
+    {
+      "name": "co-edit-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "follow-collaborator",
+      "frames": 145
+    },
+    {
+      "name": "follow-collaborator-reset",
+      "frames": 145
+    },
+    {
+      "name": "follow-collaborator-strong",
+      "frames": 145
+    },
+    {
+      "name": "follow-collaborator-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "suggested-edit",
+      "frames": 145
+    },
+    {
+      "name": "suggested-edit-reset",
+      "frames": 145
+    },
+    {
+      "name": "suggested-edit-strong",
+      "frames": 145
+    },
+    {
+      "name": "suggested-edit-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "add-comment",
+      "frames": 145
+    },
+    {
+      "name": "add-comment-reset",
+      "frames": 145
+    },
+    {
+      "name": "add-comment-strong",
+      "frames": 145
+    },
+    {
+      "name": "add-comment-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "reply-thread",
+      "frames": 145
+    },
+    {
+      "name": "reply-thread-reset",
+      "frames": 145
+    },
+    {
+      "name": "reply-thread-strong",
+      "frames": 145
+    },
+    {
+      "name": "reply-thread-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "resolve-thread",
+      "frames": 145
+    },
+    {
+      "name": "resolve-thread-reset",
+      "frames": 145
+    },
+    {
+      "name": "resolve-thread-strong",
+      "frames": 145
+    },
+    {
+      "name": "resolve-thread-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "reopen-thread",
+      "frames": 145
+    },
+    {
+      "name": "reopen-thread-reset",
+      "frames": 145
+    },
+    {
+      "name": "reopen-thread-strong",
+      "frames": 145
+    },
+    {
+      "name": "reopen-thread-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "request-review",
+      "frames": 145
+    },
+    {
+      "name": "request-review-reset",
+      "frames": 145
+    },
+    {
+      "name": "request-review-strong",
+      "frames": 145
+    },
+    {
+      "name": "request-review-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "approve-change",
+      "frames": 145
+    },
+    {
+      "name": "approve-change-reset",
+      "frames": 145
+    },
+    {
+      "name": "approve-change-strong",
+      "frames": 145
+    },
+    {
+      "name": "approve-change-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "request-changes",
+      "frames": 145
+    },
+    {
+      "name": "request-changes-reset",
+      "frames": 145
+    },
+    {
+      "name": "request-changes-strong",
+      "frames": 145
+    },
+    {
+      "name": "request-changes-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "version-history",
+      "frames": 145
+    },
+    {
+      "name": "version-history-reset",
+      "frames": 145
+    },
+    {
+      "name": "version-history-strong",
+      "frames": 145
+    },
+    {
+      "name": "version-history-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "guest-access",
+      "frames": 145
+    },
+    {
+      "name": "guest-access-strong",
+      "frames": 145
+    },
+    {
+      "name": "edit-access",
+      "frames": 145
+    },
+    {
+      "name": "edit-access-reset",
+      "frames": 145
+    },
+    {
+      "name": "edit-access-strong",
+      "frames": 145
+    },
+    {
+      "name": "edit-access-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "standup",
+      "frames": 145
+    },
+    {
+      "name": "standup-strong",
+      "frames": 145
+    },
+    {
+      "name": "team-poll",
+      "frames": 145
+    },
+    {
+      "name": "team-poll-reset",
+      "frames": 145
+    },
+    {
+      "name": "team-poll-strong",
+      "frames": 145
+    },
+    {
+      "name": "team-poll-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "decision-log",
+      "frames": 145
+    },
+    {
+      "name": "decision-log-reset",
+      "frames": 145
+    },
+    {
+      "name": "decision-log-strong",
+      "frames": 145
+    },
+    {
+      "name": "decision-log-reset-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.05,
+  "gaps": {
+    "team-presence presence portrait gap": 1.5,
+    "team-presence presence arc separation": 1.0987444370319719,
+    "assign-task assignee beside tile": 1.1000000000000014,
+    "assign-task check clear of frame": 2.05,
+    "delegate-task owner clear of arrow": 1.0367113002837236,
+    "delegate-task arrow clear of task": 1.0499999999999998,
+    "task-handoff baton clear of giver": 1.1000000000000005,
+    "task-handoff baton clear of receiver": 1.1000000000000023,
+    "task-dependency task panels separated": 8.707503507990365,
+    "task-dependency dependency clears task": 1.1499999999999995,
+    "shared-goal left approach to goal": 1.011018034326701,
+    "shared-goal right approach to goal": 1.011018034326701,
+    "kanban-board column header separation": 1.4,
+    "kanban-board moving card clears first task": 1.5,
+    "sprint-cycle barb clears central goal": 3.6022201100176865,
+    "sprint-cycle arrow clears next lap": 2.0693648097466117,
+    "team-roadmap source stop retained": 1,
+    "team-roadmap route never partly fades": 1,
+    "milestone pole attachment": 1,
+    "milestone cloth opaque at pole": 1,
+    "shared-document portrait above shoulders": 1.6000000000000014,
+    "shared-document collaborator heads separated": 1.3000000000000007,
+    "shared-document new portrait above shoulders": 1.6000000000000014,
+    "co-edit first caret ahead of ink": 1.0999999999999974,
+    "co-edit second caret ahead of ink": 1.0999999999999974,
+    "follow-collaborator follower frame clear of person": 1.1679799999999978,
+    "follow-collaborator followed head above torso": 1.1500000000000012,
+    "suggested-edit suggestion clear of text": 1.0499999999999998,
+    "suggested-edit insert within suggestion": 1.0997111566153688,
+    "add-comment plus stem inside bubble": 1.4999999999999991,
+    "add-comment plus joined at full opacity": 1,
+    "reply-thread reply clears parent": 1.1035255902174845,
+    "reply-thread joined arrow opaque": 1,
+    "resolve-thread thread rows clear spine": 1.4,
+    "resolve-thread resolved check clears content": 1.9,
+    "reopen-thread return joins opaque": 1,
+    "reopen-thread return arrow clear of row": 1.0400549446402594,
+    "request-review reviewer outside sheet": 1.4500000000000002,
+    "request-review pupil clear of opening lid": 1.0289053732119904,
+    "approve-change stamp handle attached": 1,
+    "approve-change approval check inside card": 1.0999999999999992,
+    "request-changes return arrow opaque": 1,
+    "request-changes return head clear of pencil": 7.987113644894953,
+    "version-history version rows clear": 5.4,
+    "version-history version dot clear of entry": 1.6039999999999999,
+    "guest-access gate clear of visitor": 2.739535525811881,
+    "guest-access gate root attached": 1,
+    "edit-access pencil tip join": 1,
+    "edit-access edited line clear of rule": 1.4,
+    "standup standing members separated": 1.3000000000000007,
+    "standup speaker above floor": 1.9500000000000002,
+    "team-poll vote bullet clear of bar": 1.5000000000000007,
+    "team-poll vote rows separated": 4.4,
+    "decision-log stamp clear of prior entry": 1.834990862675241,
+    "decision-log decision check clear of baseline": 1.0999999999999992
+  },
+  "checks": 135185,
+  "errors": [],
+  "exceptions": {
+    "intentionalContacts": "Opaque shared hinges, shafts and heads, lanyard clip, stamp plane, glass rim clink. These contacts need native visual inspection; gap rules cover unrelated parts.",
+    "team-celebration": "One contact pose shared by Light/Strong, <=0.5 painted rim overlap permitted; no deeper Strong penetration."
+  }
+}

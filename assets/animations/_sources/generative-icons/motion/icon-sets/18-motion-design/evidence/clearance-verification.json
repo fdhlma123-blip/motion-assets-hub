@@ -1,0 +1,189 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "add-keyframe",
+      "frames": 145
+    },
+    {
+      "name": "add-keyframe-reset",
+      "frames": 145
+    },
+    {
+      "name": "add-keyframe-strong",
+      "frames": 145
+    },
+    {
+      "name": "add-keyframe-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "remove-keyframe",
+      "frames": 145
+    },
+    {
+      "name": "remove-keyframe-reset",
+      "frames": 145
+    },
+    {
+      "name": "remove-keyframe-strong",
+      "frames": 145
+    },
+    {
+      "name": "remove-keyframe-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "graph-editor",
+      "frames": 145
+    },
+    {
+      "name": "graph-editor-reset",
+      "frames": 145
+    },
+    {
+      "name": "graph-editor-strong",
+      "frames": 145
+    },
+    {
+      "name": "graph-editor-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "anchor-point",
+      "frames": 145
+    },
+    {
+      "name": "anchor-point-reverse",
+      "frames": 145
+    },
+    {
+      "name": "anchor-point-strong",
+      "frames": 145
+    },
+    {
+      "name": "anchor-point-reverse-strong",
+      "frames": 145
+    },
+    {
+      "name": "parent-layers",
+      "frames": 145
+    },
+    {
+      "name": "parent-layers-strong",
+      "frames": 145
+    },
+    {
+      "name": "precompose",
+      "frames": 145
+    },
+    {
+      "name": "precompose-reset",
+      "frames": 145
+    },
+    {
+      "name": "precompose-strong",
+      "frames": 145
+    },
+    {
+      "name": "precompose-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "onion-skin",
+      "frames": 145
+    },
+    {
+      "name": "onion-skin-reset",
+      "frames": 145
+    },
+    {
+      "name": "onion-skin-strong",
+      "frames": 145
+    },
+    {
+      "name": "onion-skin-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "track-matte",
+      "frames": 145
+    },
+    {
+      "name": "track-matte-strong",
+      "frames": 145
+    },
+    {
+      "name": "render-queue",
+      "frames": 145
+    },
+    {
+      "name": "render-queue-reset",
+      "frames": 145
+    },
+    {
+      "name": "render-queue-strong",
+      "frames": 145
+    },
+    {
+      "name": "render-queue-reset-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 1.9999999999999998,
+  "gaps": {
+    "add-keyframe:key/rail-left": 1.712130000000002,
+    "add-keyframe:solid-key/rail-left": 2.912130000000002,
+    "add-keyframe:key/rail-right": 1.712130000000002,
+    "add-keyframe:solid-key/rail-right": 2.912130000000002,
+    "remove-keyframe:key/rail-left": 1.712130000000002,
+    "remove-keyframe:solid-key/rail-left": 2.912130000000002,
+    "remove-keyframe:key/rail-right": 1.712130000000002,
+    "remove-keyframe:solid-key/rail-right": 2.912130000000002,
+    "graph-editor:axes/curve": 2.5,
+    "graph-editor:solid-axes/curve": 2.4,
+    "graph-editor:axes/key-0": 2.1499999999999986,
+    "graph-editor:solid-axes/key-0": 1.7,
+    "graph-editor:axes/key-1": 16.15,
+    "graph-editor:solid-axes/key-1": 15.7,
+    "parent-layers:layer-gap": 3.5,
+    "parent-layers:solid-layer-gap": 6,
+    "precompose:top/middle": 1,
+    "precompose:solidtop/middle": 3.5,
+    "precompose:middle/bottom": 1,
+    "precompose:solidmiddle/bottom": 3.5,
+    "precompose:frame/top": 0.9999999999999996,
+    "precompose:frame/middle": 1,
+    "precompose:frame/bottom": 1,
+    "onion-skin:current/ghost-0": 1.4759883348305984,
+    "onion-skin:solid-current/ghost-0": 1.3777953313713176,
+    "onion-skin:current/ghost-1": 1.4759883348306002,
+    "onion-skin:solid-current/ghost-1": 1.3777953313713178,
+    "track-matte:result0/rim": 1.0937668371084701,
+    "track-matte:solid-result0/rim": 0.99376683710847,
+    "track-matte:result-pitch0": 1.0999999999999996,
+    "track-matte:solid-result-pitch0": 0.9999999999999996,
+    "track-matte:result1/rim": 1.0931615420698853,
+    "track-matte:solid-result1/rim": 0.9931615420698852,
+    "track-matte:result-pitch1": 1.0999999999999996,
+    "track-matte:solid-result-pitch1": 0.9999999999999996,
+    "track-matte:result2/rim": 1.0922761494605537,
+    "track-matte:solid-result2/rim": 0.9922761494605536,
+    "track-matte:result-pitch2": 1.1000000000000014,
+    "track-matte:solid-result-pitch2": 1.0000000000000013,
+    "track-matte:result3/rim": 1.093101431230449,
+    "track-matte:solid-result3/rim": 0.9931014312304489,
+    "track-matte:result-pitch3": 1.0999999999999979,
+    "track-matte:solid-result-pitch3": 0.9999999999999978,
+    "track-matte:result4/rim": 1.094631087202659,
+    "track-matte:solid-result4/rim": 0.9946310872026589,
+    "render-queue:dot/track0": 1.25,
+    "render-queue:solid-dot/track0": 1.2,
+    "render-queue:dot/track1": 1.25,
+    "render-queue:solid-dot/track1": 1.2,
+    "render-queue:dot/track2": 1.25,
+    "render-queue:solid-dot/track2": 1.2
+  },
+  "checks": 60061,
+  "errors": []
+}

@@ -1,0 +1,562 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 68,
+  "nativeTransformNodes": 254,
+  "nativeTransformMaxCoordinateError": 0.000009520728109890797,
+  "checks": [
+    {
+      "name": "chalkboard",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "chalkboard-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "flashcards",
+      "fixedParts": [
+        "flashcards-deck"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "flashcards-deck"
+        }
+      ]
+    },
+    {
+      "name": "flashcards-strong",
+      "fixedParts": [
+        "flashcards-deck"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "flashcards-deck"
+        }
+      ]
+    },
+    {
+      "name": "quiz",
+      "fixedParts": [
+        "quiz-card-frame",
+        "quiz-q-hook",
+        "quiz-ring-1",
+        "quiz-row-0",
+        "quiz-row-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "quiz-card-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-q-hook"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-ring-1"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-row-0"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-row-1"
+        }
+      ]
+    },
+    {
+      "name": "quiz-strong",
+      "fixedParts": [
+        "quiz-card-frame",
+        "quiz-q-hook",
+        "quiz-ring-1",
+        "quiz-row-0",
+        "quiz-row-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "quiz-card-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-q-hook"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-ring-1"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-row-0"
+        },
+        {
+          "type": "fixed",
+          "part": "quiz-row-1"
+        }
+      ]
+    },
+    {
+      "name": "certificate",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "certificate-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "notebook",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "notebook-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "pencil",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "pencil-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "ruler",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "ruler-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "lab-flask",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "lab-flask-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "abacus",
+      "fixedParts": [
+        "abacus-frame-frame",
+        "abacus-rod-0",
+        "abacus-rod-1",
+        "abacus-rod-2",
+        "abacus-bead-0-0",
+        "abacus-bead-1-0",
+        "abacus-bead-2-0"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "abacus-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-rod-0"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-rod-1"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-rod-2"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-bead-0-0"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-bead-1-0"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-bead-2-0"
+        }
+      ]
+    },
+    {
+      "name": "abacus-strong",
+      "fixedParts": [
+        "abacus-frame-frame",
+        "abacus-rod-0",
+        "abacus-rod-1",
+        "abacus-rod-2",
+        "abacus-bead-0-0",
+        "abacus-bead-1-0",
+        "abacus-bead-2-0"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "abacus-frame-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-rod-0"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-rod-1"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-rod-2"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-bead-0-0"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-bead-1-0"
+        },
+        {
+          "type": "fixed",
+          "part": "abacus-bead-2-0"
+        }
+      ]
+    },
+    {
+      "name": "course-progress",
+      "fixedParts": [
+        "course-progress-card-frame",
+        "course-progress-track"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "course-progress-card-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "course-progress-track"
+        }
+      ]
+    },
+    {
+      "name": "course-progress-strong",
+      "fixedParts": [
+        "course-progress-card-frame",
+        "course-progress-track"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "course-progress-card-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "course-progress-track"
+        }
+      ]
+    },
+    {
+      "name": "lecture",
+      "fixedParts": [
+        "lecture-screen-frame",
+        "lecture-head-frame",
+        "lecture-shoulders"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "lecture-screen-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "lecture-head-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "lecture-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "lecture-pointer"
+        }
+      ]
+    },
+    {
+      "name": "lecture-strong",
+      "fixedParts": [
+        "lecture-screen-frame",
+        "lecture-head-frame",
+        "lecture-shoulders"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "lecture-screen-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "lecture-head-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "lecture-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "lecture-pointer"
+        }
+      ]
+    },
+    {
+      "name": "language-learning",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "language-learning-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "alphabet-blocks",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "alphabet-blocks-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "homework",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "homework-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "exam-grade",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "exam-grade-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "geometry-compass",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "geometry-compass-needle-leg"
+        },
+        {
+          "type": "rigid",
+          "part": "geometry-compass-pencil-leg"
+        }
+      ]
+    },
+    {
+      "name": "geometry-compass-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "geometry-compass-needle-leg"
+        },
+        {
+          "type": "rigid",
+          "part": "geometry-compass-pencil-leg"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "graduation-cap",
+      "spec": "specs/graduation-cap.icon.json",
+      "specSha256": "f2da832456035c5b975dedd49e1cab22b052824324bafdf04f40f0ff9480dce9",
+      "actions": [
+        "graduation-cap",
+        "graduation-cap-strong"
+      ]
+    },
+    {
+      "icon": "microscope",
+      "spec": "specs/microscope.icon.json",
+      "specSha256": "64a3f0d966be249c4d6f0f91a97db732c374cc15ed4f52c0a42b885d06bc11c0",
+      "actions": [
+        "microscope",
+        "microscope-strong"
+      ]
+    },
+    {
+      "icon": "school-bell",
+      "spec": "specs/school-bell.icon.json",
+      "specSha256": "c9db8964004bbc3efd10de2d61fc1857fd136335fe6c9702f6165cb10e295b2c",
+      "actions": [
+        "school-bell",
+        "school-bell-strong"
+      ]
+    },
+    {
+      "icon": "library-shelf",
+      "spec": "specs/library-shelf.icon.json",
+      "specSha256": "4439f2c60b481c028a3af75b9c1fdadec5117f2ea511c7404c5ebb1e186e5282",
+      "actions": [
+        "library-shelf",
+        "library-shelf-strong"
+      ]
+    }
+  ]
+}

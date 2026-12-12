@@ -1,0 +1,231 @@
+{
+  "name": "Search",
+  "id": "02-search",
+  "version": "2.0",
+  "defaultStyle": "outline",
+  "defaultMotion": "light",
+  "runtime": "@lottiefiles/dotlottie-web@0.80.0",
+  "icons": [
+    {
+      "name": "search",
+      "icon": "search",
+      "motionId": "light",
+      "continuous": false,
+      "previewReset": false,
+      "cycleDegrees": 0,
+      "source": "gai-icon/2",
+      "motionLabel": "Light motion",
+      "direction": "forward",
+      "stateful": false,
+      "startState": "rest",
+      "endState": "rest",
+      "heading": "Search",
+      "description": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+      "label": "Search",
+      "intent": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+      "width": 32,
+      "height": 32,
+      "fps": 60,
+      "frames": 144,
+      "duration": 2.4,
+      "active": 0.5,
+      "rest": 33,
+      "keyPoses": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "layers": 16,
+      "slots": [
+        "color.primary",
+        "style.outline.light",
+        "style.outline.regular",
+        "style.outline.bold",
+        "style.solid",
+        "style.tint",
+        "style.outline.width"
+      ],
+      "nativeSha256": "507d2c40ab83797978bea761ec852ceaa655e95c7ce66bc42896bcd868fd6bae",
+      "sourceSha256": "526bc2bfb5042caf9304a0e75f9e67ad0ec963e66654e3ad81a0b15c12a54e99",
+      "planSha256": "d268adc91f560eedeb1250f4a074adf22638957c5e5abeb8717b5e29aac82889",
+      "scriptSha256": "9763402905a4d152708bf3c3baf981cb6bc93bb700999cfcaa9aa4ee1d5dd4d3",
+      "brief": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+      "constraints": [],
+      "definitionsSha256": "526bc2bfb5042caf9304a0e75f9e67ad0ec963e66654e3ad81a0b15c12a54e99",
+      "primary": {
+        "dark": "#00ddb3",
+        "light": "#008c76"
+      },
+      "duotoneFill": true,
+      "styles": [
+        "outline",
+        "solid",
+        "duotone"
+      ],
+      "strokeWidth": {
+        "min": 1.5,
+        "default": 2,
+        "max": 2.5,
+        "presets": [
+          1.5,
+          2,
+          2.5
+        ],
+        "units": "32-unit construction grid"
+      },
+      "motions": [
+        {
+          "name": "search",
+          "icon": "search",
+          "motionId": "light",
+          "continuous": false,
+          "previewReset": false,
+          "cycleDegrees": 0,
+          "source": "gai-icon/2",
+          "motionLabel": "Light motion",
+          "direction": "forward",
+          "stateful": false,
+          "startState": "rest",
+          "endState": "rest",
+          "heading": "Search",
+          "description": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+          "label": "Search",
+          "intent": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+          "width": 32,
+          "height": 32,
+          "fps": 60,
+          "frames": 144,
+          "duration": 2.4,
+          "active": 0.5,
+          "rest": 33,
+          "keyPoses": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5
+          ],
+          "layers": 16,
+          "slots": [
+            "color.primary",
+            "style.outline.light",
+            "style.outline.regular",
+            "style.outline.bold",
+            "style.solid",
+            "style.tint",
+            "style.outline.width"
+          ],
+          "nativeSha256": "507d2c40ab83797978bea761ec852ceaa655e95c7ce66bc42896bcd868fd6bae",
+          "sourceSha256": "526bc2bfb5042caf9304a0e75f9e67ad0ec963e66654e3ad81a0b15c12a54e99",
+          "planSha256": "d268adc91f560eedeb1250f4a074adf22638957c5e5abeb8717b5e29aac82889",
+          "scriptSha256": "9763402905a4d152708bf3c3baf981cb6bc93bb700999cfcaa9aa4ee1d5dd4d3",
+          "brief": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+          "constraints": [],
+          "definitionsSha256": "526bc2bfb5042caf9304a0e75f9e67ad0ec963e66654e3ad81a0b15c12a54e99",
+          "primary": {
+            "dark": "#00ddb3",
+            "light": "#008c76"
+          },
+          "duotoneFill": true,
+          "styles": [
+            "outline",
+            "solid",
+            "duotone"
+          ],
+          "strokeWidth": {
+            "min": 1.5,
+            "default": 2,
+            "max": 2.5,
+            "presets": [
+              1.5,
+              2,
+              2.5
+            ],
+            "units": "32-unit construction grid"
+          },
+          "bytes": 4842,
+          "sha256": "e2cc3910328db8a64201bae35b9ef12c66bb4470b8bc122396ad183851607f1f"
+        },
+        {
+          "name": "search-strong",
+          "icon": "search",
+          "motionId": "strong",
+          "continuous": false,
+          "previewReset": false,
+          "cycleDegrees": 0,
+          "source": "gai-icon/2",
+          "motionLabel": "Strong motion",
+          "direction": "forward",
+          "stateful": false,
+          "startState": "rest",
+          "endState": "rest",
+          "heading": "Search",
+          "description": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+          "label": "Search",
+          "intent": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+          "width": 32,
+          "height": 32,
+          "fps": 60,
+          "frames": 144,
+          "duration": 2.4,
+          "active": 0.68,
+          "rest": 44,
+          "keyPoses": [
+            0,
+            0.136,
+            0.272,
+            0.40800000000000003,
+            0.544,
+            0.68
+          ],
+          "layers": 16,
+          "slots": [
+            "color.primary",
+            "style.outline.light",
+            "style.outline.regular",
+            "style.outline.bold",
+            "style.solid",
+            "style.tint",
+            "style.outline.width"
+          ],
+          "nativeSha256": "367f568439ef04f0dd05e5b2d464346666091ddfff1f9076184b6cde32f8ef89",
+          "sourceSha256": "526bc2bfb5042caf9304a0e75f9e67ad0ec963e66654e3ad81a0b15c12a54e99",
+          "planSha256": "d268adc91f560eedeb1250f4a074adf22638957c5e5abeb8717b5e29aac82889",
+          "scriptSha256": "9763402905a4d152708bf3c3baf981cb6bc93bb700999cfcaa9aa4ee1d5dd4d3",
+          "brief": "The search finds something. Light: the magnifier glides out to the left, scanning, and comes back to land on its spot with a hit; the lens pops as it finds, and a glint draws on inside the lens and fades. Strong: it scans left and then right before landing, the lens pops harder with a rebound, and the glint snaps on.",
+          "constraints": [],
+          "definitionsSha256": "526bc2bfb5042caf9304a0e75f9e67ad0ec963e66654e3ad81a0b15c12a54e99",
+          "primary": {
+            "dark": "#00ddb3",
+            "light": "#008c76"
+          },
+          "duotoneFill": true,
+          "styles": [
+            "outline",
+            "solid",
+            "duotone"
+          ],
+          "strokeWidth": {
+            "min": 1.5,
+            "default": 2,
+            "max": 2.5,
+            "presets": [
+              1.5,
+              2,
+              2.5
+            ],
+            "units": "32-unit construction grid"
+          },
+          "bytes": 4844,
+          "sha256": "5968c027417622ace6b61b924c99e4baf0aeda45620537d8ecc0d77f7ca6a712"
+        }
+      ],
+      "bytes": 4842,
+      "sha256": "e2cc3910328db8a64201bae35b9ef12c66bb4470b8bc122396ad183851607f1f"
+    }
+  ]
+}

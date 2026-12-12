@@ -1,0 +1,262 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 48,
+  "nativeTransformNodes": 48,
+  "nativeTransformMaxCoordinateError": 0.000011378323002020352,
+  "checks": [
+    {
+      "name": "calendar",
+      "fixedParts": [
+        "calendar-frame-frame",
+        "calendar-header"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "calendar-strong",
+      "fixedParts": [
+        "calendar-frame-frame",
+        "calendar-header"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "mail",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "mail-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "message",
+      "fixedParts": [
+        "message-body"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "message-strong",
+      "fixedParts": [
+        "message-body"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "volume",
+      "fixedParts": [
+        "volume-speaker-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "volume-strong",
+      "fixedParts": [
+        "volume-speaker-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "wifi",
+      "fixedParts": [
+        "wifi-source"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "wifi-strong",
+      "fixedParts": [
+        "wifi-source"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "shield",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "shield-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "settings",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    },
+    {
+      "name": "settings-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": []
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "home",
+      "spec": "specs/home.icon.json",
+      "specSha256": "0184418941b12544eb717237dcf2adc5c691459e2495f6f0f16f28878c3264d1",
+      "actions": [
+        "home",
+        "home-strong"
+      ]
+    },
+    {
+      "icon": "clock",
+      "spec": "specs/clock.icon.json",
+      "specSha256": "479944210057fdb493954b30313aa1459e5365abfa0e62e01525bdb553e7d3aa",
+      "actions": [
+        "clock",
+        "clock-reset",
+        "clock-strong",
+        "clock-reset-strong"
+      ]
+    },
+    {
+      "icon": "camera",
+      "spec": "specs/camera.icon.json",
+      "specSha256": "15a212d751ce6aadccb197e88791060b362bcf6095a7d73620589073b7cbd2e9",
+      "actions": [
+        "camera",
+        "camera-strong"
+      ]
+    },
+    {
+      "icon": "image",
+      "spec": "specs/image.icon.json",
+      "specSha256": "4de1bcaa3cb3f63b19ad978da6ee09fe243bdce951f161cad9b3bf2ecc95548c",
+      "actions": [
+        "image",
+        "image-reset",
+        "image-strong",
+        "image-reset-strong"
+      ]
+    },
+    {
+      "icon": "phone",
+      "spec": "specs/phone.icon.json",
+      "specSha256": "bfa46044b5d52b6a45ec3d710d5733f7c474de31828db4c2b7bd6e379b0d4d97",
+      "actions": [
+        "phone",
+        "phone-strong"
+      ]
+    },
+    {
+      "icon": "microphone",
+      "spec": "specs/microphone.icon.json",
+      "specSha256": "f2f4e8d4eb5c1739df7f32769b46e55fbf823782e032328a79b53ff5497cd38b",
+      "actions": [
+        "microphone",
+        "microphone-strong"
+      ]
+    },
+    {
+      "icon": "cloud",
+      "spec": "specs/cloud.icon.json",
+      "specSha256": "f41dd535714c00c5006a967c7c857068b4a642390f866d49317ba4a106448db3",
+      "actions": [
+        "cloud",
+        "cloud-strong"
+      ]
+    },
+    {
+      "icon": "sun",
+      "spec": "specs/sun.icon.json",
+      "specSha256": "b9dcfad3262d2c2038dfff03c1a51f984a5ecd39260f737c8983b8bce02a0a3e",
+      "actions": [
+        "sun",
+        "sun-strong"
+      ]
+    },
+    {
+      "icon": "moon",
+      "spec": "specs/moon.icon.json",
+      "specSha256": "e062379e4adf0ed07e30eb21a51b97b494d78f25a196f852049ee0affaf328d0",
+      "actions": [
+        "moon",
+        "moon-strong"
+      ]
+    },
+    {
+      "icon": "location",
+      "spec": "specs/location.icon.json",
+      "specSha256": "218ddbece2a6f139a85ab109dab69a63026730446d8e449100b51a2f01a4d0b8",
+      "actions": [
+        "location",
+        "location-strong"
+      ]
+    },
+    {
+      "icon": "compass",
+      "spec": "specs/compass.icon.json",
+      "specSha256": "c5d413b87c5372deabda0d53f4732a0a323ccb64c5508830e775bdb80d91ed01",
+      "actions": [
+        "compass",
+        "compass-strong"
+      ]
+    },
+    {
+      "icon": "link",
+      "spec": "specs/link.icon.json",
+      "specSha256": "7992dc24ed6a4a837ce2f4ae06eb688d9fc89a450130e13641862dcf675034bd",
+      "actions": [
+        "link",
+        "link-strong"
+      ]
+    },
+    {
+      "icon": "cart",
+      "spec": "specs/cart.icon.json",
+      "specSha256": "915e26df8f279e470ac4b6ba7855658a97ff0f8ae12be50a5cbb06bf3b51233c",
+      "actions": [
+        "cart",
+        "cart-strong"
+      ]
+    }
+  ]
+}

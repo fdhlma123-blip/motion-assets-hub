@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "voice-listening",
+      "frames": 145
+    },
+    {
+      "name": "voice-listening-strong",
+      "frames": 145
+    },
+    {
+      "name": "voice-speaking",
+      "frames": 145
+    },
+    {
+      "name": "voice-speaking-strong",
+      "frames": 145
+    },
+    {
+      "name": "voice-activity",
+      "frames": 145
+    },
+    {
+      "name": "voice-activity-strong",
+      "frames": 145
+    },
+    {
+      "name": "voice-recording",
+      "frames": 145
+    },
+    {
+      "name": "voice-recording-strong",
+      "frames": 145
+    },
+    {
+      "name": "push-to-talk",
+      "frames": 145
+    },
+    {
+      "name": "push-to-talk-strong",
+      "frames": 145
+    },
+    {
+      "name": "microphone-muted",
+      "frames": 145
+    },
+    {
+      "name": "microphone-muted-reverse",
+      "frames": 145
+    },
+    {
+      "name": "microphone-muted-strong",
+      "frames": 145
+    },
+    {
+      "name": "microphone-muted-reverse-strong",
+      "frames": 145
+    },
+    {
+      "name": "voice-isolation",
+      "frames": 145
+    },
+    {
+      "name": "voice-isolation-reverse",
+      "frames": 145
+    },
+    {
+      "name": "voice-isolation-strong",
+      "frames": 145
+    },
+    {
+      "name": "voice-isolation-reverse-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.0514799999999997,
+  "gaps": {
+    "listening arc lanes": 1.2579684894615042,
+    "listening receiving gap": 0.7677347435341191,
+    "recording level hardware": 1.2373209005382453,
+    "talk key clearance": 2.347062685209483
+  },
+  "checks": 26148,
+  "errors": []
+}

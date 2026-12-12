@@ -1,0 +1,584 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 50,
+  "nativeTransformNodes": 64,
+  "nativeTransformMaxCoordinateError": 0.000006000000002615025,
+  "checks": [
+    {
+      "name": "voice-listening",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": []
+    },
+    {
+      "name": "voice-listening-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": []
+    },
+    {
+      "name": "voice-speaking",
+      "fixedParts": [
+        "voice-speaking-bubble-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "voice-speaking-bubble-frame"
+        },
+        {
+          "type": "inside",
+          "part": "voice-speaking-wave",
+          "box": [
+            9,
+            10.3,
+            23,
+            16.7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "voice-speaking-strong",
+      "fixedParts": [
+        "voice-speaking-bubble-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "voice-speaking-bubble-frame"
+        },
+        {
+          "type": "inside",
+          "part": "voice-speaking-wave",
+          "box": [
+            9,
+            10.3,
+            23,
+            16.7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "voice-activity",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": [
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-0",
+          "box": [
+            6,
+            8,
+            6,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-1",
+          "box": [
+            11,
+            8,
+            11,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-2",
+          "box": [
+            16,
+            8,
+            16,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-3",
+          "box": [
+            21,
+            8,
+            21,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-4",
+          "box": [
+            26,
+            8,
+            26,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "name": "voice-activity-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": [
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-0",
+          "box": [
+            6,
+            8,
+            6,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-1",
+          "box": [
+            11,
+            8,
+            11,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-2",
+          "box": [
+            16,
+            8,
+            16,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-3",
+          "box": [
+            21,
+            8,
+            21,
+            25
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "voice-activity-bar-4",
+          "box": [
+            26,
+            8,
+            26,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "name": "voice-recording",
+      "fixedParts": [
+        "voice-recording-capsule-frame",
+        "voice-recording-cradle",
+        "voice-recording-stem",
+        "voice-recording-foot",
+        "voice-recording-rec-ring"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "voice-recording-capsule-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-cradle"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-stem"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-foot"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-rec-ring"
+        }
+      ]
+    },
+    {
+      "name": "voice-recording-strong",
+      "fixedParts": [
+        "voice-recording-capsule-frame",
+        "voice-recording-cradle",
+        "voice-recording-stem",
+        "voice-recording-foot",
+        "voice-recording-rec-ring"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": false,
+      "continuous": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "voice-recording-capsule-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-cradle"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-stem"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-foot"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-recording-rec-ring"
+        }
+      ]
+    },
+    {
+      "name": "push-to-talk",
+      "fixedParts": [
+        "push-to-talk-key-side"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "push-to-talk-key-side"
+        }
+      ]
+    },
+    {
+      "name": "push-to-talk-strong",
+      "fixedParts": [
+        "push-to-talk-key-side"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "push-to-talk-key-side"
+        }
+      ]
+    },
+    {
+      "name": "microphone-muted",
+      "fixedParts": [
+        "microphone-muted-capsule-frame",
+        "microphone-muted-cradle",
+        "microphone-muted-stem",
+        "microphone-muted-foot"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "microphone-muted-capsule-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "microphone-muted-cradle"
+        },
+        {
+          "type": "fixed",
+          "part": "microphone-muted-stem"
+        },
+        {
+          "type": "fixed",
+          "part": "microphone-muted-foot"
+        }
+      ]
+    },
+    {
+      "name": "microphone-muted-strong",
+      "fixedParts": [
+        "microphone-muted-capsule-frame",
+        "microphone-muted-cradle",
+        "microphone-muted-stem",
+        "microphone-muted-foot"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "microphone-muted-capsule-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "microphone-muted-cradle"
+        },
+        {
+          "type": "fixed",
+          "part": "microphone-muted-stem"
+        },
+        {
+          "type": "fixed",
+          "part": "microphone-muted-foot"
+        }
+      ]
+    },
+    {
+      "name": "voice-isolation",
+      "fixedParts": [
+        "voice-isolation-voice-l",
+        "voice-isolation-voice-mid",
+        "voice-isolation-voice-r"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "voice-isolation-voice-l"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-isolation-voice-mid"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-isolation-voice-r"
+        }
+      ]
+    },
+    {
+      "name": "voice-isolation-strong",
+      "fixedParts": [
+        "voice-isolation-voice-l",
+        "voice-isolation-voice-mid",
+        "voice-isolation-voice-r"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "voice-isolation-voice-l"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-isolation-voice-mid"
+        },
+        {
+          "type": "fixed",
+          "part": "voice-isolation-voice-r"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [
+    {
+      "name": "voice-listening",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.050473186119871775
+    },
+    {
+      "name": "voice-listening-strong",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.08510638297550682
+    },
+    {
+      "name": "voice-speaking",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.06951871657727342
+    },
+    {
+      "name": "voice-speaking-strong",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.12645461598142063
+    },
+    {
+      "name": "voice-activity",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.041544897140570046
+    },
+    {
+      "name": "voice-activity-strong",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.08294740703379465
+    },
+    {
+      "name": "voice-recording",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.04430863254392841
+    },
+    {
+      "name": "voice-recording-strong",
+      "maxSeamPositionError": 0,
+      "maxVelocityRatio": 0.08760951188986177
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "wake-word",
+      "spec": "specs/wake-word.icon.json",
+      "specSha256": "33b0662a943a30eed69c595661bc79db4dac3fb083a8944043641568d91fe0cc",
+      "actions": [
+        "wake-word",
+        "wake-word-strong"
+      ]
+    },
+    {
+      "icon": "switch-voice",
+      "spec": "specs/switch-voice.icon.json",
+      "specSha256": "36dc935bb295f6d174478ca6ba6227483a6202fde4cc92ee524eeca3f49ef00b",
+      "actions": [
+        "switch-voice",
+        "switch-voice-reverse",
+        "switch-voice-strong",
+        "switch-voice-reverse-strong"
+      ]
+    },
+    {
+      "icon": "voice-speed",
+      "spec": "specs/voice-speed.icon.json",
+      "specSha256": "93082fdcd77e74489647c9077ff7bf80527aa3cab0615ead4aa96ef713351002",
+      "actions": [
+        "voice-speed",
+        "voice-speed-reverse",
+        "voice-speed-strong",
+        "voice-speed-reverse-strong"
+      ]
+    },
+    {
+      "icon": "voice-id",
+      "spec": "specs/voice-id.icon.json",
+      "specSha256": "fe8f0e2589dffa5544392666c2ec13f3c9722b46f26780287d946e43adeafb5b",
+      "actions": [
+        "voice-id",
+        "voice-id-strong"
+      ]
+    },
+    {
+      "icon": "mic-level",
+      "spec": "specs/mic-level.icon.json",
+      "specSha256": "a6035cc74fc924ec9f87b6c00627d598b9ebfb5f9cd4720c271e6ba9cc85047a",
+      "actions": [
+        "mic-level",
+        "mic-level-strong"
+      ]
+    },
+    {
+      "icon": "active-speaker",
+      "spec": "specs/active-speaker.icon.json",
+      "specSha256": "9d45148c7b2cc06ee1bf61572631e355fa7465f9c4cd4068a5ecb3d1922363e4",
+      "actions": [
+        "active-speaker",
+        "active-speaker-strong"
+      ]
+    },
+    {
+      "icon": "voice-clone",
+      "spec": "specs/voice-clone.icon.json",
+      "specSha256": "6b3f1112ce2c8a245acd6a93a90f36be47698930ef1a8621930070d594c57586",
+      "actions": [
+        "voice-clone",
+        "voice-clone-strong"
+      ]
+    },
+    {
+      "icon": "voice-pitch",
+      "spec": "specs/voice-pitch.icon.json",
+      "specSha256": "064d0ccda0ef7d69616ffcd55ba33be92631c1ee92e3c1f3e636ffdbd3fa37f8",
+      "actions": [
+        "voice-pitch",
+        "voice-pitch-reverse",
+        "voice-pitch-strong",
+        "voice-pitch-reverse-strong"
+      ]
+    },
+    {
+      "icon": "discard-recording",
+      "spec": "specs/discard-recording.icon.json",
+      "specSha256": "797eab824a7e6752b9ebaec620766113bb97c7243792676bfca2d8b5f127cd99",
+      "actions": [
+        "discard-recording",
+        "discard-recording-strong"
+      ]
+    },
+    {
+      "icon": "mic-access",
+      "spec": "specs/mic-access.icon.json",
+      "specSha256": "fe57605e24b142d7e5fd6e9212feb6fd648775cc0423a2b741a48835f07c1ab8",
+      "actions": [
+        "mic-access",
+        "mic-access-strong"
+      ]
+    },
+    {
+      "icon": "voice-command",
+      "spec": "specs/voice-command.icon.json",
+      "specSha256": "c035fa16f77183a33f5ba86649a244412e0ad66b4699acfb9705fcd00662b94d",
+      "actions": [
+        "voice-command",
+        "voice-command-strong"
+      ]
+    },
+    {
+      "icon": "karaoke",
+      "spec": "specs/karaoke.icon.json",
+      "specSha256": "e3fa32fecb8b554ede1a2c83e686bc146254709aff98c22dc3c4dc9f6f964e3b",
+      "actions": [
+        "karaoke",
+        "karaoke-strong"
+      ]
+    },
+    {
+      "icon": "pronunciation",
+      "spec": "specs/pronunciation.icon.json",
+      "specSha256": "9cce8c94ff203492d2c8b154d3b25cac3663bd3f0946b77a543c2ae443e5a399",
+      "actions": [
+        "pronunciation",
+        "pronunciation-strong"
+      ]
+    }
+  ]
+}

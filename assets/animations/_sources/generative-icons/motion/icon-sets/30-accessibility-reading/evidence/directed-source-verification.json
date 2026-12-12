@@ -1,0 +1,303 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 52,
+  "nativeTransformNodes": 16,
+  "nativeTransformMaxCoordinateError": 0.000005999999999062311,
+  "checks": [
+    {
+      "name": "text-size",
+      "fixedParts": [
+        "text-size-rule"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "text-size-rule"
+        }
+      ]
+    },
+    {
+      "name": "text-size-strong",
+      "fixedParts": [
+        "text-size-rule"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "text-size-rule"
+        }
+      ]
+    },
+    {
+      "name": "focus-indicator",
+      "fixedParts": [
+        "focus-indicator-item-a",
+        "focus-indicator-item-b"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "focus-indicator-item-a"
+        },
+        {
+          "type": "fixed",
+          "part": "focus-indicator-item-b"
+        },
+        {
+          "type": "rigid",
+          "part": "focus-indicator-bracket-l"
+        },
+        {
+          "type": "rigid",
+          "part": "focus-indicator-bracket-r"
+        }
+      ]
+    },
+    {
+      "name": "focus-indicator-strong",
+      "fixedParts": [
+        "focus-indicator-item-a",
+        "focus-indicator-item-b"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "focus-indicator-item-a"
+        },
+        {
+          "type": "fixed",
+          "part": "focus-indicator-item-b"
+        },
+        {
+          "type": "rigid",
+          "part": "focus-indicator-bracket-l"
+        },
+        {
+          "type": "rigid",
+          "part": "focus-indicator-bracket-r"
+        }
+      ]
+    },
+    {
+      "name": "reading-mode",
+      "fixedParts": [
+        "reading-mode-page",
+        "reading-mode-title"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "reading-mode-page"
+        },
+        {
+          "type": "fixed",
+          "part": "reading-mode-title"
+        }
+      ]
+    },
+    {
+      "name": "reading-mode-strong",
+      "fixedParts": [
+        "reading-mode-page",
+        "reading-mode-title"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "reading-mode-page"
+        },
+        {
+          "type": "fixed",
+          "part": "reading-mode-title"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "accessibility",
+      "spec": "specs/accessibility.icon.json",
+      "specSha256": "2c8cb2fbe70eee09e6fb6274c63ae0cd5e2d071d6fa3db156720b010276317ec",
+      "actions": [
+        "accessibility",
+        "accessibility-strong"
+      ]
+    },
+    {
+      "icon": "wheelchair-access",
+      "spec": "specs/wheelchair-access.icon.json",
+      "specSha256": "16efdc44db86d94e6a63fc3dd6efe3d1c21c168c0fb4168fda80152ae264ccc2",
+      "actions": [
+        "wheelchair-access",
+        "wheelchair-access-strong"
+      ]
+    },
+    {
+      "icon": "hearing-assistance",
+      "spec": "specs/hearing-assistance.icon.json",
+      "specSha256": "b46927768e2c8abfc0c522d1a710c5e9494670dbaa63874be93c8c74f4f27e60",
+      "actions": [
+        "hearing-assistance",
+        "hearing-assistance-strong"
+      ]
+    },
+    {
+      "icon": "high-contrast",
+      "spec": "specs/high-contrast.icon.json",
+      "specSha256": "a90ae7cd3299ff749f0d0cfea8202c1fec4ee82c26791a2cee891879a3f5670e",
+      "actions": [
+        "high-contrast",
+        "high-contrast-strong"
+      ]
+    },
+    {
+      "icon": "reduced-motion",
+      "spec": "specs/reduced-motion.icon.json",
+      "specSha256": "7880fd36ffefbb1750a691416301acd3931d4197cd20060cc5c3bc3988416d0b",
+      "actions": [
+        "reduced-motion",
+        "reduced-motion-reverse",
+        "reduced-motion-strong",
+        "reduced-motion-reverse-strong"
+      ]
+    },
+    {
+      "icon": "keyboard",
+      "spec": "specs/keyboard.icon.json",
+      "specSha256": "70b17f1072e16dd6f63ce6606d257502fbd1c789490a75bcfc7b4d13e359da81",
+      "actions": [
+        "keyboard",
+        "keyboard-strong"
+      ]
+    },
+    {
+      "icon": "keyboard-shortcuts",
+      "spec": "specs/keyboard-shortcuts.icon.json",
+      "specSha256": "44de10de5ee6035f7a6f4b14787de43238ec711395db24b3af86cc2b89479a7f",
+      "actions": [
+        "keyboard-shortcuts",
+        "keyboard-shortcuts-strong"
+      ]
+    },
+    {
+      "icon": "braille",
+      "spec": "specs/braille.icon.json",
+      "specSha256": "1c9081bba191b605a04bb01e6f9c5cfc3fbbcc8a93d103a51f286ae9f2f68164",
+      "actions": [
+        "braille",
+        "braille-strong"
+      ]
+    },
+    {
+      "icon": "audio-description",
+      "spec": "specs/audio-description.icon.json",
+      "specSha256": "c6ce506353474a0c10f6d27213eb7c2fb10dcb5b950b373d5793926cdd374874",
+      "actions": [
+        "audio-description",
+        "audio-description-reverse",
+        "audio-description-strong",
+        "audio-description-reverse-strong"
+      ]
+    },
+    {
+      "icon": "eye-tracking",
+      "spec": "specs/eye-tracking.icon.json",
+      "specSha256": "f8bf6865e036ab2399c9f32478788941fd6ebe2496e9cced76a9139bb2019abd",
+      "actions": [
+        "eye-tracking",
+        "eye-tracking-strong"
+      ]
+    },
+    {
+      "icon": "letter-spacing",
+      "spec": "specs/letter-spacing.icon.json",
+      "specSha256": "05e302213ba9df8e4e07987305c2042419cad51db92a3555330001dadeb9ae2d",
+      "actions": [
+        "letter-spacing",
+        "letter-spacing-strong"
+      ]
+    },
+    {
+      "icon": "audiobook",
+      "spec": "specs/audiobook.icon.json",
+      "specSha256": "49079e3053c9b68fe9279f789c1813fc33b8a36cc63f40f7994fe47385d2e1ed",
+      "actions": [
+        "audiobook",
+        "audiobook-strong"
+      ]
+    },
+    {
+      "icon": "dwell-click",
+      "spec": "specs/dwell-click.icon.json",
+      "specSha256": "5d66101a2683ad74ac585f6d047b071face69226d367e3553d8d0e41ae77396c",
+      "actions": [
+        "dwell-click",
+        "dwell-click-strong"
+      ]
+    },
+    {
+      "icon": "pointer-size",
+      "spec": "specs/pointer-size.icon.json",
+      "specSha256": "92c8afa8cf15472f16993c78128df7aca54a1a1d72abed2937c7ca35bc9f448a",
+      "actions": [
+        "pointer-size",
+        "pointer-size-reverse",
+        "pointer-size-strong",
+        "pointer-size-reverse-strong"
+      ]
+    },
+    {
+      "icon": "low-vision",
+      "spec": "specs/low-vision.icon.json",
+      "specSha256": "10093a71f84091c0eb8945aa2b266443a530c84ccdc2da325ef0853c2eb062f4",
+      "actions": [
+        "low-vision",
+        "low-vision-strong"
+      ]
+    },
+    {
+      "icon": "color-filters",
+      "spec": "specs/color-filters.icon.json",
+      "specSha256": "a564d309f495d43f98155256f091d94a9bc2af46698bb744d3f9df11d79827ff",
+      "actions": [
+        "color-filters",
+        "color-filters-strong"
+      ]
+    },
+    {
+      "icon": "glasses",
+      "spec": "specs/glasses.icon.json",
+      "specSha256": "582c4534229ca61e197aaaba24a16cf6b1d14fdd2cb65a0a44316198b31eaad8",
+      "actions": [
+        "glasses",
+        "glasses-strong"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "source": ".agents/skills/animated-icon-workflow/SKILL.md",
+    "sha256": "bb0ec1ee63ee12c84b120381962119755e586af061a5576af3061063e3ce6508"
+  },
+  {
+    "source": "docs/motion-principles.md",
+    "sha256": "b409abeff5934429267736ba083b7ad7610d52062b4750f581682a8e0097eb05"
+  },
+  {
+    "source": "MOTION.md",
+    "sha256": "a14596124b39b200fe0d7b0d34148726903358c84f1a90c254c4317950769772"
+  },
+  {
+    "source": "docs/design-principles.md",
+    "sha256": "3e4acbe3e44c55f9cc8ca8aee9a5f07bb3c541bfd3aaa387c563312279f291c8"
+  },
+  {
+    "source": ".agents/skills/animated-icon-workflow/references/polish-review.md",
+    "sha256": "f51f650451f11c24928d669c9c8d9e453eefab16327fc4aeed46013ffcb162d0"
+  },
+  {
+    "source": "skills/generative-icons/references/authoring-v2.md",
+    "sha256": "06c8acf716eed7d8885f78af4c48370f3fc019ce78be3a19f57ea3bfc30049d9"
+  },
+  {
+    "source": "skills/generative-icons/references/review.md",
+    "sha256": "3e66d0d2cc5a5266e24dd7de1111fccd57f7e002626b0519aa8863dec3e8c8bf"
+  },
+  {
+    "source": ".agents/skills/animated-icon-workflow/references/generation-harness.md",
+    "sha256": "bca18f3e57d9ebc4bbbfdfd7177086d378b48e632caa14f886fdbad9bf45e5e0"
+  },
+  {
+    "source": ".agents/skills/animated-icon-workflow/references/production.md",
+    "sha256": "c1ba343ee24a77fd747b48153a4ddb94fc053795f678e55cb78e0a6f6f46e4b0"
+  },
+  {
+    "source": "motion/icon-sets/library/family-contract.json",
+    "sha256": "9af3f28a6506bd0036721b0351bb60cf682fe1a09a74a7814c30df2cc7aa1a9b"
+  },
+  {
+    "source": "docs/using-packages.md",
+    "sha256": "8019f7ed776fc58530af68a5e4f78a8947448aedd1b50676bac55b61dacfeaeb"
+  },
+  {
+    "source": "docs/package-contract.md",
+    "sha256": "31eb3ae5232ac5b7c8ef1f472e352ad7622dec5ef52eb94c79f4c9f1c13ad3d6"
+  },
+  {
+    "source": "docs/development.md",
+    "sha256": "4933291d3dc022ab47d57754c4fad7b0782fea3b25738893ef7ccd713cf930af"
+  }
+]

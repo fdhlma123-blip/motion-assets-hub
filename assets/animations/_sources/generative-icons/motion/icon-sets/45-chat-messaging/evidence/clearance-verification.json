@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "checks": 2900,
+  "frames": 4930,
+  "minimumWavePaintGap": 1.4410799999999977,
+  "maximumPenContactError": 0,
+  "maximumFoldContactError": 0,
+  "minimumStickerSmileGap": null,
+  "minimumCaretBorderGap": null
+}

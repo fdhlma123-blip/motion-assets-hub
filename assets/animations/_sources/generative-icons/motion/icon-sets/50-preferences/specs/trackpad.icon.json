@@ -1,0 +1,343 @@
+{
+ "$schema": "https://gen-animated-icons.lottiefiles.com/schema/icon-v2.json",
+ "format": "gai-icon/2",
+ "id": "trackpad",
+ "label": "Trackpad",
+ "intent": "A two-finger swipe. Light: the two fingertips swipe right across the pad, tracing a swipe trail behind them, then lift (shrinking) and slide quickly back, touching down where they started with a small pop. Strong: the fingertips press in first, swipe farther, lift higher and land with a bouncier two-beat touch-down. The pad never moves.",
+ "preview": {
+  "light": [
+   0,
+   0.08,
+   0.14,
+   0.2,
+   0.24,
+   0.28,
+   0.36,
+   0.45
+  ],
+  "strong": [
+   0,
+   0.05,
+   0.14,
+   0.22,
+   0.27,
+   0.32,
+   0.42,
+   0.48
+  ]
+ },
+ "parts": {
+  "trail": {
+   "//": "hidden at rest: the swipe trail traced behind the fingertips, from where the swipe starts",
+   "shape": {
+    "line": [
+     [
+      8.8,
+      14.5
+     ],
+     [
+      13.4,
+      14.5
+     ]
+    ]
+   },
+   "hidden": true
+  },
+  "finger-1": {
+   "shape": {
+    "circle": [
+     [
+      16.5,
+      14.5
+     ],
+     1.9
+    ]
+   },
+   "role": "fill"
+  },
+  "finger-0": {
+   "shape": {
+    "circle": [
+     [
+      11.5,
+      14.5
+     ],
+     1.9
+    ]
+   },
+   "role": "fill"
+  },
+  "divider": {
+   "shape": {
+    "line": [
+     [
+      4,
+      20.2
+     ],
+     [
+      28,
+      20.2
+     ]
+    ]
+   }
+  },
+  "pad": {
+   "shape": {
+    "path": "M7 7 L25 7 C26.656 7 28 8.344 28 10 L28 22 C28 23.656 26.656 25 25 25 L7 25 C5.344 25 4 23.656 4 22 L4 10 C4 8.344 5.344 7 7 7 Z"
+   },
+   "role": "surface",
+   "solid": {
+    "path": "M7 7 L25 7 C26.656 7 28 8.344 28 10 L28 22 C28 23.656 26.656 25 25 25 L7 25 C5.344 25 4 23.656 4 22 L4 10 C4 8.344 5.344 7 7 7 L7 7 L8 9.6 C7.227 9.6 6.6 10.227 6.6 11 L6.6 21 C6.6 21.773 7.227 22.4 8 22.4 L24 22.4 C24.773 22.4 25.4 21.773 25.4 21 L25.4 11 C25.4 10.227 24.773 9.6 24 9.6 L8 9.6 L7 7 Z"
+   }
+  }
+ },
+ "rigs": {
+  "swipe": {
+   "//": "the two fingertips swipe together",
+   "pivot": [
+    14,
+    14.5
+   ],
+   "carries": [
+    "finger-0",
+    "finger-1"
+   ]
+  },
+  "finger-0": {
+   "//": "each fingertip lifts and lands about its own centre",
+   "pivot": [
+    11.5,
+    14.5
+   ]
+  },
+  "finger-1": {
+   "pivot": [
+    16.5,
+    14.5
+   ]
+  }
+ },
+ "motion": {
+  "//": "Swipe out with the trail, lift and slide back quicker and smaller, then touch down with a pop.",
+  "swipe.x": {
+   "light": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     0
+    ],
+    [
+     0.2,
+     4.5,
+     "inOut"
+    ],
+    [
+     0.21,
+     4.5
+    ],
+    [
+     0.31,
+     0,
+     "inOut"
+    ]
+   ],
+   "strong": [
+    [
+     0,
+     0
+    ],
+    [
+     0.05,
+     0
+    ],
+    [
+     0.26,
+     6,
+     "inOut"
+    ],
+    [
+     0.27,
+     6
+    ],
+    [
+     0.37,
+     0,
+     "inOut"
+    ]
+   ]
+  },
+  "finger-0.scale": {
+   "light": [
+    [
+     0,
+     1
+    ],
+    [
+     0.16,
+     1
+    ],
+    [
+     0.22,
+     0.7,
+     "out"
+    ],
+    [
+     0.31,
+     0.7
+    ],
+    [
+     0.36,
+     1.12,
+     "out"
+    ],
+    [
+     0.42,
+     1
+    ]
+   ],
+   "strong": [
+    [
+     0,
+     1
+    ],
+    [
+     0.05,
+     1.12,
+     "out"
+    ],
+    [
+     0.12,
+     1
+    ],
+    [
+     0.21,
+     1
+    ],
+    [
+     0.28,
+     0.6,
+     "out"
+    ],
+    [
+     0.37,
+     0.6
+    ],
+    [
+     0.42,
+     1.2,
+     "out"
+    ],
+    [
+     0.48,
+     0.93
+    ],
+    [
+     0.54,
+     1
+    ]
+   ]
+  },
+  "finger-1.scale": {
+   "light": {
+    "follow": "finger-0.scale",
+    "lag": 0.02
+   },
+   "strong": {
+    "follow": "finger-0.scale",
+    "lag": 0.025
+   }
+  },
+  "trail.draw": {
+   "light": [
+    [
+     0,
+     1
+    ],
+    [
+     0.03,
+     0,
+     "step"
+    ],
+    [
+     0.2,
+     0.72,
+     "inOut"
+    ],
+    [
+     0.25,
+     1,
+     "step"
+    ]
+   ],
+   "strong": [
+    [
+     0,
+     1
+    ],
+    [
+     0.06,
+     0,
+     "step"
+    ],
+    [
+     0.26,
+     1,
+     "inOut"
+    ]
+   ]
+  },
+  "trail.opacity": {
+   "light": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.11,
+     1,
+     "step"
+    ],
+    [
+     0.2,
+     1
+    ],
+    [
+     0.235,
+     0,
+     "out"
+    ]
+   ],
+   "strong": [
+    [
+     0,
+     0
+    ],
+    [
+     0.13,
+     0
+    ],
+    [
+     0.14,
+     1,
+     "step"
+    ],
+    [
+     0.26,
+     1
+    ],
+    [
+     0.295,
+     0,
+     "out"
+    ]
+   ]
+  }
+ }
+}

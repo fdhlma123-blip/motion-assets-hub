@@ -1,0 +1,604 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 68,
+  "nativeTransformNodes": 192,
+  "nativeTransformMaxCoordinateError": 0.000011406358915166948,
+  "checks": [
+    {
+      "name": "loading-spinner",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "loading-spinner-vane-0"
+        }
+      ]
+    },
+    {
+      "name": "loading-spinner-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "loading-spinner-vane-0"
+        }
+      ]
+    },
+    {
+      "name": "loading-dots",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "loading-dots-dot-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "loading-dots-dot-1-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "loading-dots-dot-2-frame"
+        }
+      ]
+    },
+    {
+      "name": "loading-dots-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "loading-dots-dot-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "loading-dots-dot-1-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "loading-dots-dot-2-frame"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "progress-ring-sector-0"
+        },
+        {
+          "type": "monotonic",
+          "part": "progress-ring-sector-3",
+          "measure": "alpha"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "progress-ring-sector-0"
+        },
+        {
+          "type": "monotonic",
+          "part": "progress-ring-sector-3",
+          "measure": "alpha"
+        }
+      ]
+    },
+    {
+      "name": "progress-steps",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "progress-steps-step-0-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "progress-steps-advance",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "progress-steps-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "progress-steps-step-0-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "progress-steps-advance",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "hourglass",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "hourglass-glass"
+        },
+        {
+          "type": "monotonic",
+          "part": "hourglass-sand-lower",
+          "measure": "height"
+        }
+      ]
+    },
+    {
+      "name": "hourglass-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "hourglass-glass"
+        },
+        {
+          "type": "monotonic",
+          "part": "hourglass-sand-lower",
+          "measure": "height"
+        }
+      ]
+    },
+    {
+      "name": "queued",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "queued-stop"
+        },
+        {
+          "type": "rigid",
+          "part": "queued-ticket-front-frame"
+        }
+      ]
+    },
+    {
+      "name": "queued-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "queued-stop"
+        },
+        {
+          "type": "rigid",
+          "part": "queued-ticket-front-frame"
+        }
+      ]
+    },
+    {
+      "name": "paused",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "paused-rim-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "paused-brake-left"
+        }
+      ]
+    },
+    {
+      "name": "paused-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "paused-rim-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "paused-brake-left"
+        }
+      ]
+    },
+    {
+      "name": "cancelled",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "cancelled-rim-frame"
+        }
+      ]
+    },
+    {
+      "name": "cancelled-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "cancelled-rim-frame"
+        }
+      ]
+    },
+    {
+      "name": "error",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "error-boundary"
+        },
+        {
+          "type": "rigid",
+          "part": "error-stem"
+        }
+      ]
+    },
+    {
+      "name": "error-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "error-boundary"
+        },
+        {
+          "type": "rigid",
+          "part": "error-stem"
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "info-rim-frame"
+        }
+      ]
+    },
+    {
+      "name": "info-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "info-rim-frame"
+        }
+      ]
+    },
+    {
+      "name": "no-results",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "no-results-lens-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "no-results-scan"
+        }
+      ]
+    },
+    {
+      "name": "no-results-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "no-results-lens-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "no-results-scan"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "empty-state-tray"
+        },
+        {
+          "type": "rigid",
+          "part": "empty-state-paper-frame"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "empty-state-tray"
+        },
+        {
+          "type": "rigid",
+          "part": "empty-state-paper-frame"
+        }
+      ]
+    },
+    {
+      "name": "offline",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "offline-wave-outer-right"
+        },
+        {
+          "type": "monotonic",
+          "part": "offline-slash",
+          "measure": "height"
+        }
+      ]
+    },
+    {
+      "name": "offline-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "offline-wave-outer-right"
+        },
+        {
+          "type": "monotonic",
+          "part": "offline-slash",
+          "measure": "height"
+        }
+      ]
+    },
+    {
+      "name": "reconnect",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "reconnect-plug-left-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "reconnect-plug-right-frame"
+        }
+      ]
+    },
+    {
+      "name": "reconnect-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "reconnect-plug-left-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "reconnect-plug-right-frame"
+        }
+      ]
+    },
+    {
+      "name": "saved",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "saved-body"
+        },
+        {
+          "type": "rigid",
+          "part": "saved-head"
+        }
+      ]
+    },
+    {
+      "name": "saved-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "saved-body"
+        },
+        {
+          "type": "rigid",
+          "part": "saved-head"
+        }
+      ]
+    },
+    {
+      "name": "notification-dot",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "notification-dot-bubble"
+        }
+      ]
+    },
+    {
+      "name": "notification-dot-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "notification-dot-bubble"
+        }
+      ]
+    },
+    {
+      "name": "session-expired",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "session-expired-browser"
+        },
+        {
+          "type": "monotonic",
+          "part": "session-expired-remaining",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "session-expired-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "session-expired-browser"
+        },
+        {
+          "type": "monotonic",
+          "part": "session-expired-remaining",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "warning",
+      "spec": "specs/warning.icon.json",
+      "specSha256": "402dc0f611f7f919033365e8bca477b88c1f723500d9dd761ae230e1e30b504c",
+      "actions": [
+        "warning",
+        "warning-strong"
+      ]
+    },
+    {
+      "icon": "help",
+      "spec": "specs/help.icon.json",
+      "specSha256": "98b35c39524f87750e61bd9d1b08409402d5042acb6a5f34fd4c51757454d77a",
+      "actions": [
+        "help",
+        "help-strong"
+      ]
+    },
+    {
+      "icon": "cloud-sync",
+      "spec": "specs/cloud-sync.icon.json",
+      "specSha256": "b6d059d2ad7311e9c7fc2827b7f3f9dca98b0ec7076afd2c8a3a10190bef58f8",
+      "actions": [
+        "cloud-sync",
+        "cloud-sync-strong"
+      ]
+    }
+  ]
+}

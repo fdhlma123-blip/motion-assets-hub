@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "hard-drive",
+      "frames": 145
+    },
+    {
+      "name": "hard-drive-strong",
+      "frames": 145
+    },
+    {
+      "name": "load-balancer",
+      "frames": 145
+    },
+    {
+      "name": "load-balancer-reset",
+      "frames": 145
+    },
+    {
+      "name": "load-balancer-strong",
+      "frames": 145
+    },
+    {
+      "name": "load-balancer-reset-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.2,
+  "gaps": {
+    "hard-drive hub / platter": 1.549450637991661,
+    "hard-drive hub-solid / platter-solid": 1.4995219476388246,
+    "hard-drive platter / body-frame": 1.2996422277069088,
+    "hard-drive platter-solid / body-solid": 1.1989962531686136,
+    "hard-drive platter / status-1": 3.0332619381428447,
+    "hard-drive platter / status-2": 3.033261519104708,
+    "hard-drive status-1 / body-frame": 1.5,
+    "hard-drive status-2 / body-frame": 1.5,
+    "load-balancer target-l-frame / target-r-frame": 1.5,
+    "load-balancer target-l-solid / target-r-solid": 1.3999999999999986,
+    "load-balancer packet remains opaque": 1,
+    "load-balancer packet-solid remains opaque": 1,
+    "load-balancer packet / source prep light": 1.3499999999999996,
+    "load-balancer packet / source prep light-solid": 1.3998879263320718,
+    "load-balancer packet / received light": 1.3500000000000014,
+    "load-balancer packet / received light-solid": 1.3998879263320718,
+    "load-balancer packet / source prep strong": 1.2088700000000001,
+    "load-balancer packet / source prep strong-solid": 1.2587692241583261,
+    "load-balancer packet / received strong": 1.3499999999999979,
+    "load-balancer packet / received strong-solid": 1.3998879209605315
+  },
+  "checks": 15548,
+  "errors": [],
+  "exceptions": {
+    "server": "Status holes are inside each actual unit; adjacent units remain separated.",
+    "database": "The band attaches at the cylinder walls. Top/bottom tiers are filled actual surfaces, separated by their data seam.",
+    "processor": "Each pin cap is buried within the frame stroke, so its inward tip is not exposed. Core turns within a real Solid well.",
+    "memory-chip": "Contacts join the module lower frame with buried caps; chips and slot remain separate.",
+    "hard-drive": "Commands10..14 are the actual spindle-well circle. The exporter uses a retraced zero-area seam between holes; that seam is not a painted edge and is excluded from well clearance.",
+    "ethernet": "Cable cap joins the plug base at its centerline; internal contacts have protected frame gaps.",
+    "router": "Antenna pivots coincide with the body edge; status mark is separate.",
+    "load-balancer": "Packet crosses the source floor, shared trunk and target roof during transit. It is separated from the slot boundary during prep and reception, including receiver response. The receiving branch remains embedded through the dip.",
+    "firewall": "Mortar joins its wall frame. The approaching arrow remains separate and shares its own exact head/shaft tip.",
+    "usb-drive": "The divider continues the physical shell step atx12. Its endpoints8.75/23.25 land on straight shell segments. Other contact details stay separated; Solid uses a contained seam cutout."
+  }
+}

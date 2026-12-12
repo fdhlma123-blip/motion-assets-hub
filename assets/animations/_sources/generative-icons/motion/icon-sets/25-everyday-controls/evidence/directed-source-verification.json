@@ -1,0 +1,380 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 60,
+  "nativeTransformNodes": 56,
+  "nativeTransformMaxCoordinateError": 0.0000093822157989365,
+  "checks": [
+    {
+      "name": "add-remove",
+      "fixedParts": [
+        "add-remove-bar-h"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "add-remove-bar-h"
+        },
+        {
+          "type": "rigid",
+          "part": "add-remove-bar-v"
+        }
+      ]
+    },
+    {
+      "name": "add-remove-strong",
+      "fixedParts": [
+        "add-remove-bar-h"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "add-remove-bar-h"
+        },
+        {
+          "type": "rigid",
+          "part": "add-remove-bar-v"
+        }
+      ]
+    },
+    {
+      "name": "undo-redo",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "undo-redo-stem"
+        },
+        {
+          "type": "rigid",
+          "part": "undo-redo-head"
+        }
+      ]
+    },
+    {
+      "name": "undo-redo-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "undo-redo-stem"
+        },
+        {
+          "type": "rigid",
+          "part": "undo-redo-head"
+        }
+      ]
+    },
+    {
+      "name": "paste",
+      "fixedParts": [
+        "paste-board",
+        "paste-clip-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "paste-board"
+        },
+        {
+          "type": "fixed",
+          "part": "paste-clip-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "paste-sheet-frame"
+        }
+      ]
+    },
+    {
+      "name": "paste-strong",
+      "fixedParts": [
+        "paste-board",
+        "paste-clip-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "paste-board"
+        },
+        {
+          "type": "fixed",
+          "part": "paste-clip-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "paste-sheet-frame"
+        }
+      ]
+    },
+    {
+      "name": "grid-list-view",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "grid-list-view-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "tab-switcher",
+      "fixedParts": [
+        "tab-switcher-frame",
+        "tab-switcher-strip"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "tab-switcher-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "tab-switcher-strip"
+        },
+        {
+          "type": "rigid",
+          "part": "tab-switcher-active"
+        }
+      ]
+    },
+    {
+      "name": "tab-switcher-strong",
+      "fixedParts": [
+        "tab-switcher-frame",
+        "tab-switcher-strip"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "tab-switcher-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "tab-switcher-strip"
+        },
+        {
+          "type": "rigid",
+          "part": "tab-switcher-active"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "fixedParts": [
+        "power-ring"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "power-ring"
+        },
+        {
+          "type": "rigid",
+          "part": "power-bar"
+        }
+      ]
+    },
+    {
+      "name": "power-strong",
+      "fixedParts": [
+        "power-ring"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "power-ring"
+        },
+        {
+          "type": "rigid",
+          "part": "power-bar"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "close",
+      "spec": "specs/close.icon.json",
+      "specSha256": "b892e76cf467e5fa845a3d2640b0f91e6325f51e6d5c0c4bc71408fb54e99896",
+      "actions": [
+        "close",
+        "close-strong"
+      ]
+    },
+    {
+      "icon": "more-options",
+      "spec": "specs/more-options.icon.json",
+      "specSha256": "33fc5182941a538299318853c49475547c5f9af6d6515096e4ff93666b3ce86e",
+      "actions": [
+        "more-options",
+        "more-options-strong"
+      ]
+    },
+    {
+      "icon": "external-link",
+      "spec": "specs/external-link.icon.json",
+      "specSha256": "d79ce98243b8ba032c87748366161639e415bcffccb0bf4eede1ebaff537c60b",
+      "actions": [
+        "external-link",
+        "external-link-strong"
+      ]
+    },
+    {
+      "icon": "share",
+      "spec": "specs/share.icon.json",
+      "specSha256": "bc3d3d28452e89790552cd945ad61cb04070315339a468db8f711f2e7414629c",
+      "actions": [
+        "share",
+        "share-strong"
+      ]
+    },
+    {
+      "icon": "cut",
+      "spec": "specs/cut.icon.json",
+      "specSha256": "9bdbc0d51f98ce18752685af7d979ee7b80e00a83e53369fdf33e7a4ba869c8f",
+      "actions": [
+        "cut",
+        "cut-strong"
+      ]
+    },
+    {
+      "icon": "zoom-in-out",
+      "spec": "specs/zoom-in-out.icon.json",
+      "specSha256": "29899704e068ccffcff76bb16079b0d042e473d55f8508884da172ac53fdeead",
+      "actions": [
+        "zoom-in-out",
+        "zoom-in-out-reverse",
+        "zoom-in-out-strong",
+        "zoom-in-out-reverse-strong"
+      ]
+    },
+    {
+      "icon": "select-all",
+      "spec": "specs/select-all.icon.json",
+      "specSha256": "2313c13999f8339975e109619fa0cf289aba02ba7f09d73ab5b90d8b5b8508c4",
+      "actions": [
+        "select-all",
+        "select-all-reverse",
+        "select-all-strong",
+        "select-all-reverse-strong"
+      ]
+    },
+    {
+      "icon": "move-tool",
+      "spec": "specs/move-tool.icon.json",
+      "specSha256": "6ee370f3bee14d93a5af57ea5f9009334766946cef3dcbec5e99b8c8c7bcdbb4",
+      "actions": [
+        "move-tool",
+        "move-tool-strong"
+      ]
+    },
+    {
+      "icon": "sidebar-toggle",
+      "spec": "specs/sidebar-toggle.icon.json",
+      "specSha256": "4f4b9be460f091e7688e5cc71fc7a639e19f609127fe267126f1f5385c2e94fd",
+      "actions": [
+        "sidebar-toggle",
+        "sidebar-toggle-reverse",
+        "sidebar-toggle-strong",
+        "sidebar-toggle-reverse-strong"
+      ]
+    },
+    {
+      "icon": "split-view",
+      "spec": "specs/split-view.icon.json",
+      "specSha256": "9e15c367e04a2c1775bc7e0df11f677016bc20e381cc9eee69cd494280b815b2",
+      "actions": [
+        "split-view",
+        "split-view-strong"
+      ]
+    },
+    {
+      "icon": "command-menu",
+      "spec": "specs/command-menu.icon.json",
+      "specSha256": "09d5eba5f37f8478b58fcd651f348231cad5a8a72c74fd068a8e3be193d46131",
+      "actions": [
+        "command-menu",
+        "command-menu-strong"
+      ]
+    },
+    {
+      "icon": "drag-handle",
+      "spec": "specs/drag-handle.icon.json",
+      "specSha256": "cce5f39485d8f6bc60e1af476ff2ed2f32ef730c098025835287fa2f753bcda7",
+      "actions": [
+        "drag-handle",
+        "drag-handle-reverse",
+        "drag-handle-strong",
+        "drag-handle-reverse-strong"
+      ]
+    },
+    {
+      "icon": "archive",
+      "spec": "specs/archive.icon.json",
+      "specSha256": "7a2e6b90c449438cdabeab314baf70beb6e980522eec07007accca011252253b",
+      "actions": [
+        "archive",
+        "archive-strong"
+      ]
+    },
+    {
+      "icon": "target",
+      "spec": "specs/target.icon.json",
+      "specSha256": "2bc3664aa11a5a6d7718a1657c45c0846a0b7e2a8710f668cd647d28bd9011da",
+      "actions": [
+        "target",
+        "target-strong"
+      ]
+    }
+  ]
+}

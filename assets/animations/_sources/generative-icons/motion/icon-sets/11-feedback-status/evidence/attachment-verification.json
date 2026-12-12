@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "outlineWeight": 2.5,
+  "minimumQueueGap": 2,
+  "minimumOfflineGap": 0.6548354038427058,
+  "reconnectFrames": 580,
+  "adoptedSpecs": [
+    "cloud-sync",
+    "cloud-sync-strong"
+  ]
+}

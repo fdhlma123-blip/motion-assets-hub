@@ -1,0 +1,429 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 62,
+  "nativeTransformNodes": 322,
+  "nativeTransformMaxCoordinateError": 0.000011088192859887158,
+  "checks": [
+    {
+      "name": "rsvp",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "rsvp-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "event-invite",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "event-invite-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "venue",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "venue-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "agenda",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "agenda-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "event-speaker",
+      "fixedParts": [
+        "event-speaker-column-frame",
+        "event-speaker-desk"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "event-speaker-column-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "event-speaker-desk"
+        }
+      ]
+    },
+    {
+      "name": "event-speaker-strong",
+      "fixedParts": [
+        "event-speaker-column-frame",
+        "event-speaker-desk"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "event-speaker-column-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "event-speaker-desk"
+        }
+      ]
+    },
+    {
+      "name": "check-in",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "check-in-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "ticket-transfer",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "ticket-transfer-ticket-frame"
+        }
+      ]
+    },
+    {
+      "name": "ticket-transfer-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "ticket-transfer-ticket-frame"
+        }
+      ]
+    },
+    {
+      "name": "waitlist",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "waitlist-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "sold-out",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "sold-out-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": []
+    },
+    {
+      "name": "early-bird",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "early-bird-bird-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "early-bird-beak"
+        }
+      ]
+    },
+    {
+      "name": "early-bird-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "early-bird-bird-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "early-bird-beak"
+        }
+      ]
+    },
+    {
+      "name": "event-live",
+      "fixedParts": [
+        "event-live-stage-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "event-live-stage-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "event-live-beam-l-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "event-live-beam-r-frame"
+        }
+      ]
+    },
+    {
+      "name": "event-live-strong",
+      "fixedParts": [
+        "event-live-stage-frame"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "event-live-stage-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "event-live-beam-l-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "event-live-beam-r-frame"
+        }
+      ]
+    },
+    {
+      "name": "event-replay",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "event-replay-ring"
+        },
+        {
+          "type": "rigid",
+          "part": "event-replay-head"
+        }
+      ]
+    },
+    {
+      "name": "event-replay-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "event-replay-ring"
+        },
+        {
+          "type": "rigid",
+          "part": "event-replay-head"
+        }
+      ]
+    },
+    {
+      "name": "networking",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "networking-left-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "networking-right-body-frame"
+        }
+      ]
+    },
+    {
+      "name": "networking-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "networking-left-body-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "networking-right-body-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "seat-map",
+      "spec": "specs/seat-map.icon.json",
+      "specSha256": "875eb111c3f6235fd5c29cba543d6228b1dec5ef7a379503a1f6f3ce6d14d1e7",
+      "actions": [
+        "seat-map",
+        "seat-map-reverse",
+        "seat-map-strong",
+        "seat-map-reverse-strong"
+      ]
+    },
+    {
+      "icon": "event-badge",
+      "spec": "specs/event-badge.icon.json",
+      "specSha256": "2027d3aa74f8bf2b500910f587fdede74fb1171a74f656f5cd48eab966a6058e",
+      "actions": [
+        "event-badge",
+        "event-badge-strong"
+      ]
+    },
+    {
+      "icon": "add-to-calendar",
+      "spec": "specs/add-to-calendar.icon.json",
+      "specSha256": "af5849766d3022db2c90d24328da6014d73fdcc3f6c3b399f9e8e1cf5aedb74b",
+      "actions": [
+        "add-to-calendar",
+        "add-to-calendar-strong"
+      ]
+    },
+    {
+      "icon": "event-reminder",
+      "spec": "specs/event-reminder.icon.json",
+      "specSha256": "d62056e43136294c88f14a9e37f31662fa8e0499ae9cb4228ace3939c2d74d90",
+      "actions": [
+        "event-reminder",
+        "event-reminder-strong"
+      ]
+    },
+    {
+      "icon": "ticket-scan",
+      "spec": "specs/ticket-scan.icon.json",
+      "specSha256": "54acc4a3ee2b05be2bf7a7048670c3f46cc38713e58c66a4e0be2952393cfc68",
+      "actions": [
+        "ticket-scan",
+        "ticket-scan-strong"
+      ]
+    },
+    {
+      "icon": "sponsor",
+      "spec": "specs/sponsor.icon.json",
+      "specSha256": "748be3a227dae82a8cfd7b2e0ed1881ac8b73fc640951208ea0c201311b406fc",
+      "actions": [
+        "sponsor",
+        "sponsor-strong"
+      ]
+    },
+    {
+      "icon": "event-map",
+      "spec": "specs/event-map.icon.json",
+      "specSha256": "7341e4a1d5d7e7ec74bc5837824a6a9d2867762417a2e38f8ba4e7a0c3b854af",
+      "actions": [
+        "event-map",
+        "event-map-strong"
+      ]
+    }
+  ]
+}

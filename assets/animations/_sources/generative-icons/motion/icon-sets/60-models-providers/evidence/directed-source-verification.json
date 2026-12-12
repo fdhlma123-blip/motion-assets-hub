@@ -1,0 +1,442 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 60,
+  "nativeTransformNodes": 194,
+  "nativeTransformMaxCoordinateError": 0.000008000000001118224,
+  "checks": [
+    {
+      "name": "token-counter",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "token-counter-rail-top"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-rail-bottom"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-left-post"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-right-post"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-upper-bead-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-lower-bead-frame"
+        }
+      ]
+    },
+    {
+      "name": "token-counter-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "token-counter-rail-top"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-rail-bottom"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-left-post"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-right-post"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-upper-bead-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "token-counter-lower-bead-frame"
+        }
+      ]
+    },
+    {
+      "name": "temperature-dial",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "temperature-dial-knob-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-indicator"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-low-mark"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-mid-mark"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-high-mark"
+        }
+      ]
+    },
+    {
+      "name": "temperature-dial-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "temperature-dial-knob-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-indicator"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-low-mark"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-mid-mark"
+        },
+        {
+          "type": "rigid",
+          "part": "temperature-dial-high-mark"
+        }
+      ]
+    },
+    {
+      "name": "model-status",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "model-status-processor-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "model-status-status-lead"
+        },
+        {
+          "type": "rigid",
+          "part": "model-status-lamp-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "model-status-ready-light"
+        }
+      ]
+    },
+    {
+      "name": "model-status-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "model-status-processor-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "model-status-status-lead"
+        },
+        {
+          "type": "rigid",
+          "part": "model-status-lamp-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "model-status-ready-light"
+        }
+      ]
+    },
+    {
+      "name": "fallback-model",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fallback-model-primary-card-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "fallback-model-reserve-card-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "fallback-model-primary-status"
+        },
+        {
+          "type": "rigid",
+          "part": "fallback-model-backup-ready"
+        }
+      ]
+    },
+    {
+      "name": "fallback-model-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fallback-model-primary-card-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "fallback-model-reserve-card-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "fallback-model-primary-status"
+        },
+        {
+          "type": "rigid",
+          "part": "fallback-model-backup-ready"
+        }
+      ]
+    },
+    {
+      "name": "prompt-cache-hit",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "prompt-cache-hit-cache-tray-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "prompt-cache-hit-cache-grip"
+        },
+        {
+          "type": "rigid",
+          "part": "prompt-cache-hit-cached-result-frame"
+        }
+      ]
+    },
+    {
+      "name": "prompt-cache-hit-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "prompt-cache-hit-cache-tray-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "prompt-cache-hit-cache-grip"
+        },
+        {
+          "type": "rigid",
+          "part": "prompt-cache-hit-cached-result-frame"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "api-key",
+      "spec": "specs/api-key.icon.json",
+      "specSha256": "608d219fdc4ace463e9ea03cea0ffaf91428dd695822c7e0615d940da0453cc8",
+      "actions": [
+        "api-key",
+        "api-key-strong"
+      ]
+    },
+    {
+      "icon": "endpoint",
+      "spec": "specs/endpoint.icon.json",
+      "specSha256": "9a4a044e7275285f0fa89121121e9fe6b94ddc509807712f23ea801f2f689934",
+      "actions": [
+        "endpoint",
+        "endpoint-reverse",
+        "endpoint-strong",
+        "endpoint-reverse-strong"
+      ]
+    },
+    {
+      "icon": "rate-limit",
+      "spec": "specs/rate-limit.icon.json",
+      "specSha256": "12d4221ffd5042e3027b7a4424f1dbc70dc74f5303a9872b70c11927cf32c061",
+      "actions": [
+        "rate-limit",
+        "rate-limit-strong"
+      ]
+    },
+    {
+      "icon": "request-timeout",
+      "spec": "specs/request-timeout.icon.json",
+      "specSha256": "fd9e3fb25dd21fff70e9a839666c29bf2582d18fae9220ca83fbb9032fd2b232",
+      "actions": [
+        "request-timeout",
+        "request-timeout-strong"
+      ]
+    },
+    {
+      "icon": "model-card",
+      "spec": "specs/model-card.icon.json",
+      "specSha256": "d9d080345f08ffd3c651f36339f6534e82596996a0d4748095850eb6497e5490",
+      "actions": [
+        "model-card",
+        "model-card-strong"
+      ]
+    },
+    {
+      "icon": "open-weights",
+      "spec": "specs/open-weights.icon.json",
+      "specSha256": "f8a7b58db98461056dce9eb4f04f2929390d55cce4b6e88f9c5c48b84e747147",
+      "actions": [
+        "open-weights",
+        "open-weights-reverse",
+        "open-weights-strong",
+        "open-weights-reverse-strong"
+      ]
+    },
+    {
+      "icon": "model-picker",
+      "spec": "specs/model-picker.icon.json",
+      "specSha256": "ec8bfacd521ec5e33e877cc3696df892be69dd205bbcce6a28c6021a69586fb0",
+      "actions": [
+        "model-picker",
+        "model-picker-reverse",
+        "model-picker-strong",
+        "model-picker-reverse-strong"
+      ]
+    },
+    {
+      "icon": "provider-switch",
+      "spec": "specs/provider-switch.icon.json",
+      "specSha256": "348ea49474f3a2c7bc335b8e92a442d824e00ef4e01211f7e89a44fcdf63d456",
+      "actions": [
+        "provider-switch",
+        "provider-switch-reverse",
+        "provider-switch-strong",
+        "provider-switch-reverse-strong"
+      ]
+    },
+    {
+      "icon": "latency-meter",
+      "spec": "specs/latency-meter.icon.json",
+      "specSha256": "b7309c3239f771d47625370caa4b430d0a9339f4de9d444777771a07fba0aa3d",
+      "actions": [
+        "latency-meter",
+        "latency-meter-strong"
+      ]
+    },
+    {
+      "icon": "cost-estimate",
+      "spec": "specs/cost-estimate.icon.json",
+      "specSha256": "42cdbb0002111524c2bbf921b846cfc2eae1ecae330cb69830768e4c24900f36",
+      "actions": [
+        "cost-estimate",
+        "cost-estimate-strong"
+      ]
+    },
+    {
+      "icon": "top-p",
+      "spec": "specs/top-p.icon.json",
+      "specSha256": "a00f48589dc30d53208ec53d4716488af4fd15e749ea441b03e3e9af0eb79ca2",
+      "actions": [
+        "top-p",
+        "top-p-strong"
+      ]
+    },
+    {
+      "icon": "max-tokens",
+      "spec": "specs/max-tokens.icon.json",
+      "specSha256": "aa7a95106e10984f4fd7508c11c32768d28b26077128de23bb12c510c3ae704a",
+      "actions": [
+        "max-tokens",
+        "max-tokens-reverse",
+        "max-tokens-strong",
+        "max-tokens-reverse-strong"
+      ]
+    },
+    {
+      "icon": "seed-lock",
+      "spec": "specs/seed-lock.icon.json",
+      "specSha256": "7dafd6fb4a6e72574f8996eec34f8d58261e9f2d9474306568536b01f35a027c",
+      "actions": [
+        "seed-lock",
+        "seed-lock-reverse",
+        "seed-lock-strong",
+        "seed-lock-reverse-strong"
+      ]
+    },
+    {
+      "icon": "api-quota",
+      "spec": "specs/api-quota.icon.json",
+      "specSha256": "c2f9c661a01bb4c88bd239136d8929aa1141da710c90845a9a8e575d6c723b50",
+      "actions": [
+        "api-quota",
+        "api-quota-strong"
+      ]
+    },
+    {
+      "icon": "multimodal-input",
+      "spec": "specs/multimodal-input.icon.json",
+      "specSha256": "17bfdd7dc50d6720ef7d9e9307a80f4eeb8a6d4aaa551f00793e5da17f18437e",
+      "actions": [
+        "multimodal-input",
+        "multimodal-input-strong"
+      ]
+    }
+  ],
+  "drawingChecks": {
+    "samples": 1160,
+    "minimumPickerGap": null,
+    "minimumLimitGap": null,
+    "minimumDialGap": 1.1999939724209907,
+    "maximumPlugJointError": 0
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 58,
+  "nativeTransformNodes": 182,
+  "nativeTransformMaxCoordinateError": 0.00001000000000139778,
+  "checks": [
+    {
+      "name": "sign-in-out",
+      "fixedParts": [
+        "sign-in-out-doorway"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "sign-in-out-doorway"
+        },
+        {
+          "type": "rigid",
+          "part": "sign-in-out-shaft"
+        },
+        {
+          "type": "rigid",
+          "part": "sign-in-out-head"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-out-strong",
+      "fixedParts": [
+        "sign-in-out-doorway"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "sign-in-out-doorway"
+        },
+        {
+          "type": "rigid",
+          "part": "sign-in-out-shaft"
+        },
+        {
+          "type": "rigid",
+          "part": "sign-in-out-head"
+        }
+      ]
+    },
+    {
+      "name": "switch-account",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "switch-account-personal-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-personal-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-work-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-work-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-marker"
+        }
+      ]
+    },
+    {
+      "name": "switch-account-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "switch-account-personal-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-personal-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-work-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-work-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "switch-account-marker"
+        }
+      ]
+    },
+    {
+      "name": "password",
+      "fixedParts": [
+        "password-field-frame",
+        "password-dot-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "password-field-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "password-dot-1"
+        },
+        {
+          "type": "rigid",
+          "part": "password-dot-2"
+        },
+        {
+          "type": "rigid",
+          "part": "password-dot-3"
+        },
+        {
+          "type": "rigid",
+          "part": "password-dot-4"
+        }
+      ]
+    },
+    {
+      "name": "password-strong",
+      "fixedParts": [
+        "password-field-frame",
+        "password-dot-1"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "password-field-frame"
+        },
+        {
+          "type": "fixed",
+          "part": "password-dot-1"
+        },
+        {
+          "type": "rigid",
+          "part": "password-dot-2"
+        },
+        {
+          "type": "rigid",
+          "part": "password-dot-3"
+        },
+        {
+          "type": "rigid",
+          "part": "password-dot-4"
+        }
+      ]
+    },
+    {
+      "name": "fingerprint",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fingerprint-ridge-1"
+        },
+        {
+          "type": "rigid",
+          "part": "fingerprint-ridge-2"
+        },
+        {
+          "type": "rigid",
+          "part": "fingerprint-ridge-3"
+        }
+      ]
+    },
+    {
+      "name": "fingerprint-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "fingerprint-ridge-1"
+        },
+        {
+          "type": "rigid",
+          "part": "fingerprint-ridge-2"
+        },
+        {
+          "type": "rigid",
+          "part": "fingerprint-ridge-3"
+        }
+      ]
+    },
+    {
+      "name": "two-factor-code",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "two-factor-code-cell-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "two-factor-code-cell-1-frame"
+        }
+      ]
+    },
+    {
+      "name": "two-factor-code-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "two-factor-code-cell-0-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "two-factor-code-cell-1-frame"
+        }
+      ]
+    },
+    {
+      "name": "recovery-codes",
+      "fixedParts": [
+        "recovery-codes-sleeve"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "recovery-codes-sleeve"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-sheet-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-code-1"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-code-2"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-code-3"
+        }
+      ]
+    },
+    {
+      "name": "recovery-codes-strong",
+      "fixedParts": [
+        "recovery-codes-sleeve"
+      ],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "recovery-codes-sleeve"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-sheet-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-code-1"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-code-2"
+        },
+        {
+          "type": "rigid",
+          "part": "recovery-codes-code-3"
+        }
+      ]
+    },
+    {
+      "name": "block-user",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "block-user-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "block-user-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "block-user-ring"
+        }
+      ]
+    },
+    {
+      "name": "block-user-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "block-user-head-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "block-user-shoulders"
+        },
+        {
+          "type": "rigid",
+          "part": "block-user-ring"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "id-card",
+      "spec": "specs/id-card.icon.json",
+      "specSha256": "03783f68f1366e096a79a8e0ce77ec5b85ee561e783f30ba0645b238763cd0da",
+      "actions": [
+        "id-card",
+        "id-card-reset",
+        "id-card-strong",
+        "id-card-reset-strong"
+      ]
+    },
+    {
+      "icon": "passkey",
+      "spec": "specs/passkey.icon.json",
+      "specSha256": "62a02a41908d6ac041e9e3698bf68f85aaf6c71b2231788ce4688776aa951420",
+      "actions": [
+        "passkey",
+        "passkey-strong"
+      ]
+    },
+    {
+      "icon": "face-authentication",
+      "spec": "specs/face-authentication.icon.json",
+      "specSha256": "9076f7d89cb2e1aaa7cb8bb33cf7ddd24846b812e41bcf48e07225cb87d6a419",
+      "actions": [
+        "face-authentication",
+        "face-authentication-strong"
+      ]
+    },
+    {
+      "icon": "private-browsing",
+      "spec": "specs/private-browsing.icon.json",
+      "specSha256": "cc7d9a44f929710e65851bc2cdd18fc2a39776786b022df137757a82b445f270",
+      "actions": [
+        "private-browsing",
+        "private-browsing-strong"
+      ]
+    },
+    {
+      "icon": "cookie-preferences",
+      "spec": "specs/cookie-preferences.icon.json",
+      "specSha256": "58adab2babf9abb5cb6ee27bd2b28127d054f8f1ca5741b97e5a9d8af0a0b424",
+      "actions": [
+        "cookie-preferences",
+        "cookie-preferences-strong"
+      ]
+    },
+    {
+      "icon": "verified-badge",
+      "spec": "specs/verified-badge.icon.json",
+      "specSha256": "41a36b97eb25ce35d0352676a9d63f7743421bc9f75031434b767fe2476e4850",
+      "actions": [
+        "verified-badge",
+        "verified-badge-strong"
+      ]
+    },
+    {
+      "icon": "account-settings",
+      "spec": "specs/account-settings.icon.json",
+      "specSha256": "1e3f9bfad59e5cdca9f5e2f0a4721b5a63f57a75e71b803abf9617bb3cadefa4",
+      "actions": [
+        "account-settings",
+        "account-settings-strong"
+      ]
+    },
+    {
+      "icon": "edit-profile",
+      "spec": "specs/edit-profile.icon.json",
+      "specSha256": "8da919489ea8c4ee7b1aa252054fa5c848799300ef932e7b48ecfbcf104f9c6f",
+      "actions": [
+        "edit-profile",
+        "edit-profile-strong"
+      ]
+    },
+    {
+      "icon": "reset-password",
+      "spec": "specs/reset-password.icon.json",
+      "specSha256": "f2ad0f44af9583d89ac6be3d4303c1114aa3d724135108d2de8e711888e54209",
+      "actions": [
+        "reset-password",
+        "reset-password-strong"
+      ]
+    },
+    {
+      "icon": "block-trackers",
+      "spec": "specs/block-trackers.icon.json",
+      "specSha256": "2c7a26119cc916aa084e02dae3be1078684845f78cbc258720209cc6db12c065",
+      "actions": [
+        "block-trackers",
+        "block-trackers-reverse",
+        "block-trackers-strong",
+        "block-trackers-reverse-strong"
+      ]
+    },
+    {
+      "icon": "vpn",
+      "spec": "specs/vpn.icon.json",
+      "specSha256": "e672ce318f06b5d8766d7907baea227cf417587ee8d104e160f196584a8b2bc1",
+      "actions": [
+        "vpn",
+        "vpn-strong"
+      ]
+    },
+    {
+      "icon": "private-account",
+      "spec": "specs/private-account.icon.json",
+      "specSha256": "1041d48341b1c5e69f98327f9e49c0382653f4595edbf5490a6e7b6d132d0818",
+      "actions": [
+        "private-account",
+        "private-account-reverse",
+        "private-account-strong",
+        "private-account-reverse-strong"
+      ]
+    },
+    {
+      "icon": "delete-account",
+      "spec": "specs/delete-account.icon.json",
+      "specSha256": "f70cd0677c2a9404ca6dd241c45e94931eeaba51ebf4dfca3d6034f742c6a39a",
+      "actions": [
+        "delete-account",
+        "delete-account-strong"
+      ]
+    }
+  ]
+}

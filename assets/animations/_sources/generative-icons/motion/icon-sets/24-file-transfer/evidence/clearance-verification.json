@@ -1,0 +1,102 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "drag-and-drop",
+      "frames": 145
+    },
+    {
+      "name": "drag-and-drop-reset",
+      "frames": 145
+    },
+    {
+      "name": "drag-and-drop-strong",
+      "frames": 145
+    },
+    {
+      "name": "drag-and-drop-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "batch-upload",
+      "frames": 145
+    },
+    {
+      "name": "batch-upload-reset",
+      "frames": 145
+    },
+    {
+      "name": "batch-upload-strong",
+      "frames": 145
+    },
+    {
+      "name": "batch-upload-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "compress-files",
+      "frames": 145
+    },
+    {
+      "name": "compress-files-reset",
+      "frames": 145
+    },
+    {
+      "name": "compress-files-strong",
+      "frames": 145
+    },
+    {
+      "name": "compress-files-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "extract-files",
+      "frames": 145
+    },
+    {
+      "name": "extract-files-reset",
+      "frames": 145
+    },
+    {
+      "name": "extract-files-strong",
+      "frames": 145
+    },
+    {
+      "name": "extract-files-reset-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.1999999999999993,
+  "gaps": {
+    "drag-and-drop card to tray rim": 1.2350499999999984,
+    "drag-and-drop Solid card to tray rim": 1.185050000000001,
+    "drag-and-drop tray remains opaque": 1,
+    "batch-upload first to second head": 1.4,
+    "batch-upload second to third head": 1.4,
+    "batch-upload queued shaft 0 to tray": 3.3334015930493037,
+    "batch-upload queued shaft 1 to tray": 5.40395,
+    "batch-upload queued shaft 2 to tray": 3.36632964724545,
+    "compress-files press above first sheet": 1.1999999999999993,
+    "compress-files first to second sheet": 1.1999999999999993,
+    "compress-files second to third sheet": 1.1999999999999993,
+    "compress-files last sheet to archive floor": 1.2,
+    "compress-files box remains opaque": 1,
+    "extract-files card to archive walls": 1.2500000000000009,
+    "extract-files Solid card to archive walls": 1.2,
+    "extract-files card to left flap": 1.1499999999999986,
+    "extract-files card to right flap": 1.1499999999999986,
+    "extract-files Solid card to left flap": 1.0999999999999979,
+    "extract-files Solid card to right flap": 1.0999999999999979,
+    "extract-files box remains opaque": 1
+  },
+  "checks": 33640,
+  "errors": [],
+  "exceptions": {
+    "intentionalContacts": [
+      "Each arrowhead meets its own shaft tip.",
+      "Compression handle and plate share an opaque joint.",
+      "Extract lid flaps hinge at the archive sidewalls."
+    ],
+    "noGapExceptions": "All unrelated gaps use at least 1 painted grid unit. No threshold changes."
+  }
+}

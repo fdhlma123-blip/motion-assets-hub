@@ -1,0 +1,787 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 78,
+  "nativeTransformNodes": 256,
+  "nativeTransformMaxCoordinateError": 0.000008669522429727294,
+  "checks": [
+    {
+      "name": "prompt",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "prompt-field"
+        },
+        {
+          "type": "rigid",
+          "part": "prompt-cursor"
+        },
+        {
+          "type": "monotonic",
+          "part": "prompt-typed",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "prompt-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "prompt-field"
+        },
+        {
+          "type": "rigid",
+          "part": "prompt-cursor"
+        },
+        {
+          "type": "monotonic",
+          "part": "prompt-typed",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "context-window",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "context-window-frame"
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-a",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-b",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-out",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-in",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-a",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-b",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-out",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-in",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "name": "context-window-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "context-window-frame"
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-a",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-b",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-out",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-0-in",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-a",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-b",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-out",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        },
+        {
+          "type": "inside",
+          "part": "context-window-token-1-in",
+          "box": [
+            8,
+            11,
+            24,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "name": "response-stream",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "response-stream-pane"
+        },
+        {
+          "type": "fixed",
+          "part": "response-stream-line-1"
+        },
+        {
+          "type": "monotonic",
+          "part": "response-stream-line-3",
+          "measure": "width"
+        },
+        {
+          "type": "rigid",
+          "part": "response-stream-cursor"
+        }
+      ]
+    },
+    {
+      "name": "response-stream-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "response-stream-pane"
+        },
+        {
+          "type": "fixed",
+          "part": "response-stream-line-1"
+        },
+        {
+          "type": "monotonic",
+          "part": "response-stream-line-3",
+          "measure": "width"
+        },
+        {
+          "type": "rigid",
+          "part": "response-stream-cursor"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "autocomplete-caret"
+        },
+        {
+          "type": "monotonic",
+          "part": "autocomplete-typed-frame",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "autocomplete-caret"
+        },
+        {
+          "type": "monotonic",
+          "part": "autocomplete-typed-frame",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "rewrite",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "inside",
+          "part": "rewrite-bar-frame",
+          "box": [
+            4,
+            20,
+            26,
+            25.5
+          ]
+        },
+        {
+          "type": "hidden",
+          "part": "rewrite-arrow",
+          "profile": "strong",
+          "from": 0.3,
+          "to": 0.34
+        }
+      ]
+    },
+    {
+      "name": "rewrite-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "inside",
+          "part": "rewrite-bar-frame",
+          "box": [
+            4,
+            20,
+            26,
+            25.5
+          ]
+        },
+        {
+          "type": "hidden",
+          "part": "rewrite-arrow",
+          "profile": "strong",
+          "from": 0.3,
+          "to": 0.34
+        }
+      ]
+    },
+    {
+      "name": "summarize",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "monotonic",
+          "part": "summarize-l1",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "summarize-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "monotonic",
+          "part": "summarize-l1",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "translate",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "translate-a"
+        },
+        {
+          "type": "fixed",
+          "part": "translate-wbar"
+        }
+      ]
+    },
+    {
+      "name": "translate-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "translate-a"
+        },
+        {
+          "type": "fixed",
+          "part": "translate-wbar"
+        }
+      ]
+    },
+    {
+      "name": "brainstorm",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "brainstorm-bulb-frame"
+        }
+      ]
+    },
+    {
+      "name": "brainstorm-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "brainstorm-bulb-frame"
+        }
+      ]
+    },
+    {
+      "name": "conversation-branch",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "conversation-branch-root-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "conversation-branch-rl-frame"
+        }
+      ]
+    },
+    {
+      "name": "conversation-branch-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "conversation-branch-root-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "conversation-branch-rl-frame"
+        }
+      ]
+    },
+    {
+      "name": "prompt-template",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "prompt-template-top"
+        },
+        {
+          "type": "monotonic",
+          "part": "prompt-template-slot",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "prompt-template-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "prompt-template-top"
+        },
+        {
+          "type": "monotonic",
+          "part": "prompt-template-slot",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "tone-control",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "tone-control-base"
+        },
+        {
+          "type": "rigid",
+          "part": "tone-control-needle"
+        }
+      ]
+    },
+    {
+      "name": "tone-control-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "tone-control-base"
+        },
+        {
+          "type": "rigid",
+          "part": "tone-control-needle"
+        }
+      ]
+    },
+    {
+      "name": "answer-compare",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "answer-compare-lt-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "answer-compare-rt-frame"
+        }
+      ]
+    },
+    {
+      "name": "answer-compare-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "answer-compare-lt-frame"
+        },
+        {
+          "type": "rigid",
+          "part": "answer-compare-rt-frame"
+        }
+      ]
+    },
+    {
+      "name": "follow-up",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "follow-up-bub-frame"
+        }
+      ]
+    },
+    {
+      "name": "follow-up-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "follow-up-bub-frame"
+        }
+      ]
+    },
+    {
+      "name": "response-length",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "response-length-h"
+        },
+        {
+          "type": "monotonic",
+          "part": "response-length-l4",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "response-length-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "response-length-h"
+        },
+        {
+          "type": "monotonic",
+          "part": "response-length-l4",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "conversation-memory",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "conversation-memory-p1-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "conversation-memory-d1",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "conversation-memory-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "conversation-memory-p1-frame"
+        },
+        {
+          "type": "monotonic",
+          "part": "conversation-memory-d1",
+          "measure": "width"
+        }
+      ]
+    },
+    {
+      "name": "structured-output",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "structured-output-l1"
+        },
+        {
+          "type": "monotonic",
+          "part": "structured-output-l2",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    },
+    {
+      "name": "structured-output-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "designConstraints": [
+        {
+          "type": "fixed",
+          "part": "structured-output-l1"
+        },
+        {
+          "type": "monotonic",
+          "part": "structured-output-l2",
+          "measure": "width",
+          "direction": -1
+        }
+      ]
+    }
+  ],
+  "adoptedSpecs": [
+    {
+      "icon": "ai-assistant",
+      "spec": "specs/ai-assistant.icon.json",
+      "specSha256": "7ba8aaa39f989ff4fa55c3db3258d357f3840a3d978ac2dc5cd548607e1671b3",
+      "actions": [
+        "ai-assistant",
+        "ai-assistant-strong"
+      ]
+    },
+    {
+      "icon": "system-instructions",
+      "spec": "specs/system-instructions.icon.json",
+      "specSha256": "cc4eddbeff71b0a6f8ae88d429a548b61d72e24262f53f602418d6ed819b687b",
+      "actions": [
+        "system-instructions",
+        "system-instructions-reset",
+        "system-instructions-strong",
+        "system-instructions-reset-strong"
+      ]
+    },
+    {
+      "icon": "reasoning",
+      "spec": "specs/reasoning.icon.json",
+      "specSha256": "9b6d3c187e58667453e263521afceca169aacb1cb017b992c6d317ce715c40a3",
+      "actions": [
+        "reasoning",
+        "reasoning-reset",
+        "reasoning-strong",
+        "reasoning-reset-strong"
+      ]
+    },
+    {
+      "icon": "intent-detection",
+      "spec": "specs/intent-detection.icon.json",
+      "specSha256": "ac4451f15c2729e666338dadd5374dfa1374b00f5331cc62404dbd2ed22be731",
+      "actions": [
+        "intent-detection",
+        "intent-detection-reset",
+        "intent-detection-strong",
+        "intent-detection-reset-strong"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,805 @@
+{
+  "result": "PASS",
+  "icons": 20,
+  "actions": 58,
+  "nativeTransformNodes": 236,
+  "nativeTransformMaxCoordinateError": 0.000010000000002285958,
+  "checks": [
+    {
+      "name": "message-sent",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-sent-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-check"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-check-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-sent-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-sent-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-check"
+        },
+        {
+          "type": "rigid",
+          "part": "message-sent-check-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-delivered",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-delivered-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-first-check"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-first-check-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-second-check"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-second-check-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-delivered-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-delivered-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-first-check"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-first-check-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-second-check"
+        },
+        {
+          "type": "rigid",
+          "part": "message-delivered-second-check-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-read",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-read-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-pupil"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-pupil-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-read-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-read-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-pupil"
+        },
+        {
+          "type": "rigid",
+          "part": "message-read-pupil-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-reaction",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-reaction-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-heart-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-heart"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-heart-solid"
+        }
+      ]
+    },
+    {
+      "name": "message-reaction-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "message-reaction-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-text"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-heart-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-heart"
+        },
+        {
+          "type": "rigid",
+          "part": "message-reaction-heart-solid"
+        }
+      ]
+    },
+    {
+      "name": "pin-message",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "pin-message-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-text"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-pin-head"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-pin-head-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-needle"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-needle-solid"
+        }
+      ]
+    },
+    {
+      "name": "pin-message-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "pin-message-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-text"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-text-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-pin-head"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-pin-head-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-needle"
+        },
+        {
+          "type": "rigid",
+          "part": "pin-message-needle-solid"
+        }
+      ]
+    },
+    {
+      "name": "mute-chat",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "mute-chat-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "mute-chat-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "mute-chat-bubble-solid"
+        }
+      ]
+    },
+    {
+      "name": "mute-chat-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "mute-chat-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "mute-chat-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "mute-chat-bubble-solid"
+        }
+      ]
+    },
+    {
+      "name": "voice-note",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "voice-note-clip-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-clip"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-clip-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-play"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-play-solid"
+        }
+      ]
+    },
+    {
+      "name": "voice-note-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "voice-note-clip-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-clip"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-clip-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-play"
+        },
+        {
+          "type": "rigid",
+          "part": "voice-note-play-solid"
+        }
+      ]
+    },
+    {
+      "name": "edit-message",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "edit-message-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen-shaft"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen-shaft-solid"
+        }
+      ]
+    },
+    {
+      "name": "edit-message-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "edit-message-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen-shaft"
+        },
+        {
+          "type": "rigid",
+          "part": "edit-message-pen-shaft-solid"
+        }
+      ]
+    },
+    {
+      "name": "delete-message",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "delete-message-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-0"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-0-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-1"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-1-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-removed"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-removed-solid"
+        }
+      ]
+    },
+    {
+      "name": "delete-message-strong",
+      "fixedParts": [],
+      "topology": true,
+      "stateBoundaries": true,
+      "hold": true,
+      "continuous": false,
+      "designConstraints": [
+        {
+          "type": "rigid",
+          "part": "delete-message-bubble-interior"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-bubble"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-bubble-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-0"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-0-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-1"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-text-1-solid"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-removed"
+        },
+        {
+          "type": "rigid",
+          "part": "delete-message-removed-solid"
+        }
+      ]
+    }
+  ],
+  "loopChecks": [],
+  "adoptedSpecs": [
+    {
+      "icon": "composing-message",
+      "spec": "specs/composing-message.icon.json",
+      "specSha256": "8f71634145125d504c26f074a91b501d0678965050d6687a6c3d10db55efba2b",
+      "actions": [
+        "composing-message",
+        "composing-message-strong"
+      ]
+    },
+    {
+      "icon": "quoted-message",
+      "spec": "specs/quoted-message.icon.json",
+      "specSha256": "957ab13966f1dc172dbccebcff5aea67b412e368a41089765a6b12bed5910f4d",
+      "actions": [
+        "quoted-message",
+        "quoted-message-strong"
+      ]
+    },
+    {
+      "icon": "forward-message",
+      "spec": "specs/forward-message.icon.json",
+      "specSha256": "fa35ce8933bcc8d66936fb453f875eb8f8f7ea8bd74e2650a77c2ae11a26f431",
+      "actions": [
+        "forward-message",
+        "forward-message-strong"
+      ]
+    },
+    {
+      "icon": "conversation-history",
+      "spec": "specs/conversation-history.icon.json",
+      "specSha256": "4c5d239a0e13ebc19108ed2b04847476245056522e1586fe388bd2fd32c623d8",
+      "actions": [
+        "conversation-history",
+        "conversation-history-strong"
+      ]
+    },
+    {
+      "icon": "group-chat",
+      "spec": "specs/group-chat.icon.json",
+      "specSha256": "c6e172293496e077af3806a36e432ef6617f73ea57e336a8aad99dd61f0288cc",
+      "actions": [
+        "group-chat",
+        "group-chat-strong"
+      ]
+    },
+    {
+      "icon": "sticker",
+      "spec": "specs/sticker.icon.json",
+      "specSha256": "910928e6ea5876141303d1ba34a93a0088b6a5e40a966c894c2a195b10160195",
+      "actions": [
+        "sticker",
+        "sticker-strong"
+      ]
+    },
+    {
+      "icon": "gif-picker",
+      "spec": "specs/gif-picker.icon.json",
+      "specSha256": "53507b5905eca8ee4064d3bbef7affe7bd834f375e226dd3f1db2624f0314902",
+      "actions": [
+        "gif-picker",
+        "gif-picker-strong"
+      ]
+    },
+    {
+      "icon": "unread-divider",
+      "spec": "specs/unread-divider.icon.json",
+      "specSha256": "eb6b833ed0ff8ef5ee9389947bd9f426dd9c30f8729721d26a441511ff6655aa",
+      "actions": [
+        "unread-divider",
+        "unread-divider-strong"
+      ]
+    },
+    {
+      "icon": "archive-chat",
+      "spec": "specs/archive-chat.icon.json",
+      "specSha256": "729b63e958b79d4a94642cf25e6588c0939a5ad242d3865b0fca97521bed3c20",
+      "actions": [
+        "archive-chat",
+        "archive-chat-reverse",
+        "archive-chat-strong",
+        "archive-chat-reverse-strong"
+      ]
+    },
+    {
+      "icon": "disappearing-message",
+      "spec": "specs/disappearing-message.icon.json",
+      "specSha256": "7da879fd9ac164312c2a0a3edcf41f9c5881b16740e1ff10ecf3ae8fb74aa907",
+      "actions": [
+        "disappearing-message",
+        "disappearing-message-strong"
+      ]
+    },
+    {
+      "icon": "chat-search",
+      "spec": "specs/chat-search.icon.json",
+      "specSha256": "10e38cc768c0f63fc30cd2307148d3cc8e1e9f2216946aa44d58c79244c608c7",
+      "actions": [
+        "chat-search",
+        "chat-search-strong"
+      ]
+    }
+  ]
+}

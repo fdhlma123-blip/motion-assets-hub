@@ -1,0 +1,77 @@
+{
+  "result": "PASS",
+  "actions": [
+    {
+      "name": "date-range",
+      "frames": 145
+    },
+    {
+      "name": "date-range-reset",
+      "frames": 145
+    },
+    {
+      "name": "date-range-strong",
+      "frames": 145
+    },
+    {
+      "name": "date-range-reset-strong",
+      "frames": 145
+    },
+    {
+      "name": "calendar-view",
+      "frames": 145
+    },
+    {
+      "name": "calendar-view-reverse",
+      "frames": 145
+    },
+    {
+      "name": "calendar-view-strong",
+      "frames": 145
+    },
+    {
+      "name": "calendar-view-reverse-strong",
+      "frames": 145
+    },
+    {
+      "name": "alarm-clock",
+      "frames": 145
+    },
+    {
+      "name": "alarm-clock-strong",
+      "frames": 145
+    }
+  ],
+  "minimumPaintedMargin": 2.7,
+  "gaps": {
+    "date-range start / leaf-frame": 1.9499999999999993,
+    "date-range start / header": 4.449999999999999,
+    "date-range end / leaf-frame": 1.259450000000001,
+    "date-range end / header": 4.449999999999999,
+    "calendar-view cell-a / cell-b": 1.1500000000000021,
+    "calendar-view cell-b / cell-c": 1.1500000000000021,
+    "calendar-view cell-a / cell-c": 4.700000000000003,
+    "calendar-view cell-a / leaf-frame": 1.3299999999999983,
+    "calendar-view cell-a / header": 1.75,
+    "calendar-view cell-b / leaf-frame": 1.69632,
+    "calendar-view cell-b / header": 1.75,
+    "calendar-view cell-c / leaf-frame": 1.35651,
+    "calendar-view cell-c / header": 1.75,
+    "alarm-clock minute / body": 1.4996721776620552,
+    "alarm-clock hour / body": 2.699574753598517,
+    "alarm-clock minute-solid / body-solid": 1.399672177662055,
+    "alarm-clock hour-solid / body-solid": 2.599574753598517
+  },
+  "checks": 29038,
+  "errors": [],
+  "exceptions": {
+    "date-range": "Range bar intentionally meets both date discs. Reverse demo must stay inside the received disc.",
+    "calendar-view": "Cells must remain separate in both transition directions.",
+    "reschedule": "Event covers its target disc after receipt. Open tray has no tint; enclosed calendar leaf does.",
+    "alarm-clock": "Bell chords, legs and hands intentionally attach. Bell counters still require native review.",
+    "stopwatch": "Tick outer ends join case rim; plunger attaches to stem.",
+    "countdown-timer": "Marker joins the dial rim; remaining-time arc stays inside.",
+    "world-clock": "Globe meridians join its frame. Separate clock dial and moving hands require protected gaps.",
+    "availability": "Busy bars are filled slots; free slot has a real opening."
+  }
+}
