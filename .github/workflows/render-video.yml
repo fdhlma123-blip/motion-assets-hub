@@ -144,6 +144,10 @@ jobs:
             for (const asset of scene.assets || []) {
               if (!catalogFiles.has(asset.path) || !fs.existsSync(asset.path)) fail(`Scene asset is missing or unindexed: ${asset.path}`);
             }
+            for (const point of scene.points || []) {
+              if (point.icon && (!catalogFiles.has(point.icon) || !fs.existsSync(point.icon))) fail(`Point icon is missing or unindexed: ${point.icon}`);
+              if (point.icon && !(scene.assets || []).some(asset => asset.path === point.icon)) fail(`Point icon must be declared in scene.assets for preloading: ${point.icon}`);
+            }
             loaded.push(scene);
           }
           for (const scene of loaded) {

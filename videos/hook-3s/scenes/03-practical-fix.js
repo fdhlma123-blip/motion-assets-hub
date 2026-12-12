@@ -41,7 +41,8 @@ export const scene = {
   background: { id: "violet-orbit" },
   assets: [
     { type: "shape", path: "assets/shapes/_sources/shaape/shapes/gradient/Arrow_1.svg" },
-    { type: "icon", path: "assets/icons/_sources/lucide-icons/icons/target.svg" }
+    { type: "icon", path: "assets/icons/_sources/lucide-icons/icons/layers.svg" },
+    { type: "icon", path: "assets/icons/_sources/lucide-icons/icons/focus.svg" }
   ]
 };
 export default scene;
