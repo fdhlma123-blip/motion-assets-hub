@@ -23,6 +23,7 @@ on:
       - "catalog.json"
       - "motion/**"
       - "scripts/render-video.mjs"
+      - "scripts/generate-sfx.py"
       - "videos/**"
       - ".github/workflows/render-video.yml"
 
@@ -40,7 +41,7 @@ jobs:
       - name: Checkout repository for changed-project discovery
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 2
 
       - id: set
         shell: bash
@@ -50,10 +51,14 @@ jobs:
           INPUT_ASPECT: ${{ inputs.aspect }}
         run: |
           if [[ "$EVENT_NAME" == "push" ]]; then
-            CHANGED="$(git show --name-only --pretty='' "$GITHUB_SHA")"
+            CHANGED="$(git diff --name-only "$GITHUB_SHA^" "$GITHUB_SHA")"
             PROJECTS="$(printf '%s\n' "$CHANGED" | awk -F/ '$1=="videos" && NF>2 {print $2}' | sort -u | jq -R . | jq -s -c .)"
             if [[ "$PROJECTS" == "[]" ]]; then
-              PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -printf '%h\n' | sed 's#^videos/##' | sort -u | jq -R . | jq -s -c .)"
+              if printf '%s\n' "$CHANGED" | grep -Eq '^(catalog\.json|motion/|scripts/render-video\.mjs|scripts/generate-sfx\.py)'; then
+                PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -printf '%h\n' | sed 's#^videos/##' | sort -u | jq -R . | jq -s -c .)"
+              else
+                PROJECTS='["hook-3s"]'
+              fi
             fi
             echo "projects=$PROJECTS" >> "$GITHUB_OUTPUT"
             echo 'aspect=16:9' >> "$GITHUB_OUTPUT"
