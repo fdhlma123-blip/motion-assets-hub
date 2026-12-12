@@ -157,6 +157,16 @@ jobs:
           console.log(`Validation passed: ${project}, ${loaded.length} scenes`);
           NODE
 
+      - name: Generate original SFX from manifest timeline
+        if: matrix.project == 'product-story'
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          python3 scripts/generate-sfx.py --project "$PROJECT"
+          test -s "videos/$PROJECT/sfx.wav"
+          test -s "videos/$PROJECT/sfx.aac"
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/sfx.aac"
+
       - name: Render MP4 and visual QA
         env:
           PROJECT: ${{ matrix.project }}
