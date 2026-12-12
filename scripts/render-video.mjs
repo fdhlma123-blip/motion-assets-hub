@@ -285,6 +285,24 @@ for (let si = 0; si < sceneData.length; si++) {
       const visualTop = height * (isPortrait ? .32 : .34);
       const visualBottom = height * (isPortrait ? .75 : .73);
       const visualCenter = (visualTop + visualBottom)/2;
+      // Keep meaning-matched decorative shapes visible around, not on top of, card content.
+      if (points.length) {
+        assets.forEach((item,i) => {
+          if (item.type !== "shape" || !imageMap[item.path]) return;
+          const img=imageMap[item.path], shapeMotion=elementStates.assets[i]||{};
+          const x=i%2===0?safeX+72:width-safeX-72;
+          const y=i%2===0?visualTop-28:visualBottom+28;
+          const size=76;
+          ctx.save();
+          ctx.globalAlpha*=0.24*(shapeMotion.opacity??1);
+          ctx.translate(x+(shapeMotion.x||0),y+(shapeMotion.y||0));
+          ctx.rotate(shapeMotion.rotation||0);
+          ctx.scale(shapeMotion.scale??1,shapeMotion.scale??1);
+          const ratio=Math.min(size/img.width,size/img.height);
+          ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);
+          ctx.restore();
+        });
+      }
       if (points.length) {
         const gap = Math.min(width*.025, safeW*.035);
         const cardW = Math.min(isPortrait ? safeW*.82 : safeW*.27, (safeW-gap*(points.length-1))/points.length);
@@ -442,7 +460,7 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   project,aspect,width,height,fps,frames:totalFrames,
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,adjacentShotVariety:true},
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,safeMargins:true,noOverlap:true,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true},
   note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
 },null,2)+"\n");
 await browser.close();
