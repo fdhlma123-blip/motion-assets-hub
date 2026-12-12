@@ -34,7 +34,7 @@ const [backgroundModule, selectorModule, transitionModule, textModule, easingMod
   importModule("motion/transitions.js"), importModule("motion/text-motion.js"),
   importModule("motion/easings.js")
 ]);
-const { backgrounds } = backgroundModule;
+const { backgrounds, composeBackground } = backgroundModule;
 const { getElementMotion } = await importModule("motion/element-motion.js");
 const { pickNext, pickShotTreatment } = selectorModule;
 const transitions = transitionModule.transitions;
@@ -68,7 +68,8 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   const transitionId=transition?.id||transition, backgroundId=background?.id||background;
   if(!transitions.some(x=>x.id===transitionId))throw new Error(`Unknown transition: ${transitionId}`);
   if(!backgrounds.some(x=>x.id===backgroundId))throw new Error(`Unknown background: ${backgroundId}`);
-  sceneData.push({scene,motion,transition,background});
+  const resolvedBackground=composeBackground(backgroundId,typeof background==="object"?background:{});
+  sceneData.push({scene,motion,transition,background:resolvedBackground});
   previous={motion,transition,background};
 }
 if (!sceneData.length) throw new Error("Manifest contains no scenes");
@@ -113,7 +114,7 @@ for (let si = 0; si < sceneData.length; si++) {
   const sampleLocals=[...new Set([Math.round((duration-1)*.12),Math.round((duration-1)*.5),Math.round((duration-1)*.88)])];
   for(let local=0;local<duration;local++,frame++){
     const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
-    const state=(role,index=0)=>getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings});
+    const state=(role,index=0)=>getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings,motionPresets:textMotions});
     const elementStates={
       background:state("background"),title:state("title"),subtitle:state("subtitle"),
       cards:(entry.scene.points||[]).map((_,i)=>state("cards",i)),
@@ -211,6 +212,10 @@ for (let si = 0; si < sceneData.length; si++) {
       ctx.save();
       ctx.beginPath(); ctx.rect(0,0,width,height); ctx.clip();
       ctx.clearRect(0,0,width,height);
+      const bgMotion=elementStates.background||{};
+      ctx.save();ctx.globalAlpha*=bgMotion.opacity??1;
+      ctx.translate(width/2+(bgMotion.x||0),height/2+(bgMotion.y||0));ctx.scale(bgMotion.scale??1,bgMotion.scale??1);ctx.rotate(bgMotion.rotation||0);ctx.translate(-width/2,-height/2);
+      if(bgMotion.blur>0)ctx.filter="blur("+bgMotion.blur+"px)";
       const gradient = ctx.createLinearGradient(0,0,width,height);
       gradient.addColorStop(0,palette[0] || "#101827");
       gradient.addColorStop(.55,palette[1] || palette[0] || "#172d43");
@@ -248,6 +253,7 @@ for (let si = 0; si < sceneData.length; si++) {
       vignette.addColorStop(0,"rgba(0,0,0,0)");
       vignette.addColorStop(1,lightBackground?"rgba(20,25,30,.10)":"rgba(0,0,0,.34)");
       ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
+      ctx.restore();
 
       // Clear vertical hierarchy: title top, visual composition center, subtitle bottom.
       const titleY = height * (isPortrait ? .16 : .17);
@@ -299,11 +305,12 @@ for (let si = 0; si < sceneData.length; si++) {
             ctx.textAlign = "center";ctx.textBaseline="middle";
             ctx.fillText(point.number || String(i+1).padStart(2,"0"),x+cardW/2,iconY);
           }
+          if(point.value){ctx.fillStyle=lightBackground?"#17212b":"#ffffff";ctx.font="800 "+Math.round(Math.min(40,cardW*.13))+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value),x+cardW/2,y+cardH*.64,cardW-24);}
           ctx.fillStyle = ink;
           ctx.font = "700 " + Math.round(Math.min(30,cardW*.095)) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
           ctx.textAlign = "center";ctx.textBaseline="middle";ctx.direction=rtl?"rtl":"ltr";
           const labelLines = splitLines(point.label || "",cardW-28,ctx.font).slice(0,2);
-          const labelY = y+cardH*.76-(labelLines.length-1)*16;
+          const labelY = y+cardH*(point.value?.84:.76)-(labelLines.length-1)*16;
           labelLines.forEach((line,j)=>ctx.fillText(line,x+cardW/2,labelY+j*32,cardW-28));
           ctx.restore();
         });
