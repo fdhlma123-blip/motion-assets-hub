@@ -50,7 +50,7 @@ def main():
     for rel in manifest["scenes"]:
         source = (root / rel).read_text(encoding="utf-8")
         import re
-        match = re.search(r"durationMs\\s*:\\s*(\\d+)", source)
+        match = re.search(r"durationMs\s*:\s*(\d+)", source)
         if not match:
             raise SystemExit("Cannot read durationMs from " + rel)
         scene_modules.append(int(match.group(1)))
