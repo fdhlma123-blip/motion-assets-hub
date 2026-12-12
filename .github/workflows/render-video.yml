@@ -149,7 +149,7 @@ jobs:
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.project }}-${{ needs.choose-projects.outputs.aspect }}-mp4
+          name: ${{ matrix.project }}-${{ replace(needs.choose-projects.outputs.aspect, ':', '-') }}-mp4
           path: videos/${{ matrix.project }}/out.mp4
           if-no-files-found: error
           compression-level: 0
