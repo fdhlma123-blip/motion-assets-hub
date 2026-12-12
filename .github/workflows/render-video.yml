@@ -167,7 +167,7 @@ jobs:
           test -s "videos/$PROJECT/contact-sheet.png"
           test -s "videos/$PROJECT/visual-qa.json"
           node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.adjacentShotVariety) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"\n          if [[ "$PROJECT" == "product-story" ]]; then ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/out.mp4" | tee /tmp/audio-stream.json; grep -q \"aac\" /tmp/audio-stream.json; grep -q \"48000\" /tmp/audio-stream.json; fi
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
@@ -176,7 +176,7 @@ jobs:
           path: |
             videos/${{ matrix.project }}/out.mp4
             videos/${{ matrix.project }}/contact-sheet.png
-            videos/${{ matrix.project }}/visual-qa.json
+            videos/${{ matrix.project }}/visual-qa.json\n            videos/${{ matrix.project }}/sfx.wav\n            videos/${{ matrix.project }}/sfx.aac
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
