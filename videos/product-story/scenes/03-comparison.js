@@ -5,7 +5,7 @@ export const scene = {
   title: "اختر المعنى، لا القالب",
   points: [
     { number: "01", label: "قالب ثابت متكرر", icon: "assets/icons/_sources/lucide-icons/copy.svg" },
-    { number: "02", label: "تركيب ديناميكي حسب المعنى", icon: "assets/icons/_sources/lucide-icons/layers-3.svg" }
+    { number: "02", label: "تركيب ديناميكي حسب المعنى", icon: "assets/icons/_sources/lucide-icons/layers.svg" }
   ],
   composition: { layout: "split-contrast", direction: "rtl", camera: { move: "diagonal-push", durationMs: 4500 } },
   elementMotion: {
@@ -21,7 +21,7 @@ export const scene = {
   background: { id: "violet-orbit" },
   assets: [
     { type: "shape", path: "assets/shapes/_sources/shaape/shapes/gradient/Arrow_1.svg" },
-    { type: "icon", path: "assets/icons/_sources/lucide-icons/layers-3.svg" }
+    { type: "icon", path: "assets/icons/_sources/lucide-icons/layers.svg" }
   ]
 };
 export default scene;
