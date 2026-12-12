@@ -1,0 +1,57 @@
+{
+  "name": "react-kawaii",
+  "version": "0.18.0",
+  "description": "React Kawaii is a library of cute SVG illustrations (react components). Ideal if you want to give some cuteness and personality to your react application.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "dev": "turbo run dev --filter website",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "tsc": "turbo run tsc",
+    "format-check": "prettier --check \"./**/*.{ts,tsx,css,json,md,yml,yaml}\"",
+    "format-write": "prettier --write \"./**/*.{ts,tsx,css,json,md,yml,yaml}\"",
+    "check-subprojects": "tsx scripts/checkSubprojects.ts",
+    "prepare": "husky",
+    "changeset": "changeset",
+    "publish-packages": "turbo run build lint test && changeset version && changeset publish"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/prettier": "^2.7.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.1",
+    "prettier": "^2.8.8",
+    "prettier-plugin-organize-imports": "^3.2.4",
+    "tsx": "^4.19.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "npx prettier --config=.prettierrc.precommit.js --write"
+    ],
+    "*.{css,json,md,yml,yaml}": [
+      "npx prettier --write"
+    ]
+  },
+  "pnpm": {
+    "overrides": {
+      "@mdx-js/esbuild": "3.0.0",
+      "@mdx-js/mdx": "3.0.0",
+      "remark-mdx": "3.0.0",
+      "remark-parse": "11.0.0",
+      "remark-stringify": "11.0.0",
+      "unified": "11.0.4"
+    }
+  },
+  "dependencies": {
+    "@changesets/cli": "^2.27.11"
+  },
+  "packageManager": "pnpm@9.15.4"
+}

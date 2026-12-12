@@ -1,0 +1,11 @@
+node_modules/
+.eslintcache
+.next/
+tsconfig.tsbuildinfo
+*.code-workspace
+
+# turbo
+.turbo
+.vercel
+
+**/.DS_Store
