@@ -19,5 +19,18 @@
     "avoidAdjacentMotionRepeat": true,
     "avoidAdjacentTransitionRepeat": true,
     "avoidAdjacentBackgroundRepeat": true
+  },
+  "motionModel": {
+    "schema": "independent-element-motion-v1",
+    "roles": [
+      "title",
+      "subtitle",
+      "cards",
+      "icons",
+      "shapes",
+      "background"
+    ],
+    "entranceAndExitIndependent": true,
+    "avoidAdjacentRoleCombinationRepeat": true
   }
 }
