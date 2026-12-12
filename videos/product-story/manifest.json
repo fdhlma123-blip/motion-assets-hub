@@ -2,7 +2,11 @@
   "project": "product-story",
   "title": "كيف تتحول فكرة عادية إلى فيديو موشن دون قالب ثابت",
   "description": "أربع لقطات متتابعة تشرح بناء المشهد من المعنى مع حركة مستقلة لكل عنصر.",
-  "format": { "width": 1920, "height": 1080, "fps": 30 },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
   "language": "ar",
   "sceneDirectory": "scenes",
   "scenes": [
@@ -19,8 +23,87 @@
   },
   "motionModel": {
     "schema": "independent-element-motion-v1",
-    "roles": ["title", "subtitle", "cards", "icons", "shapes", "background"],
+    "roles": [
+      "title",
+      "subtitle",
+      "cards",
+      "icons",
+      "shapes",
+      "background"
+    ],
     "entranceAndExitIndependent": true,
     "avoidAdjacentRoleCombinationRepeat": true
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.42,
+    "voiceover": {
+      "path": "voice.wav",
+      "gain": 1,
+      "sfxGain": 0.24,
+      "duckingDb": 3
+    },
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac"
+    },
+    "events": [
+      {
+        "id": "transition-01",
+        "type": "whoosh",
+        "atMs": 3500,
+        "gain": 0.34
+      },
+      {
+        "id": "card-shapes",
+        "type": "pop",
+        "atMs": 3650,
+        "gain": 0.25
+      },
+      {
+        "id": "card-icons",
+        "type": "pop",
+        "atMs": 3820,
+        "gain": 0.25
+      },
+      {
+        "id": "card-motion",
+        "type": "pop",
+        "atMs": 3990,
+        "gain": 0.25
+      },
+      {
+        "id": "transition-02",
+        "type": "whoosh",
+        "atMs": 8000,
+        "gain": 0.34
+      },
+      {
+        "id": "comparison-static",
+        "type": "pop",
+        "atMs": 8240,
+        "gain": 0.22
+      },
+      {
+        "id": "comparison-dynamic",
+        "type": "pop",
+        "atMs": 8490,
+        "gain": 0.22
+      },
+      {
+        "id": "transition-03",
+        "type": "whoosh",
+        "atMs": 12500,
+        "gain": 0.34
+      },
+      {
+        "id": "outro-chime",
+        "type": "chime",
+        "atMs": 15150,
+        "gain": 0.24
+      }
+    ],
+    "note": "All SFX are synthesized from mathematical waveforms at render time; no third-party audio recordings are bundled."
   }
 }
