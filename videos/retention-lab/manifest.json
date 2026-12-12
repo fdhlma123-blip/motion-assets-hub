@@ -1,0 +1,100 @@
+{
+  "project": "retention-lab",
+  "seed": 2026121202,
+  "seededComposition": true,
+  "title": "كيف تجعل المشاهد يكمل الفيديو؟ مختبر الاحتفاظ بالانتباه",
+  "description": "تجربة بصرية قصيرة لبناء خطاف واضح وإيقاع ومكافأة معرفية متدرجة.",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationMs": 15000
+  },
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-promise.js",
+    "scenes/02-curiosity.js",
+    "scenes/03-retention-path.js",
+    "scenes/04-close.js"
+  ],
+  "validation": {
+    "catalogBackedAssets": true,
+    "uniqueProjectIdentity": true,
+    "uniqueSceneLayouts": true,
+    "safeMargins": true,
+    "noOverlap": true
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.4,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac"
+    },
+    "events": [
+      {
+        "id": "promise-whoosh",
+        "type": "whoosh",
+        "atMs": 2600,
+        "gain": 0.28
+      },
+      {
+        "id": "curiosity-whoosh",
+        "type": "whoosh",
+        "atMs": 2920,
+        "gain": 0.32
+      },
+      {
+        "id": "curiosity-one",
+        "type": "pop",
+        "atMs": 3380,
+        "gain": 0.2
+      },
+      {
+        "id": "curiosity-two",
+        "type": "pop",
+        "atMs": 3900,
+        "gain": 0.2
+      },
+      {
+        "id": "curiosity-three",
+        "type": "pop",
+        "atMs": 4420,
+        "gain": 0.2
+      },
+      {
+        "id": "path-whoosh",
+        "type": "whoosh",
+        "atMs": 7420,
+        "gain": 0.31
+      },
+      {
+        "id": "path-one",
+        "type": "pop",
+        "atMs": 7950,
+        "gain": 0.2
+      },
+      {
+        "id": "path-two",
+        "type": "pop",
+        "atMs": 8600,
+        "gain": 0.2
+      },
+      {
+        "id": "close-whoosh",
+        "type": "whoosh",
+        "atMs": 11920,
+        "gain": 0.3
+      },
+      {
+        "id": "close-chime",
+        "type": "chime",
+        "atMs": 13800,
+        "gain": 0.15
+      }
+    ],
+    "note": "Original synthesized effects; no copyrighted recordings."
+  }
+}

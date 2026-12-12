@@ -24,6 +24,8 @@ on:
       - "motion/**"
       - "scripts/render-video.mjs"
       - "scripts/generate-sfx.py"
+      - "scripts/plan-project.mjs"
+      - "scripts/plan-projects.mjs"
       - "videos/**"
       - ".github/workflows/render-video.yml"
 
@@ -54,7 +56,7 @@ jobs:
             CHANGED="$(git diff --name-only "$GITHUB_SHA^" "$GITHUB_SHA")"
             PROJECTS="$(printf '%s\n' "$CHANGED" | awk -F/ '$1=="videos" && NF>2 {print $2}' | sort -u | jq -R . | jq -s -c .)"
             if [[ "$PROJECTS" == "[]" ]]; then
-              if printf '%s\n' "$CHANGED" | grep -Eq '^(catalog\.json|motion/|scripts/render-video\.mjs|scripts/generate-sfx\.py)'; then
+              if printf '%s\n' "$CHANGED" | grep -Eq '^(catalog\.json|motion/|scripts/render-video\.mjs|scripts/generate-sfx\.py|scripts/plan-projects?\.mjs)'; then
                 PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -printf '%h\n' | sed 's#^videos/##' | sort -u | jq -R . | jq -s -c .)"
               else
                 PROJECTS='["hook-3s"]'
@@ -72,6 +74,22 @@ jobs:
             echo "artifact_aspect=${INPUT_ASPECT//:/-}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Set up Node.js for deterministic project planning
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate globally unique project manifests
+        run: node scripts/plan-projects.mjs
+
+      - name: Upload project identity plans
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-plans
+          path: videos/*/project-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+
   render:
     needs: choose-projects
     runs-on: ubuntu-latest
@@ -84,6 +102,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Download project identity plans
+        uses: actions/download-artifact@v4
+        with:
+          name: project-plans
+          path: videos
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -124,7 +148,7 @@ jobs:
           }
           for (const file of catalog.files) if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
           console.log(`Catalog OK: ${catalog.files.length} unique paths`);
-          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js"]) {
+          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js","motion/layouts.js"]) {
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
             await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file,"utf8")).toString("base64")}`);
           }
@@ -133,44 +157,48 @@ jobs:
           const root = path.join("videos",project);
           const manifest = JSON.parse(fs.readFileSync(path.join(root,"manifest.json"),"utf8"));
           if (!Array.isArray(manifest.scenes) || !manifest.scenes.length) fail("manifest.scenes must be non-empty");
-          const loaded = [];
-          for (const entry of manifest.scenes) {
-            if (typeof entry !== "string" || !entry.startsWith("scenes/")) fail(`Invalid scene path: ${entry}`);
-            const scenePath = path.join(root,entry);
-            const source = fs.readFileSync(scenePath,"utf8");
-            const mod = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
-            const scene = mod.default || mod.scene;
-            if (!scene?.id) fail(`Scene missing id: ${scenePath}`);
-            for (const asset of scene.assets || []) {
-              if (!catalogFiles.has(asset.path) || !fs.existsSync(asset.path)) fail(`Scene asset is missing or unindexed: ${asset.path}`);
-            }
-            for (const point of scene.points || []) {
-              if (point.icon && (!catalogFiles.has(point.icon) || !fs.existsSync(point.icon))) fail(`Point icon is missing or unindexed: ${point.icon}`);
-              if (point.icon && !(scene.assets || []).some(asset => asset.path === point.icon)) fail(`Point icon must be declared in scene.assets for preloading: ${point.icon}`);
-            }
-            loaded.push(scene);
+          const plan = JSON.parse(fs.readFileSync(path.join(root,"project-manifest.json"),"utf8"));
+          if(plan.project!==project || !plan.identity || !plan.scenePlans) fail("Missing or mismatched project-manifest");
+          const roles=["title","subtitle","cards","icons","shapes","background"];
+          const layouts=["split-rtl","hero-number","side-card","comparison-strip","minimal-center"];
+          const loaded=[];
+          for(const entry of manifest.scenes){
+            if(typeof entry!=="string"||!entry.startsWith("scenes/"))fail("Invalid scene path: "+entry);
+            const scenePath=path.join(root,entry),source=fs.readFileSync(scenePath,"utf8");
+            const mod=await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));
+            const scene=mod.default||mod.scene;
+            if(!scene?.id)fail("Scene missing id: "+scenePath);
+            if(scene.assets || scene.elementMotion || scene.motion || scene.transition || scene.background)fail("Scene contains frozen asset or treatment declarations: "+scene.id);
+            if((scene.points||[]).some(p=>p.icon))fail("Point-level frozen asset path in "+scene.id);
+            const shot=plan.scenePlans[scene.id];
+            if(!shot)fail("Project plan missing "+scene.id);
+            if(!layouts.includes(shot.layout))fail("Unsupported layout "+shot.layout);
+            for(const role of roles)if(!shot.elementMotion?.[role]?.enter?.type || !shot.elementMotion?.[role]?.exit?.type)fail("Missing independent "+role+" choreography in "+scene.id);
+            for(const asset of shot.assets||[])if(!catalogFiles.has(asset.path)||!fs.existsSync(asset.path))fail("Planned asset missing/unindexed: "+asset.path);
+            loaded.push({scene,shot});
           }
-          for (const scene of loaded) {
-            const elements = [...(scene.points || []), ...(scene.assets || []), ...(scene.composition?.layers || [])];
-            if (elements.some(item => item.motion || item.transition || item.background)) fail(`Element-level treatment found in scene ${scene.id}; treatments must be scene-scoped`);
+          const seenAssets=new Set(),seenLayouts=new Set(),seenPalettes=new Set();
+          for(let i=0;i<loaded.length;i++){
+            const {scene,shot}=loaded[i];
+            if(seenLayouts.has(shot.layout))fail("Repeated layout within project: "+shot.layout);seenLayouts.add(shot.layout);
+            if(seenPalettes.has(shot.background))fail("Repeated palette within project: "+shot.background);seenPalettes.add(shot.background);
+            for(const a of shot.assets){if(seenAssets.has(a.path))fail("Repeated asset within project: "+a.path);seenAssets.add(a.path);}
+            if(i && loaded[i-1].shot.layout===shot.layout)fail("Adjacent layout repetition");
           }
-          const roles = ["title","subtitle","cards","icons","shapes","background"];
-          for (const scene of loaded) {
-            if (!scene.elementMotion) fail(`Scene ${scene.id} is missing elementMotion`);
-            for (const role of roles) {
-              const plan = scene.elementMotion[role];
-              if (!plan?.enter?.type && !plan?.enter?.preset) fail(`Scene ${scene.id} missing independent ${role} entrance`);
-              if (!plan?.exit?.type) fail(`Scene ${scene.id} missing independent ${role} exit`);
-            }
+          if(JSON.stringify([...seenLayouts].sort())!==JSON.stringify([...plan.identity.layouts].sort()))fail("Layout identity ledger mismatch");
+          if(JSON.stringify([...seenAssets].sort())!==JSON.stringify([...plan.identity.assets].sort()))fail("Asset identity ledger mismatch");
+          const projectPlans=[];
+          for(const name of fs.readdirSync("videos",{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name)){
+            const file=path.join("videos",name,"project-manifest.json");if(fs.existsSync(file))projectPlans.push(JSON.parse(fs.readFileSync(file,"utf8")));
           }
-          for (let i=1;i<loaded.length;i++) for (const role of roles) {
-            const signature = p => JSON.stringify([p?.enter?.type||p?.enter?.preset,p?.exit?.type,p?.enter?.easing,p?.exit?.easing]);
-            if (signature(loaded[i-1].elementMotion[role]) === signature(loaded[i].elementMotion[role])) fail(`Adjacent scenes repeat ${role} motion combination`);
+          for(let i=0;i<projectPlans.length;i++)for(let j=i+1;j<projectPlans.length;j++){
+            const x=projectPlans[i],y=projectPlans[j];
+            if([...x.identity.assets].some(a=>y.identity.assets.includes(a)))fail("Cross-project asset collision: "+x.project+" / "+y.project);
+            if([...x.identity.paletteIds].some(a=>y.identity.paletteIds.includes(a)))fail("Cross-project palette collision: "+x.project+" / "+y.project);
+            if([...x.identity.layouts].sort().join("|")===[...y.identity.layouts].sort().join("|"))fail("Cross-project layout-set collision: "+x.project+" / "+y.project);
+            if(x.identity.transitionOrder.join("|")===y.identity.transitionOrder.join("|"))fail("Cross-project transition-order collision: "+x.project+" / "+y.project);
           }
-          for (let i=1;i<loaded.length;i++) for (const key of ["motion","transition","background"]) {
-            const a=loaded[i-1][key]?.id||loaded[i-1][key], b=loaded[i][key]?.id||loaded[i][key];
-            if (a && a===b) fail(`Adjacent scenes repeat ${key}: ${a}`);
-          }
+          console.log("Validated seeded project plan: "+project+", "+loaded.length+" scenes, "+seenAssets.size+" unique assets");
           const demoScript="videos/demo/script.json";
           if(fs.existsSync(demoScript)){const script=JSON.parse(fs.readFileSync(demoScript,"utf8"));if(!Array.isArray(script.shots)||script.shots.length!==3)fail("demo script must contain exactly 3 shots");}
           console.log(`Validation passed: ${project}, ${loaded.length} scenes`);
@@ -198,7 +226,7 @@ jobs:
           test -s "videos/$PROJECT/out.mp4"
           test -s "videos/$PROJECT/contact-sheet.png"
           test -s "videos/$PROJECT/visual-qa.json"
-          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.adjacentShotVariety || !q.checks.safeMargins || !q.checks.noOverlap || !q.checks.adaptiveSubtitleContrast || !q.checks.perElementMotionVariants) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
+          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.adjacentShotVariety || !q.checks.safeMargins || !q.checks.noOverlap || !q.checks.adaptiveSubtitleContrast || !q.checks.perElementMotionVariants || !q.checks.distinctStructuralLayouts || !q.checks.projectIdentityUnique) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
           if node -e 'const m=require("./videos/"+process.env.PROJECT+"/manifest.json"); process.exit(m.audio ? 0 : 1)'; then
             ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/out.mp4" | tee /tmp/audio-stream.json
@@ -219,6 +247,7 @@ jobs:
             videos/${{ matrix.project }}/out.mp4
             videos/${{ matrix.project }}/contact-sheet.png
             videos/${{ matrix.project }}/visual-qa.json
+            videos/${{ matrix.project }}/project-manifest.json
             videos/${{ matrix.project }}/sfx.wav
             videos/${{ matrix.project }}/sfx.aac
           if-no-files-found: error

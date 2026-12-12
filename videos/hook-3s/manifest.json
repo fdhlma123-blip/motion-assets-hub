@@ -1,7 +1,9 @@
 {
   "project": "hook-3s",
+  "seed": 2026121201,
+  "seededComposition": true,
   "title": "لماذا تفشل أغلب الفيديوهات القصيرة في أول 3 ثوانٍ؟",
-  "description": "فيديو توعوي سريع يشرح أسباب فقدان الانتباه في البداية ويقارن بين الازدحام البصري والتركيز الواضح.",
+  "description": "أربع لقطات توضح كيف تحسم الثواني الأولى قرار المشاهد بالبقاء أو التمرير.",
   "format": {
     "width": 1920,
     "height": 1080,
@@ -18,25 +20,10 @@
   ],
   "validation": {
     "catalogBackedAssets": true,
-    "avoidAdjacentMotionRepeat": true,
-    "avoidAdjacentTransitionRepeat": true,
-    "avoidAdjacentBackgroundRepeat": true,
+    "uniqueProjectIdentity": true,
+    "uniqueSceneLayouts": true,
     "safeMargins": true,
     "noOverlap": true
-  },
-  "motionModel": {
-    "schema": "independent-element-motion-v1",
-    "roles": [
-      "title",
-      "subtitle",
-      "cards",
-      "icons",
-      "shapes",
-      "background"
-    ],
-    "entranceAndExitIndependent": true,
-    "perElementVariants": true,
-    "avoidAdjacentRoleCombinationRepeat": true
   },
   "audio": {
     "sampleRate": 48000,
@@ -48,7 +35,7 @@
     },
     "events": [
       {
-        "id": "opening-swipe-whoosh",
+        "id": "opening-swipe",
         "type": "whoosh",
         "atMs": 2600,
         "gain": 0.3
@@ -60,13 +47,13 @@
         "gain": 0.34
       },
       {
-        "id": "reason-ambiguous-title",
+        "id": "reason-ambiguous",
         "type": "pop",
         "atMs": 3320,
         "gain": 0.22
       },
       {
-        "id": "reason-stillness",
+        "id": "reason-still",
         "type": "pop",
         "atMs": 3770,
         "gain": 0.22
@@ -102,12 +89,12 @@
         "gain": 0.32
       },
       {
-        "id": "quiet-outro-chime",
+        "id": "quiet-outro",
         "type": "chime",
         "atMs": 13800,
         "gain": 0.16
       }
     ],
-    "note": "Original SFX are synthesized from waveforms at render time; no third-party or copyrighted recordings are bundled."
+    "note": "Original synthesized effects; no copyrighted recordings."
   }
 }
