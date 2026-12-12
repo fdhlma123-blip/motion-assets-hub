@@ -435,8 +435,10 @@ await browser.close();
 
 const output = path.join(projectRoot, "out.mp4");
 const { spawnSync } = await import("node:child_process");
-const ff = spawnSync("ffmpeg", ["-y","-framerate",String(fps),"-i",path.join(outDir,"frame-%06d.png"),"-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart","-r",String(fps),output], {stdio:"inherit"});
+const sfxPath=path.join(projectRoot,manifest.audio?.generated?.wav||"sfx.wav");
+if (!fs.existsSync(sfxPath)) throw new Error("Generated SFX WAV is missing: "+sfxPath);
+const ff = spawnSync("ffmpeg", ["-y","-framerate",String(fps),"-i",path.join(outDir,"frame-%06d.png"),"-i",sfxPath,"-map","0:v:0","-map","1:a:0","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart","-r",String(fps),"-c:a","aac","-b:a","128k","-ar","48000","-ac","2","-shortest",output], {stdio:"inherit"});
 if (ff.status !== 0) throw new Error("FFmpeg encoding failed");
-const stat=fs.statSync(output);
+const probe=spawnSync("ffprobe",["-v","error","-select_streams","a:0","-show_entries","stream=codec_name,sample_rate,channels","-of","json",output],{encoding:"utf8"});\nif(probe.status!==0)throw new Error("ffprobe audio validation failed");\nconst audioStreams=JSON.parse(probe.stdout).streams||[];\nif(!audioStreams.some(s=>s.codec_name==="aac"&&s.sample_rate==="48000"&&s.channels===2))throw new Error("Output MP4 must contain stereo AAC at 48 kHz");\nconst stat=fs.statSync(output);
 if(stat.size<10000)throw new Error("Output MP4 is unexpectedly small");
 console.log(JSON.stringify({project,aspect,width,height,fps,frames:totalFrames,output,sizeBytes:stat.size,contactSheet:path.join(projectRoot,"contact-sheet.png"),visualQA:path.join(projectRoot,"visual-qa.json")},null,2));
