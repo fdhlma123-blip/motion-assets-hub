@@ -1,4 +1,4 @@
-name: Validate Motion Video Projects
+name: Render Motion Video
 
 on:
   workflow_dispatch:
@@ -8,11 +8,21 @@ on:
         required: true
         default: "intro-demo"
         type: string
+      aspect:
+        description: "Output aspect ratio"
+        required: true
+        default: "16:9"
+        type: choice
+        options:
+          - "16:9"
+          - "9:16"
+          - "1:1"
   push:
     branches: [main]
     paths:
       - "catalog.json"
       - "motion/**"
+      - "scripts/render-video.mjs"
       - "videos/**"
       - ".github/workflows/render-video.yml"
 
@@ -20,128 +30,127 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  choose-projects:
     runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.set.outputs.projects }}
+      aspect: ${{ steps.set.outputs.aspect }}
     steps:
-      - uses: actions/checkout@v4
+      - id: set
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PROJECT: ${{ inputs.project }}
+          INPUT_ASPECT: ${{ inputs.aspect }}
+        run: |
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            echo 'projects=["intro-demo","launch-promo"]' >> "$GITHUB_OUTPUT"
+            echo 'aspect=16:9' >> "$GITHUB_OUTPUT"
+          else
+            if [[ ! "$INPUT_PROJECT" =~ ^[a-zA-Z0-9._-]+$ ]]; then
+              echo "::error::Invalid project name"; exit 1
+            fi
+            echo "projects=[\"$INPUT_PROJECT\"]" >> "$GITHUB_OUTPUT"
+            echo "aspect=${INPUT_ASPECT:-16:9}" >> "$GITHUB_OUTPUT"
+          fi
+
+  render:
+    needs: choose-projects
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.choose-projects.outputs.projects) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Validate catalog, motion modules, and scenes
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Validate catalog, motion modules, and scene manifest
         env:
-          PROJECT: ${{ inputs.project || 'intro-demo' }}
+          PROJECT: ${{ matrix.project }}
         run: |
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           import path from "node:path";
-
-          const fail = (message) => {
-            console.error(`::error::${message}`);
-            process.exit(1);
-          };
-
+          const fail = (message) => { console.error(`::error::${message}`); process.exit(1); };
           const catalog = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
-          if (!catalog.counts || !Array.isArray(catalog.files)) {
-            fail("catalog.json must contain counts and files[]");
-          }
-
-          const categoryRules = {
+          if (!catalog.counts || !Array.isArray(catalog.files)) fail("catalog.json must contain counts and files[]");
+          const rules = {
             shapes: { prefix: "assets/shapes/", pattern: /\.svg$/i },
             icons: { prefix: "assets/icons/", pattern: /\.svg$/i },
             illustrations: { prefix: "assets/illustrations/", pattern: /\.(svg|tsx?|png|jpe?g|webp)$/i },
             animations: { prefix: "assets/animations/", pattern: /\.(json|lottie|svg|tsx?|webp)$/i }
           };
-
           const catalogFiles = new Set(catalog.files);
           if (catalogFiles.size !== catalog.files.length) fail("catalog.files contains duplicate paths");
-          for (const [category, rule] of Object.entries(categoryRules)) {
-            const count = catalog.files.filter((file) =>
-              file.startsWith(rule.prefix) && rule.pattern.test(file)
-            ).length;
-            if (catalog.counts[category] !== count) {
-              fail(`Catalog count mismatch for ${category}: count=${catalog.counts[category]}, files=${count}`);
-            }
+          for (const [category, rule] of Object.entries(rules)) {
+            const count = catalog.files.filter(file => file.startsWith(rule.prefix) && rule.pattern.test(file)).length;
+            if (catalog.counts[category] !== count) fail(`Catalog count mismatch for ${category}: ${catalog.counts[category]} != ${count}`);
           }
-          for (const file of catalog.files) {
-            if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
-          }
-          console.log(`Catalog OK: ${catalog.files.length} unique paths; all counts match`);
-
-          const modules = [
-            "motion/easings.js",
-            "motion/text-motion.js",
-            "motion/transitions.js",
-            "motion/selector.js",
-            "motion/backgrounds.js"
-          ];
-          for (const file of modules) {
+          for (const file of catalog.files) if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
+          console.log(`Catalog OK: ${catalog.files.length} unique paths`);
+          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js"]) {
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
-            const source = fs.readFileSync(file, "utf8");
-            try {
-              new Function(source.replace(/^export\s+(?=(const|function|class)\b)/gm, ""));
-            } catch (error) {
-              fail(`Syntax error in ${file}: ${error.message}`);
-            }
+            await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file,"utf8")).toString("base64")}`);
           }
-          console.log("Motion modules OK");
-
-          const project = process.env.PROJECT || "intro-demo";
-          if (!/^[a-zA-Z0-9._-]+$/.test(project)) fail("Invalid project name");
-          const root = path.join("videos", project);
-          const sceneDir = path.join(root, "scenes");
-          const manifestPath = path.join(root, "manifest.json");
-          if (!fs.existsSync(sceneDir)) fail(`Missing scene directory: ${sceneDir}`);
-          if (!fs.existsSync(manifestPath)) fail(`Missing manifest: ${manifestPath}`);
-
-          const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-          if (!Array.isArray(manifest.scenes) || manifest.scenes.length < 1) {
-            fail("manifest.scenes must be a non-empty array");
-          }
-
+          const project = process.env.PROJECT;
+          if (!/^[a-zA-Z0-9._-]+$/.test(project)) fail("Invalid project");
+          const root = path.join("videos",project);
+          const manifest = JSON.parse(fs.readFileSync(path.join(root,"manifest.json"),"utf8"));
+          if (!Array.isArray(manifest.scenes) || !manifest.scenes.length) fail("manifest.scenes must be non-empty");
           const loaded = [];
           for (const entry of manifest.scenes) {
-            if (typeof entry !== "string" || !entry.startsWith("scenes/")) {
-              fail(`Manifest scene must be a path under scenes/: ${entry}`);
-            }
-            const scenePath = path.join(root, entry);
-            if (!fs.existsSync(scenePath)) fail(`Missing scene file: ${scenePath}`);
-            const source = fs.readFileSync(scenePath, "utf8");
-            let scene;
-            try {
-              const encoded = Buffer.from(source).toString("base64");
-              const module = await import(`data:text/javascript;base64,${encoded}`);
-              scene = module.default || module.scene;
-            } catch (error) {
-              fail(`Cannot load scene ${scenePath}: ${error.message}`);
-            }
-            if (!scene || !scene.id) fail(`Scene ${scenePath} must export a scene with an id`);
+            if (typeof entry !== "string" || !entry.startsWith("scenes/")) fail(`Invalid scene path: ${entry}`);
+            const scenePath = path.join(root,entry);
+            const source = fs.readFileSync(scenePath,"utf8");
+            const mod = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+            const scene = mod.default || mod.scene;
+            if (!scene?.id) fail(`Scene missing id: ${scenePath}`);
             for (const asset of scene.assets || []) {
-              if (!catalogFiles.has(asset.path)) fail(`Scene asset is not listed in catalog.json: ${asset.path}`);
-              if (!fs.existsSync(asset.path)) fail(`Scene asset file is missing: ${asset.path}`);
+              if (!catalogFiles.has(asset.path) || !fs.existsSync(asset.path)) fail(`Scene asset is missing or unindexed: ${asset.path}`);
             }
             loaded.push(scene);
           }
-
-          for (let index = 1; index < loaded.length; index++) {
-            for (const key of ["motion", "transition", "background"]) {
-              const current = loaded[index][key]?.id || loaded[index][key];
-              const previous = loaded[index - 1][key]?.id || loaded[index - 1][key];
-              if (current && current === previous) {
-                fail(`Adjacent scenes repeat ${key}: ${current}`);
-              }
-            }
+          for (let i=1;i<loaded.length;i++) for (const key of ["motion","transition","background"]) {
+            const a=loaded[i-1][key]?.id||loaded[i-1][key], b=loaded[i][key]?.id||loaded[i][key];
+            if (a && a===b) fail(`Adjacent scenes repeat ${key}: ${a}`);
           }
-
-          const demoScript = "videos/demo/script.json";
-          if (fs.existsSync(demoScript)) {
-            const script = JSON.parse(fs.readFileSync(demoScript, "utf8"));
-            if (!Array.isArray(script.shots) || script.shots.length !== 3) {
-              fail("videos/demo/script.json must contain exactly three shots");
-            }
-          }
-          console.log(`Project ${project} OK: ${loaded.length} scenes; assets are catalog-backed; adjacent treatments differ`);
+          const demoScript="videos/demo/script.json";
+          if(fs.existsSync(demoScript)){const script=JSON.parse(fs.readFileSync(demoScript,"utf8"));if(!Array.isArray(script.shots)||script.shots.length!==3)fail("demo script must contain exactly 3 shots");}
+          console.log(`Validation passed: ${project}, ${loaded.length} scenes`);
           NODE
+
+      - name: Render MP4
+        env:
+          PROJECT: ${{ matrix.project }}
+          ASPECT: ${{ needs.choose-projects.outputs.aspect }}
+        run: |
+          node scripts/render-video.mjs --project "$PROJECT" --aspect "$ASPECT"
+          test -s "videos/$PROJECT/out.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-${{ needs.choose-projects.outputs.aspect }}-mp4
+          path: videos/${{ matrix.project }}/out.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
