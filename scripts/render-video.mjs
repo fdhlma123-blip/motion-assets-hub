@@ -35,10 +35,11 @@ const [backgroundModule, selectorModule, transitionModule, textModule, easingMod
   importModule("motion/easings.js")
 ]);
 const { backgrounds } = backgroundModule;
-const { getGroupEntrance } = await importModule("motion/group-entrance.js");
-const { pickNext } = selectorModule;
+const { getElementMotion } = await importModule("motion/element-motion.js");
+const { pickNext, pickShotTreatment } = selectorModule;
 const transitions = transitionModule.transitions;
 const textMotions = textModule.textMotions;
+const easings = easingModule.easings;
 const sceneData = [];
 let previous = { motion: null, transition: null, background: null };
 for (let i = 0; i < manifest.scenes.length; i++) {
@@ -48,29 +49,27 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   const mod = await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file, "utf8")).toString("base64")}`);
   const scene = mod.default || mod.scene;
   if (!scene?.id) throw new Error(`Invalid scene module: ${file}`);
-  const elementCollections = [
-    ...(scene.points || []),
-    ...(scene.assets || []),
-    ...(scene.composition?.layers || [])
-  ];
-  for (const element of elementCollections) {
-    if (element.motion || element.transition || element.background) {
-      throw new Error(`Element-level treatment is forbidden in ${scene.id}; define motion, transition, and background once at scene level`);
-    }
+  const rolePlan = scene.elementMotion || {};
+  for (const role of ["title","subtitle","cards","icons","shapes","background"]) {
+    if (rolePlan[role] && (!rolePlan[role].enter || !rolePlan[role].exit)) throw new Error(`Scene ${scene.id} role ${role} must define independent enter and exit`);
   }
   for (const asset of scene.assets || []) {
     if (!catalogSet.has(asset.path) || !fs.existsSync(asset.path)) throw new Error(`Missing/unlisted asset: ${asset.path}`);
   }
-  const motion = scene.motion || pickNext(textMotions, previous.motion, i);
-  const transition = scene.transition || pickNext(transitions, previous.transition, i + 1);
-  const background = scene.background || pickNext(backgrounds, previous.background, i + 2);
+  const selected = pickShotTreatment({motions:textMotions,transitions,backgrounds},previous,i*3);
+  const motion = scene.motion || selected.motion;
+  const transition = scene.transition || selected.transition;
+  const background = scene.background || selected.background;
   for (const [key, value] of Object.entries({motion, transition, background})) {
     const id = value?.id || value;
     const prior = previous[key]?.id || previous[key];
     if (i && id && id === prior) throw new Error(`Adjacent scenes repeat ${key}: ${id}`);
   }
-  sceneData.push({scene, motion, transition, background});
-  previous = {motion, transition, background};
+  const transitionId=transition?.id||transition, backgroundId=background?.id||background;
+  if(!transitions.some(x=>x.id===transitionId))throw new Error(`Unknown transition: ${transitionId}`);
+  if(!backgrounds.some(x=>x.id===backgroundId))throw new Error(`Unknown background: ${backgroundId}`);
+  sceneData.push({scene,motion,transition,background});
+  previous={motion,transition,background};
 }
 if (!sceneData.length) throw new Error("Manifest contains no scenes");
 
@@ -110,16 +109,18 @@ for (let si = 0; si < sceneData.length; si++) {
   const sceneAssets = (entry.scene.assets || []).map(a => ({...a, src: assetSources[a.path] || null}));
   const hasPointCards = Array.isArray(entry.scene.points) && entry.scene.points.length > 0;
   const visualAssetCount = sceneAssets.filter(a => a.src && /\.(svg|png|jpe?g|webp)$/i.test(a.path)).length;
-  const groupCount = hasPointCards ? entry.scene.points.length : visualAssetCount;
-  const groupStaggerMs = Number(entry.motion?.staggerMs ?? entry.scene.composition?.staggerMs ?? 55);
-  const sampleLocals = [...new Set([Math.round((duration - 1) * 0.12), Math.round((duration - 1) * 0.5), Math.round((duration - 1) * 0.88)])];
-  for (let local = 0; local < duration; local++, frame++) {
-    const t = local / Math.max(1, duration - 1);
-    const elapsedMs = t * (entry.scene.durationMs || 2500);
-    const entranceStates = Array.from({length:groupCount},(_,index)=>getGroupEntrance({
-      elapsedMs,index,count:groupCount,durationMs:420,staggerMs:groupStaggerMs,motion:entry.motion
-    }));
-    await page.evaluate(({entry, assets, t, width, height, frame, totalFrames, sceneIndex, entranceStates}) => {
+  const rolePlan=entry.scene.elementMotion||{};
+  const sampleLocals=[...new Set([Math.round((duration-1)*.12),Math.round((duration-1)*.5),Math.round((duration-1)*.88)])];
+  for(let local=0;local<duration;local++,frame++){
+    const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
+    const state=(role,index=0)=>getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings});
+    const elementStates={
+      background:state("background"),title:state("title"),subtitle:state("subtitle"),
+      cards:(entry.scene.points||[]).map((_,i)=>state("cards",i)),
+      icons:(entry.scene.points||[]).map((_,i)=>state("icons",i)),
+      assets:sceneAssets.map((item,i)=>state(item.type==="icon"?"icons":"shapes",i))
+    };
+    await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates})=>{
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
@@ -182,10 +183,16 @@ for (let si = 0; si < sceneData.length; si++) {
         lines = splitLines(text,maxWidth,font).slice(0,maxLines);
         return {size,lines,font};
       };
-      const drawTextBlock = (text, y, maxLines, baseSize, weight, color, lineGap, maxWidth) => {
+      const drawTextBlock = (text,y,maxLines,baseSize,weight,color,lineGap,maxWidth,motionState={}) => {
         if (!text) return {top:y,bottom:y,lines:[]};
         const fitted = fitLines(text,maxWidth,maxLines,baseSize,weight);
         ctx.save();
+        ctx.globalAlpha*=motionState.opacity??1;
+        ctx.translate(width/2+(motionState.x||0),y+(motionState.y||0));
+        ctx.rotate(motionState.rotation||0);
+        ctx.scale(motionState.scale??1,motionState.scale??1);
+        if(motionState.blur>0)ctx.filter="blur("+motionState.blur+"px)";
+        ctx.translate(-width/2,-y);
         ctx.direction = rtl ? "rtl" : "ltr";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -244,7 +251,7 @@ for (let si = 0; si < sceneData.length; si++) {
 
       // Clear vertical hierarchy: title top, visual composition center, subtitle bottom.
       const titleY = height * (isPortrait ? .16 : .17);
-      const titleBlock = drawTextBlock(title,titleY,2,titleFontBase,"700",ink,titleFontBase*1.22,maxTextW);
+      const titleBlock = drawTextBlock(title,titleY,2,titleFontBase,"700",ink,titleFontBase*1.22,maxTextW,elementStates.title);
 
       const visualTop = height * (isPortrait ? .32 : .34);
       const visualBottom = height * (isPortrait ? .75 : .73);
@@ -258,14 +265,14 @@ for (let si = 0; si < sceneData.length; si++) {
         points.forEach((point,i) => {
           const x = startX + i*(cardW+gap);
           const y = visualCenter-cardH/2;
-          const entrance = entranceStates[i] || {opacity:1,translateX:0,translateY:0,scale:1,blurPx:0};
+          const cardMotion=elementStates.cards[i]||{},iconMotion=elementStates.icons[i]||{};
           const icon = pointIcons[i] || (iconAssets[i] && imageMap[iconAssets[i].path]) || null;
           ctx.save();
-          ctx.globalAlpha = entrance.opacity;
-          ctx.translate(x+cardW/2+entrance.translateX,y+cardH/2+entrance.translateY);
-          ctx.scale(entrance.scale,entrance.scale);
+          ctx.globalAlpha*=cardMotion.opacity??1;
+          ctx.translate(x+cardW/2+(cardMotion.x||0),y+cardH/2+(cardMotion.y||0));
+          ctx.rotate(cardMotion.rotation||0);ctx.scale(cardMotion.scale??1,cardMotion.scale??1);
           ctx.translate(-(x+cardW/2),-(y+cardH/2));
-          if(entrance.blurPx>0) ctx.filter = "blur(" + entrance.blurPx + "px)";
+          if(cardMotion.blur>0)ctx.filter="blur("+cardMotion.blur+"px)";
           ctx.shadowColor = lightBackground ? "rgba(10,20,30,.12)" : "rgba(0,0,0,.28)";
           ctx.shadowBlur = 22;
           ctx.fillStyle = panelFill; ctx.strokeStyle = panelStroke; ctx.lineWidth = 2;
@@ -279,9 +286,12 @@ for (let si = 0; si < sceneData.length; si++) {
           if(icon) {
             const cx=x+cardW/2, cy=iconY;
             ctx.save();
+            ctx.globalAlpha*=iconMotion.opacity??1;
+            ctx.translate(cx+(iconMotion.x||0),cy+(iconMotion.y||0));
+            ctx.rotate(iconMotion.rotation||0);ctx.scale(iconMotion.scale??1,iconMotion.scale??1);
             ctx.filter = lightBackground ? "brightness(.45) contrast(1.1)" : "brightness(0) invert(1)";
             const ratio = Math.min(iconSize/icon.width,iconSize/icon.height);
-            ctx.drawImage(icon,cx-icon.width*ratio/2,cy-icon.height*ratio/2,icon.width*ratio,icon.height*ratio);
+            ctx.drawImage(icon,-icon.width*ratio/2,-icon.height*ratio/2,icon.width*ratio,icon.height*ratio);
             ctx.restore();
           } else {
             ctx.fillStyle = lightBackground ? "#263746" : "#ffffff";
@@ -308,11 +318,11 @@ for (let si = 0; si < sceneData.length; si++) {
           const size = Math.min(itemW,height*.25);
           const x = start+i*(itemW+Math.min(width*.025,40))+itemW/2;
           const y = visualCenter;
-          const entrance = entranceStates[i] || {opacity:1,translateX:0,translateY:0,scale:1,blurPx:0};
-          ctx.save();ctx.globalAlpha=entrance.opacity;
-          ctx.translate(x+entrance.translateX,y+entrance.translateY);
-          ctx.scale(entrance.scale,entrance.scale);
-          if(entrance.blurPx>0) ctx.filter = "blur(" + entrance.blurPx + "px)";
+          const assetMotion=elementStates.assets[i]||{};
+          ctx.save();ctx.globalAlpha*=assetMotion.opacity??1;
+          ctx.translate(x+(assetMotion.x||0),y+(assetMotion.y||0));
+          ctx.rotate(assetMotion.rotation||0);ctx.scale(assetMotion.scale??1,assetMotion.scale??1);
+          if(assetMotion.blur>0)ctx.filter="blur("+assetMotion.blur+"px)";
           ctx.fillStyle=iconPlate;roundRect(-size*.62,-size*.62,size*1.24,size*1.24,size*.22);ctx.fill();
           ctx.shadowColor=lightBackground?"rgba(10,20,30,.14)":"rgba(0,0,0,.25)";ctx.shadowBlur=18;
           const ratio=Math.min(size*.86/img.width,size*.86/img.height);
@@ -324,7 +334,7 @@ for (let si = 0; si < sceneData.length; si++) {
 
       if(subtitle) {
         const subtitleY = height * (isPortrait ? .88 : .875);
-        drawTextBlock(subtitle,subtitleY,2,subtitleFontBase,"500",mutedInk,subtitleFontBase*1.34,Math.min(maxTextW,width*.76));
+        drawTextBlock(subtitle,subtitleY,2,subtitleFontBase,"500",mutedInk,subtitleFontBase*1.34,Math.min(maxTextW,width*.76),elementStates.subtitle);
       }
 
       // Transition treatment is confined to the first 10% of the scene and never paints an edge stripe.
@@ -342,7 +352,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.restore();
       }
       ctx.restore();
-    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,entranceStates});
+    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates});
     const png = await page.screenshot({ type: "png" });
     fs.writeFileSync(path.join(outDir, "frame-" + String(frame).padStart(6,"0") + ".png"), png);
     if (sampleLocals.includes(local)) contactSamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,file:path.join(outDir,"frame-"+String(frame).padStart(6,"0")+".png")});
@@ -357,14 +367,7 @@ for (let si = 0; si < sceneData.length; si++) {
     subtitleRegion: "bottom (max 2 lines)",
     cards: hasPoints ? entry.scene.points.length : 0,
     iconLayerInsideCards: hasPoints,
-    entrance: {
-      scope: "scene",
-      groupCount,
-      curve: "ease-out-cubic",
-      staggerMs: groupStaggerMs,
-      axis: entry.motion?.axis || "y",
-      direction: "shared"
-    }
+    motion:Object.fromEntries(["title","subtitle","cards","icons","shapes","background"].map(role=>[role,rolePlan[role]||null]))
   });
   console.log("Rendered scene " + (si+1) + "/" + sceneData.length + ": " + entry.scene.id + " (" + duration + " frames)");
 }
@@ -400,7 +403,7 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   project,aspect,width,height,fps,frames:totalFrames,
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true,sceneScopedMotion:true,sharedEntranceCurve:true,staggeredGroupEntrance:true},
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,adjacentShotVariety:true},
   note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
 },null,2)+"\n");
 await browser.close();
