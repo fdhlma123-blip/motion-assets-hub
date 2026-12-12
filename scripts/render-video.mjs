@@ -305,7 +305,14 @@ for (let si = 0; si < sceneData.length; si++) {
             ctx.textAlign = "center";ctx.textBaseline="middle";
             ctx.fillText(point.number || String(i+1).padStart(2,"0"),x+cardW/2,iconY);
           }
-          if(point.value){ctx.fillStyle=lightBackground?"#17212b":"#ffffff";ctx.font="800 "+Math.round(Math.min(40,cardW*.13))+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value),x+cardW/2,y+cardH*.64,cardW-24);}
+          if(point.value){
+            ctx.save();ctx.globalAlpha*=iconMotion.opacity??1;
+            ctx.translate(x+cardW/2+(iconMotion.x||0),y+cardH*.64+(iconMotion.y||0));
+            ctx.rotate(iconMotion.rotation||0);ctx.scale(iconMotion.scale??1,iconMotion.scale??1);
+            if(iconMotion.blur>0)ctx.filter="blur("+iconMotion.blur+"px)";
+            ctx.fillStyle=lightBackground?"#17212b":"#ffffff";ctx.font="800 "+Math.round(Math.min(40,cardW*.13))+"px sans-serif";
+            ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value),0,0,cardW-24);ctx.restore();
+          }
           ctx.fillStyle = ink;
           ctx.font = "700 " + Math.round(Math.min(30,cardW*.095)) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
           ctx.textAlign = "center";ctx.textBaseline="middle";ctx.direction=rtl?"rtl":"ltr";
