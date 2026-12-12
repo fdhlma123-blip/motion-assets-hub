@@ -66,11 +66,19 @@ def main():
             raise SystemExit("Unknown SFX type: " + kind)
         if at < 0 or at >= timeline_ms:
             raise SystemExit(f"Event outside timeline: {event.get('id')}")
-        samples = synth(kind, duration, rate, float(event.get("gain", 0.25))*float(audio.get("masterGain", 0.42)), index+2026)
+        event_gain = float(event.get("gain", 0.25)) * (0.70 if kind == "pop" else 1.0)
+        samples = synth(kind, duration, rate, event_gain*float(audio.get("masterGain", 0.42)), index+2026)
         start = int(at * rate / 1000)
         for j, value in enumerate(samples):
             if start+j < frames:
                 mix[start+j] += value
+    # Smooth cosine fade over the final 500ms of the complete SFX bed.
+    fade_samples = min(frames, int(0.5 * rate))
+    fade_start = frames - fade_samples
+    if fade_samples:
+        for i in range(fade_start, frames):
+            p = (i - fade_start) / max(1, fade_samples - 1)
+            mix[i] *= 0.5 * (1.0 + math.cos(math.pi * p))
     peak = max((abs(x) for x in mix), default=0.0)
     if peak > 0.92:
         scale = 0.92 / peak
