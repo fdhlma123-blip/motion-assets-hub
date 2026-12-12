@@ -25,7 +25,10 @@ const projectRoot = path.join(root, "videos", project);
 const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "manifest.json"), "utf8"));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "catalog.json"), "utf8"));
 const catalogSet = new Set(catalog.files);
-const importModule = async (file) => import(pathToFileURL(path.resolve(file)).href + `?v=${Date.now()}`);
+const importModule = async (file) => {
+  const source = fs.readFileSync(file, "utf8");
+  return import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
+};
 const [backgroundModule, selectorModule, transitionModule, textModule, easingModule] = await Promise.all([
   importModule("motion/backgrounds.js"), importModule("motion/selector.js"),
   importModule("motion/transitions.js"), importModule("motion/text-motion.js"),
@@ -41,7 +44,7 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   const relative = manifest.scenes[i];
   if (!relative.startsWith("scenes/")) throw new Error(`Scene must be under scenes/: ${relative}`);
   const file = path.join(projectRoot, relative);
-  const mod = await import(pathToFileURL(path.resolve(file)).href + `?v=${Date.now()}`);
+  const mod = await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file, "utf8")).toString("base64")}`);
   const scene = mod.default || mod.scene;
   if (!scene?.id) throw new Error(`Invalid scene module: ${file}`);
   for (const asset of scene.assets || []) {
