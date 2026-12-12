@@ -1,0 +1,20 @@
+name: Render Scenes Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder inside videos/"
+        required: true
+        default: "demo"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify catalog and motion modules
+        run: |
+          test -f catalog.json
+          node --check motion/easings.js motion/text-motion.js motion/transitions.js motion/selector.js motion/backgrounds.js
+          echo "Project requested: ${{ inputs.project }}"
