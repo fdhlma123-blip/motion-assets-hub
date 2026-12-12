@@ -14,7 +14,7 @@ jobs:
 
       - name: Pull open SVG shapes repositories
         run: |
-          mkdir -p assets/shapes/_sources SOURCES
+          mkdir -p assets/shapes/_sources
           git clone --depth 1 https://github.com/dqev/shaape.git /tmp/shaape
           cp -r /tmp/shaape/. assets/shapes/_sources/shaape/
           rm -rf assets/shapes/_sources/shaape/.git
@@ -22,6 +22,19 @@ jobs:
           git clone --depth 1 https://github.com/anup-a/svg.shapes.git /tmp/svg-shapes
           cp -r /tmp/svg-shapes/. assets/shapes/_sources/svg-shapes/
           rm -rf assets/shapes/_sources/svg-shapes/.git
+
+      - name: Pull open icon set (Lucide)
+        run: |
+          mkdir -p assets/icons/_sources
+          git clone --depth 1 https://github.com/lucide-icons/lucide.git /tmp/lucide
+          cp -r /tmp/lucide/icons assets/icons/_sources/lucide-icons
+
+      - name: Pull open illustrations source
+        run: |
+          mkdir -p assets/illustrations/_sources
+          git clone --depth 1 https://github.com/elizabetdev/react-kawaii.git /tmp/kawaii
+          cp -r /tmp/kawaii/. assets/illustrations/_sources/react-kawaii/
+          rm -rf assets/illustrations/_sources/react-kawaii/.git
 
       - name: Pull open animated icons source
         run: |
@@ -36,6 +49,8 @@ jobs:
           # Sources
           - dqev/shaape (verify license in subfolder)
           - anup-a/svg.shapes (verify license in subfolder)
+          - lucide-icons/lucide (ISC - verify upstream)
+          - elizabetdev/react-kawaii (MIT - verify upstream)
           - LottieFiles/generative-icons (MIT - verify upstream)
           - Reference lists: notlmn/awesome-icons, awesomelistsio/awesome-icons, MrPeker/awesome-illustrations
           - Excluded from clone: Vecteezy, SVG Repo
@@ -46,14 +61,19 @@ jobs:
               const p = path.join(d, e.name);
               return e.isDirectory() ? walk(p) : [p];
             }) : [];
+            const shapes = walk("assets/shapes").filter(f => f.endsWith(".svg"));
+            const icons = walk("assets/icons").filter(f => f.endsWith(".svg"));
+            const illustrations = walk("assets/illustrations").filter(f => /\.(svg|tsx?)$/.test(f));
+            const animations = walk("assets/animations").filter(f => /\.(json|svg|tsx?)$/.test(f));
             const catalog = {
               generatedAt: new Date().toISOString(),
-              shapes: walk("assets/shapes").filter(f => f.endsWith(".svg")).length,
-              animations: walk("assets/animations").filter(f => /\.(json|svg|tsx?)$/.test(f)).length,
-              files: [
-                ...walk("assets/shapes").filter(f => f.endsWith(".svg")),
-                ...walk("assets/animations").filter(f => /\.(json|svg|tsx?)$/.test(f))
-              ].slice(0, 5000)
+              counts: {
+                shapes: shapes.length,
+                icons: icons.length,
+                illustrations: illustrations.length,
+                animations: animations.length
+              },
+              files: [...shapes, ...icons, ...illustrations, ...animations].slice(0, 10000)
             };
             fs.writeFileSync("catalog.json", JSON.stringify(catalog, null, 2));
           '
@@ -63,5 +83,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --staged --quiet || git commit -m "chore: ingest open motion assets and catalog"
+          git diff --staged --quiet || git commit -m "chore: expand icons, illustrations, and catalog"
           git push
