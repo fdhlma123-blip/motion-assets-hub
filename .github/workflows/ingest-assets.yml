@@ -48,7 +48,7 @@ jobs:
       - name: Ingest Tabler icons
         continue-on-error: true
         run: |
-          git clone --depth 1 https://github.com/tabler-icons/tabler-icons.git /tmp/tabler-icons
+          git clone --depth 1 https://github.com/tabler/tabler-icons.git /tmp/tabler-icons
           mkdir -p assets/icons/_sources/tabler-icons
           rsync -a --exclude='.git' --ignore-existing /tmp/tabler-icons/ assets/icons/_sources/tabler-icons/
 
