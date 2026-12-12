@@ -12,7 +12,7 @@ export const scene = {
     layers: [
       { role: "primary-icon", asset: "assets/icons/_sources/lucide-icons/rocket.svg", anchor: "center-top", scale: 0.9 },
       { role: "proof-mark", asset: "assets/icons/_sources/lucide-icons/badge-check.svg", anchor: "left-bottom", scale: 0.42 },
-      { role: "cta", text: "ابدأ الآن", motion: "kerning-focus" }
+      { role: "cta", text: "ابدأ الآن" }
     ]
   },
   motion: { id: "kerning-focus", axis: "tracking", from: 12, to: 0, staggerMs: 25, blurPx: 6 },
