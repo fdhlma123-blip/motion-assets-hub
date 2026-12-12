@@ -2,7 +2,11 @@
   "project": "launch-promo",
   "title": "إطلاق Motion Assets Hub",
   "description": "فيديو ترويجي من أربع لقطات: افتتاح خاطف، المشكلة والحل، المزايا والأرقام، والدعوة إلى الإجراء.",
-  "format": { "width": 1920, "height": 1080, "fps": 30 },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
   "language": "ar",
   "sceneDirectory": "scenes",
   "scenes": [
@@ -16,5 +20,18 @@
     "avoidAdjacentMotionRepeat": true,
     "avoidAdjacentTransitionRepeat": true,
     "avoidAdjacentBackgroundRepeat": true
+  },
+  "motionModel": {
+    "schema": "independent-element-motion-v1",
+    "roles": [
+      "title",
+      "subtitle",
+      "cards",
+      "icons",
+      "shapes",
+      "background"
+    ],
+    "entranceAndExitIndependent": true,
+    "avoidAdjacentRoleCombinationRepeat": true
   }
 }
