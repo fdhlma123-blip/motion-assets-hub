@@ -185,7 +185,7 @@ for (let si = 0; si < sceneData.length; si++) {
         const words=String(text).split(/\s+/);let line="",lines=[];
         for(const word of words){const test=line?line+" "+word:word;if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}
         if(line)lines.push(line);const top=startY-(lines.length-1)*lineHeight/2;
-        lines.forEach((ln,i)=>c.fillText(ln,width/2,top+i*lineHeight,{maxWidth}));
+        lines.forEach((ln,i)=>c.fillText(ln,width/2,top+i*lineHeight,maxWidth));
       }
     }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si});
     const png = await page.screenshot({ type: "png" });
