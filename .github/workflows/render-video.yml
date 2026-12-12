@@ -36,9 +36,7 @@ jobs:
   choose-projects:
     runs-on: ubuntu-latest
     outputs:
-      projects: ${{ steps.set.outputs.projects }}
-      aspect: ${{ steps.set.outputs.aspect }}
-      artifact_aspect: ${{ steps.set.outputs.artifact_aspect }}
+      render_matrix: ${{ steps.set.outputs.render_matrix }}
     steps:
       - name: Checkout repository for changed-project discovery
         uses: actions/checkout@v4
@@ -62,16 +60,16 @@ jobs:
                 PROJECTS='["hook-3s"]'
               fi
             fi
-            echo "projects=$PROJECTS" >> "$GITHUB_OUTPUT"
-            echo 'aspect=16:9' >> "$GITHUB_OUTPUT"
-            echo 'artifact_aspect=16-9' >> "$GITHUB_OUTPUT"
+            MATRIX="$(jq -cn --argjson ps "$PROJECTS" '($ps | map({project:., aspect:"16:9", artifact_aspect:"16-9"})) + ($ps | map(select(.=="hook-3s") | {project:., aspect:"9:16", artifact_aspect:"9-16"}))')"
+            echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
           else
             if [[ ! "$INPUT_PROJECT" =~ ^[a-zA-Z0-9._-]+$ ]]; then
               echo "::error::Invalid project name"; exit 1
             fi
-            echo "projects=[\"$INPUT_PROJECT\"]" >> "$GITHUB_OUTPUT"
-            echo "aspect=${INPUT_ASPECT:-16:9}" >> "$GITHUB_OUTPUT"
-            echo "artifact_aspect=${INPUT_ASPECT//:/-}" >> "$GITHUB_OUTPUT"
+            ASPECT="${INPUT_ASPECT:-16:9}"
+            ARTIFACT_ASPECT="${ASPECT//:/-}"
+            MATRIX="$(jq -cn --arg p "$INPUT_PROJECT" --arg a "$ASPECT" --arg aa "$ARTIFACT_ASPECT" '[{project:$p,aspect:$a,artifact_aspect:$aa}]')"
+            echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up Node.js for deterministic project planning
@@ -96,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: ${{ fromJSON(needs.choose-projects.outputs.projects) }}
+        include: ${{ fromJSON(needs.choose-projects.outputs.render_matrix) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -220,7 +218,7 @@ jobs:
       - name: Render MP4 and visual QA
         env:
           PROJECT: ${{ matrix.project }}
-          ASPECT: ${{ needs.choose-projects.outputs.aspect }}
+          ASPECT: ${{ matrix.aspect }}
         run: |
           node scripts/render-video.mjs --project "$PROJECT" --aspect "$ASPECT"
           test -s "videos/$PROJECT/out.mp4"
@@ -242,7 +240,7 @@ jobs:
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.project }}-${{ needs.choose-projects.outputs.artifact_aspect }}-mp4
+          name: ${{ matrix.project }}-${{ matrix.artifact_aspect }}-mp4
           path: |
             videos/${{ matrix.project }}/out.mp4
             videos/${{ matrix.project }}/contact-sheet.png
