@@ -37,6 +37,11 @@ jobs:
       aspect: ${{ steps.set.outputs.aspect }}
       artifact_aspect: ${{ steps.set.outputs.artifact_aspect }}
     steps:
+      - name: Checkout repository for changed-project discovery
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
       - id: set
         shell: bash
         env:
