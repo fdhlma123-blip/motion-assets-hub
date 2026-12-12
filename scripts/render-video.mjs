@@ -314,7 +314,6 @@ for (let si = 0; si < sceneData.length; si++) {
         const lines=splitLines(String(point.label||""),w*.88,ctx.font).slice(0,2),labelY=y+h*((point.value||point.number)?.78:.72)-(lines.length-1)*fs*.52;
         lines.forEach((line,j)=>{ctx.lineWidth=2;ctx.strokeStyle=lightBackground?"rgba(255,255,255,.85)":"rgba(0,0,0,.55)";ctx.strokeText(line,x+w/2,labelY+j*fs*1.12,w*.88);ctx.fillText(line,x+w/2,labelY+j*fs*1.12,w*.88);});ctx.restore();
       };
-      const points=s.points||[];
       if(layout.layout==="hero-number"){
         const f=layout.focus,hero=points.find(p=>p.value||p.number),icon=iconAssets[0]?imageMap[iconAssets[0].path]:null;
         if(hero){ctx.save();ctx.globalAlpha*=elementStates.cards[0]?.opacity??1;ctx.fillStyle=ink;ctx.font="900 "+Math.round(f.size*.82)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="ltr";ctx.fillText(String(hero.value||hero.number),f.x,f.y,f.size*2.2);ctx.restore();}
