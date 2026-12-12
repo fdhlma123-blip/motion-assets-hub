@@ -33,7 +33,7 @@ export const scene = {
       "exit": {
         "durationMs": 380,
         "easing": "snappyInOut",
-        "type": "blur"
+        "type": "blur-out"
       }
     },
     "cards": {
