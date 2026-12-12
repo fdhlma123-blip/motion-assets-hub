@@ -16,7 +16,7 @@ function pose(type,p,distance=56,from=.72){
   const q=1-p;
   switch(type){
     case "rise": return {y:distance*q};
-    case "drop": return {y:-distance*p};
+    case "drop": return {y:distance*p};
     case "slide-left": return {x:distance*q};
     case "slide-right": return {x:-distance*q};
     case "exit-left": return {x:-distance*p};
@@ -27,6 +27,7 @@ function pose(type,p,distance=56,from=.72){
     case "rotate": return {rotation:-.12*q,scale:.94+.06*p};
     case "rotate-out": return {rotation:.16*p,scale:1-.08*p};
     case "blur": return {blur:8*q};
+    case "blur-out": return {blur:8*p};
     case "fade": return {};
     default: return {};
   }
