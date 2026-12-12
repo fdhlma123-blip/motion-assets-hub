@@ -32,7 +32,8 @@ export const scene = {
   background: { id: "aurora-depth" },
   assets: [
     { type: "shape", path: "assets/shapes/_sources/shaape/shapes/gradient/Arrow_1.svg" },
-    { type: "icon", path: "assets/icons/_sources/lucide-icons/icons/move-right.svg" }
+    { type: "icon", path: "assets/icons/_sources/tabler-icons/icons/outline/swipe.svg" },
+    { type: "icon", path: "assets/icons/_sources/lucide-icons/icons/zap.svg" }
   ]
 };
 export default scene;
