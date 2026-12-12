@@ -39,19 +39,37 @@ jobs:
           import fs from "node:fs";
           import path from "node:path";
 
-          const fail = (message) => { console.error(`::error::${message}`); process.exit(1); };
-          const catalogPath = "catalog.json";
-          if (!fs.existsSync(catalogPath)) fail("catalog.json is missing");
-          const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
-          if (!catalog.counts || !Array.isArray(catalog.files)) fail("catalog.json must contain counts and files[]");
-          for (const category of ["shapes", "icons", "illustrations", "animations"]) {
-            if (!Number.isInteger(catalog.counts[category]) || catalog.counts[category] < 0) fail(`Invalid count for ${category}`);
+          const fail = (message) => {
+            console.error(`::error::${message}`);
+            process.exit(1);
+          };
+
+          const catalog = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
+          if (!catalog.counts || !Array.isArray(catalog.files)) {
+            fail("catalog.json must contain counts and files[]");
           }
+
+          const categoryRules = {
+            shapes: { prefix: "assets/shapes/", pattern: /\\.svg$/i },
+            icons: { prefix: "assets/icons/", pattern: /\\.svg$/i },
+            illustrations: { prefix: "assets/illustrations/", pattern: /\\.(svg|tsx?|png|jpe?g|webp)$/i },
+            animations: { prefix: "assets/animations/", pattern: /\\.(json|lottie|svg|tsx?|webp)$/i }
+          };
+
           const catalogFiles = new Set(catalog.files);
+          if (catalogFiles.size !== catalog.files.length) fail("catalog.files contains duplicate paths");
+          for (const [category, rule] of Object.entries(categoryRules)) {
+            const count = catalog.files.filter((file) =>
+              file.startsWith(rule.prefix) && rule.pattern.test(file)
+            ).length;
+            if (catalog.counts[category] !== count) {
+              fail(`Catalog count mismatch for ${category}: count=${catalog.counts[category]}, files=${count}`);
+            }
+          }
           for (const file of catalog.files) {
             if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
           }
-          console.log(`Catalog OK: ${catalog.files.length} listed files`);
+          console.log(`Catalog OK: ${catalog.files.length} unique paths; all counts match`);
 
           const modules = [
             "motion/easings.js",
@@ -63,8 +81,11 @@ jobs:
           for (const file of modules) {
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
             const source = fs.readFileSync(file, "utf8");
-            try { new Function(source.replace(/^export\s+(?=(const|function|class)\b)/gm, "")); }
-            catch (error) { fail(`Syntax error in ${file}: ${error.message}`); }
+            try {
+              new Function(source.replace(/^export\\s+(?=(const|function|class)\\b)/gm, ""));
+            } catch (error) {
+              fail(`Syntax error in ${file}: ${error.message}`);
+            }
           }
           console.log("Motion modules OK");
 
@@ -75,11 +96,17 @@ jobs:
           const manifestPath = path.join(root, "manifest.json");
           if (!fs.existsSync(sceneDir)) fail(`Missing scene directory: ${sceneDir}`);
           if (!fs.existsSync(manifestPath)) fail(`Missing manifest: ${manifestPath}`);
+
           const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-          if (!Array.isArray(manifest.scenes) || manifest.scenes.length < 1) fail("manifest.scenes must be a non-empty array");
+          if (!Array.isArray(manifest.scenes) || manifest.scenes.length < 1) {
+            fail("manifest.scenes must be a non-empty array");
+          }
 
           const loaded = [];
           for (const entry of manifest.scenes) {
+            if (typeof entry !== "string" || !entry.startsWith("scenes/")) {
+              fail(`Manifest scene must be a path under scenes/: ${entry}`);
+            }
             const scenePath = path.join(root, entry);
             if (!fs.existsSync(scenePath)) fail(`Missing scene file: ${scenePath}`);
             const source = fs.readFileSync(scenePath, "utf8");
@@ -88,7 +115,9 @@ jobs:
               const encoded = Buffer.from(source).toString("base64");
               const module = await import(`data:text/javascript;base64,${encoded}`);
               scene = module.default || module.scene;
-            } catch (error) { fail(`Cannot load scene ${scenePath}: ${error.message}`); }
+            } catch (error) {
+              fail(`Cannot load scene ${scenePath}: ${error.message}`);
+            }
             if (!scene || !scene.id) fail(`Scene ${scenePath} must export a scene with an id`);
             for (const asset of scene.assets || []) {
               if (!catalogFiles.has(asset.path)) fail(`Scene asset is not listed in catalog.json: ${asset.path}`);
@@ -96,17 +125,23 @@ jobs:
             }
             loaded.push(scene);
           }
-          for (let i = 1; i < loaded.length; i++) {
+
+          for (let index = 1; index < loaded.length; index++) {
             for (const key of ["motion", "transition", "background"]) {
-              const current = loaded[i][key]?.id || loaded[i][key];
-              const previous = loaded[i - 1][key]?.id || loaded[i - 1][key];
-              if (current && current === previous) fail(`Adjacent scenes repeat ${key}: ${current}`);
+              const current = loaded[index][key]?.id || loaded[index][key];
+              const previous = loaded[index - 1][key]?.id || loaded[index - 1][key];
+              if (current && current === previous) {
+                fail(`Adjacent scenes repeat ${key}: ${current}`);
+              }
             }
           }
-          const scriptPath = path.join(root, "script.json");
-if (fs.existsSync(scriptPath)) {
-  const script = JSON.parse(fs.readFileSync(scriptPath, "utf8"));
-  if (!Array.isArray(script.shots) || script.shots.length < 1) fail(`${scriptPath} must contain shots[]`);
-}
-console.log(`Project ${project} OK: ${loaded.length} scenes; assets are catalog-backed; adjacent treatments differ`);
+
+          const demoScript = "videos/demo/script.json";
+          if (fs.existsSync(demoScript)) {
+            const script = JSON.parse(fs.readFileSync(demoScript, "utf8"));
+            if (!Array.isArray(script.shots) || script.shots.length !== 3) {
+              fail("videos/demo/script.json must contain exactly three shots");
+            }
+          }
+          console.log(`Project ${project} OK: ${loaded.length} scenes; assets are catalog-backed; adjacent treatments differ`);
           NODE
