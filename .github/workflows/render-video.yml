@@ -45,7 +45,7 @@ jobs:
           INPUT_ASPECT: ${{ inputs.aspect }}
         run: |
           if [[ "$EVENT_NAME" == "push" ]]; then
-            echo 'projects=["intro-demo","launch-promo"]' >> "$GITHUB_OUTPUT"
+            echo 'projects=["intro-demo","launch-promo","product-story"]' >> "$GITHUB_OUTPUT"
             echo 'aspect=16:9' >> "$GITHUB_OUTPUT"
             echo 'artifact_aspect=16-9' >> "$GITHUB_OUTPUT"
           else
