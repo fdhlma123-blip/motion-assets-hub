@@ -1,0 +1,1 @@
+export const scene={id:"every-second-counts",durationMs:3000,narration:"كل ثانية يجب أن تخدم المعنى. احذف ما لا يضيف فهماً أو شعوراً أو خطوة جديدة.",title:"كل ثانية لها سبب",callToAction:"اجعل كل لقطة تكسب انتباه المشاهد",language:"ar",points:[{label:"معنى قبل الزخرفة"}],composition:{direction:"rtl",camera:{move:"slow-focus",durationMs:3000}}};export default scene;

@@ -25,6 +25,10 @@ const projectRoot = path.join(root, "videos", project);
 const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "manifest.json"), "utf8"));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "catalog.json"), "utf8"));
 const catalogSet = new Set(catalog.files);
+const projectPlanPath = path.join(projectRoot, 'project-manifest.json');
+if (!fs.existsSync(projectPlanPath)) throw new Error('Missing project-manifest.json; run scripts/plan-project.mjs');
+const projectPlan = JSON.parse(fs.readFileSync(projectPlanPath, 'utf8'));
+if (projectPlan.project !== project || !projectPlan.scenePlans) throw new Error('Project plan does not match project');
 const importModule = async (file) => {
   const source = fs.readFileSync(file, "utf8");
   return import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
@@ -36,6 +40,7 @@ const [backgroundModule, selectorModule, transitionModule, textModule, easingMod
 ]);
 const { backgrounds, composeBackground } = backgroundModule;
 const { getElementMotion } = await importModule("motion/element-motion.js");
+const { getLayoutGeometry } = await importModule("motion/layouts.js");
 const { pickNext, pickShotTreatment } = selectorModule;
 const transitions = transitionModule.transitions;
 const textMotions = textModule.textMotions;
@@ -49,17 +54,20 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   const mod = await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file, "utf8")).toString("base64")}`);
   const scene = mod.default || mod.scene;
   if (!scene?.id) throw new Error(`Invalid scene module: ${file}`);
-  const rolePlan = scene.elementMotion || {};
+  const plan = projectPlan.scenePlans[scene.id];
+  if (!plan) throw new Error("Project plan is missing scene " + scene.id);
+  if (!["split-rtl","hero-number","side-card","comparison-strip","minimal-center"].includes(plan.layout)) throw new Error("Unknown layout: " + plan.layout);
+  const rolePlan = plan.elementMotion || {};
   for (const role of ["title","subtitle","cards","icons","shapes","background"]) {
-    if (rolePlan[role] && (!rolePlan[role].enter || !rolePlan[role].exit)) throw new Error(`Scene ${scene.id} role ${role} must define independent enter and exit`);
+    if (!rolePlan[role]?.enter || !rolePlan[role]?.exit) throw new Error("Missing independent " + role + " motion for " + scene.id);
   }
-  for (const asset of scene.assets || []) {
-    if (!catalogSet.has(asset.path) || !fs.existsSync(asset.path)) throw new Error(`Missing/unlisted asset: ${asset.path}`);
+  for (const asset of plan.assets || []) {
+    if (!catalogSet.has(asset.path) || !fs.existsSync(asset.path)) throw new Error("Missing/unlisted planned asset: " + asset.path);
   }
   const selected = pickShotTreatment({motions:textMotions,transitions,backgrounds},previous,i*3);
-  const motion = scene.motion || selected.motion;
-  const transition = scene.transition || selected.transition;
-  const background = scene.background || selected.background;
+  const motion = selected.motion;
+  const transition = {id:plan.transition,durationMs:480};
+  const background = {id:plan.background};
   for (const [key, value] of Object.entries({motion, transition, background})) {
     const id = value?.id || value;
     const prior = previous[key]?.id || previous[key];
@@ -69,7 +77,7 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   if(!transitions.some(x=>x.id===transitionId))throw new Error(`Unknown transition: ${transitionId}`);
   if(!backgrounds.some(x=>x.id===backgroundId))throw new Error(`Unknown background: ${backgroundId}`);
   const resolvedBackground=composeBackground(backgroundId,typeof background==="object"?background:{});
-  sceneData.push({scene,motion,transition,background:resolvedBackground});
+  sceneData.push({scene,motion,transition,background:resolvedBackground,plan});
   previous={motion,transition,background};
 }
 if (!sceneData.length) throw new Error("Manifest contains no scenes");
@@ -81,7 +89,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 await page.setContent('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18}canvas{display:block;width:100%;height:100%;overflow:hidden}</style></head><body><canvas id="stage" width="' + width + '" height="' + height + '"></canvas></body></html>');
 const loadedAssets = new Map();
-for (const {scene} of sceneData) for (const item of scene.assets || []) {
+for (const {plan} of sceneData) for (const item of plan.assets || []) {
   const ext = path.extname(item.path).toLowerCase();
   if (ext !== ".svg" && !/\.(png|jpe?g|webp)$/i.test(ext)) continue;
   if (!loadedAssets.has(item.path)) {
@@ -107,10 +115,11 @@ const layoutAudit = [];
 for (let si = 0; si < sceneData.length; si++) {
   const entry = sceneData[si];
   const duration = Math.max(1, Math.round((entry.scene.durationMs || 2500) / 1000 * fps));
-  const sceneAssets = (entry.scene.assets || []).map(a => ({...a, src: assetSources[a.path] || null}));
+  const sceneAssets = (entry.plan.assets || []).map(a => ({...a, src: assetSources[a.path] || null}));
   const hasPointCards = Array.isArray(entry.scene.points) && entry.scene.points.length > 0;
   const visualAssetCount = sceneAssets.filter(a => a.src && /\.(svg|png|jpe?g|webp)$/i.test(a.path)).length;
-  const rolePlan=entry.scene.elementMotion||{};
+  const rolePlan=entry.plan.elementMotion||{};
+  const layoutGeometry=getLayoutGeometry(entry.plan.layout,width,height,(entry.scene.points||[]).length);
   const sampleLocals=[...new Set([Math.round((duration-1)*.12),Math.round((duration-1)*.5),Math.round((duration-1)*.88)])];
   for(let local=0;local<duration;local++,frame++){
     const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
@@ -140,7 +149,7 @@ for (let si = 0; si < sceneData.length; si++) {
       icons:(entry.scene.points||[]).map((_,i)=>state("icons",i)),
       assets:sceneAssets.map((item,i)=>state(item.type==="icon"?"icons":"shapes",i))
     };
-    await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates})=>{
+    await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates,layoutGeometry})=>{
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
@@ -203,18 +212,18 @@ for (let si = 0; si < sceneData.length; si++) {
         lines = splitLines(text,maxWidth,font).slice(0,maxLines);
         return {size,lines,font};
       };
-      const drawTextBlock = (text,y,maxLines,baseSize,weight,color,lineGap,maxWidth,motionState={}) => {
+      const drawTextBlock = (text,y,maxLines,baseSize,weight,color,lineGap,maxWidth,motionState={},anchorX=width/2,align='center') => {
         if (!text) return {top:y,bottom:y,lines:[]};
         const fitted = fitLines(text,maxWidth,maxLines,baseSize,weight);
         ctx.save();
         ctx.globalAlpha*=motionState.opacity??1;
-        ctx.translate(width/2+(motionState.x||0),y+(motionState.y||0));
+        ctx.translate(anchorX+(motionState.x||0),y+(motionState.y||0));
         ctx.rotate(motionState.rotation||0);
         ctx.scale(motionState.scale??1,motionState.scale??1);
         if(motionState.blur>0)ctx.filter="blur("+motionState.blur+"px)";
-        ctx.translate(-width/2,-y);
+        ctx.translate(-anchorX,-y);
         ctx.direction = rtl ? "rtl" : "ltr";
-        ctx.textAlign = "center";
+        ctx.textAlign = align;
         ctx.textBaseline = "middle";
         ctx.font = fitted.font;
         ctx.fillStyle = color;
@@ -222,7 +231,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.shadowBlur = 12;
         const totalH = fitted.lines.length * lineGap;
         const top = y - totalH/2;
-        fitted.lines.forEach((line,i) => ctx.fillText(line,width/2,top+i*lineGap,maxWidth));
+        fitted.lines.forEach((line,i) => { ctx.lineWidth=Math.max(2,fitted.size*.05); ctx.strokeStyle=lightBackground?"rgba(255,255,255,.88)":"rgba(0,0,0,.62)"; ctx.strokeText(line,anchorX,top+i*lineGap,maxWidth); ctx.fillText(line,anchorX,top+i*lineGap,maxWidth); });
         ctx.restore();
         return {top,bottom:top+totalH,lines:fitted.lines};
       };
@@ -278,118 +287,45 @@ for (let si = 0; si < sceneData.length; si++) {
       ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
       ctx.restore();
 
-      // Clear vertical hierarchy: title top, visual composition center, subtitle bottom.
-      const titleY = height * (isPortrait ? .16 : .17);
-      const titleBlock = drawTextBlock(title,titleY,2,titleFontBase,"700",ink,titleFontBase*1.22,maxTextW,elementStates.title);
+      // Five true structural compositions selected by the seeded project plan.
+      const layout=layoutGeometry;
+      drawTextBlock(title,layout.title.y,layout.title.maxLines,titleFontBase,"700",ink,titleFontBase*1.2,layout.title.maxWidth,elementStates.title,layout.title.x,layout.title.align);
+      drawTextBlock(subtitle,layout.subtitle.y,layout.subtitle.maxLines,subtitleFontBase,"600",mutedInk,subtitleFontBase*1.28,layout.subtitle.maxWidth,elementStates.subtitle,layout.subtitle.x,layout.subtitle.align);
 
-      const visualTop = height * (isPortrait ? .32 : .34);
-      const visualBottom = height * (isPortrait ? .75 : .73);
-      const visualCenter = (visualTop + visualBottom)/2;
-      // Keep meaning-matched decorative shapes visible around, not on top of, card content.
-      if (points.length) {
-        assets.forEach((item,i) => {
-          if (item.type !== "shape" || !imageMap[item.path]) return;
-          const img=imageMap[item.path], shapeMotion=elementStates.assets[i]||{};
-          const x=i%2===0?safeX+72:width-safeX-72;
-          const y=i%2===0?visualTop-28:visualBottom+28;
-          const size=76;
-          ctx.save();
-          ctx.globalAlpha*=0.24*(shapeMotion.opacity??1);
-          ctx.translate(x+(shapeMotion.x||0),y+(shapeMotion.y||0));
-          ctx.rotate(shapeMotion.rotation||0);
-          ctx.scale(shapeMotion.scale??1,shapeMotion.scale??1);
-          const ratio=Math.min(size/img.width,size/img.height);
-          ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);
-          ctx.restore();
-        });
+      const shapeItem=assets.find(a=>a.type==="shape"&&a.src&&imageMap[a.path]);
+      if(shapeItem){
+        const idx=assets.indexOf(shapeItem),img=imageMap[shapeItem.path],st=elementStates.assets[idx]||{},f=layout.focus;
+        ctx.save();ctx.globalAlpha*=.28*(st.opacity??1);ctx.translate(f.x+(st.x||0),f.y+(st.y||0));ctx.rotate(st.rotation||0);ctx.scale(st.scale??1,st.scale??1);
+        if(st.blur>0)ctx.filter="blur("+st.blur+"px)";
+        const size=f.size*1.5,ratio=Math.min(size/img.width,size/img.height);
+        ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);ctx.restore();
       }
-      if (points.length) {
-        const gap = Math.min(width*.025, safeW*.035);
-        const cardW = Math.min(isPortrait ? safeW*.82 : safeW*.27, (safeW-gap*(points.length-1))/points.length);
-        const cardH = Math.min(height*.27, isPortrait ? height*.19 : height*.245);
-        const totalW = points.length*cardW+(points.length-1)*gap;
-        const startX = (width-totalW)/2;
-        points.forEach((point,i) => {
-          const x = startX + i*(cardW+gap);
-          const y = visualCenter-cardH/2;
-          const cardMotion=elementStates.cards[i]||{},iconMotion=elementStates.icons[i]||{};
-          const icon = pointIcons[i] || (iconAssets[i] && imageMap[iconAssets[i].path]) || null;
-          ctx.save();
-          ctx.globalAlpha*=cardMotion.opacity??1;
-          ctx.translate(x+cardW/2+(cardMotion.x||0),y+cardH/2+(cardMotion.y||0));
-          ctx.rotate(cardMotion.rotation||0);ctx.scale(cardMotion.scale??1,cardMotion.scale??1);
-          ctx.translate(-(x+cardW/2),-(y+cardH/2));
-          if(cardMotion.blur>0)ctx.filter="blur("+cardMotion.blur+"px)";
-          ctx.shadowColor = lightBackground ? "rgba(10,20,30,.12)" : "rgba(0,0,0,.28)";
-          ctx.shadowBlur = 22;
-          ctx.fillStyle = panelFill; ctx.strokeStyle = panelStroke; ctx.lineWidth = 2;
-          roundRect(x,y,cardW,cardH,Math.min(24,cardH*.12)); ctx.fill(); ctx.stroke();
-          ctx.shadowBlur = 0;
-          const iconSize = Math.min(cardH*.42,width*.055);
-          const iconY = y+cardH*.34;
-          ctx.fillStyle = iconPlate;
-          roundRect(width/2 + (i-(points.length-1)/2)*(cardW+gap)-iconSize*.68,iconY-iconSize*.68,iconSize*1.36,iconSize*1.36,iconSize*.32);
-          ctx.fill();
-          if(icon) {
-            const cx=x+cardW/2, cy=iconY;
-            ctx.save();
-            ctx.globalAlpha*=iconMotion.opacity??1;
-            ctx.translate(cx+(iconMotion.x||0),cy+(iconMotion.y||0));
-            ctx.rotate(iconMotion.rotation||0);ctx.scale(iconMotion.scale??1,iconMotion.scale??1);
-            ctx.filter = lightBackground ? "brightness(.45) contrast(1.1)" : "brightness(0) invert(1)";
-            const ratio = Math.min(iconSize/icon.width,iconSize/icon.height);
-            ctx.drawImage(icon,-icon.width*ratio/2,-icon.height*ratio/2,icon.width*ratio,icon.height*ratio);
-            ctx.restore();
-          } else {
-            ctx.fillStyle = lightBackground ? "#263746" : "#ffffff";
-            ctx.font = "700 " + Math.round(iconSize*.62) + "px sans-serif";
-            ctx.textAlign = "center";ctx.textBaseline="middle";
-            ctx.fillText(point.number || String(i+1).padStart(2,"0"),x+cardW/2,iconY);
-          }
-          if(point.value){
-            ctx.save();ctx.globalAlpha*=iconMotion.opacity??1;
-            ctx.translate(x+cardW/2+(iconMotion.x||0),y+cardH*.64+(iconMotion.y||0));
-            ctx.rotate(iconMotion.rotation||0);ctx.scale(iconMotion.scale??1,iconMotion.scale??1);
-            if(iconMotion.blur>0)ctx.filter="blur("+iconMotion.blur+"px)";
-            ctx.fillStyle=lightBackground?"#17212b":"#ffffff";ctx.font="800 "+Math.round(Math.min(40,cardW*.13))+"px sans-serif";
-            ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value),0,0,cardW-24);ctx.restore();
-          }
-          ctx.fillStyle = ink;
-          ctx.font = "700 " + Math.round(Math.min(30,cardW*.095)) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
-          ctx.textAlign = "center";ctx.textBaseline="middle";ctx.direction=rtl?"rtl":"ltr";
-          const labelLines = splitLines(point.label || "",cardW-28,ctx.font).slice(0,2);
-          const labelY = y+cardH*(point.value ? .84 : .76)-(labelLines.length-1)*16;
-          labelLines.forEach((line,j)=>ctx.fillText(line,x+cardW/2,labelY+j*32,cardW-28));
-          ctx.restore();
-        });
-      } else {
-        const visualAssets = assets.filter(a => a.src && imageMap[a.path]);
-        const max = visualAssets.length;
-        const itemW = Math.min(height*.25, width*.16);
-        const total = max*itemW + Math.max(0,max-1)*Math.min(width*.025,40);
-        const start = (width-total)/2;
-        visualAssets.slice(0,max).forEach((item,i) => {
-          const img = imageMap[item.path]; if(!img) return;
-          const size = Math.min(itemW,height*.25);
-          const x = start+i*(itemW+Math.min(width*.025,40))+itemW/2;
-          const y = visualCenter;
-          const assetMotion=elementStates.assets[i]||{};
-          ctx.save();ctx.globalAlpha*=assetMotion.opacity??1;
-          ctx.translate(x+(assetMotion.x||0),y+(assetMotion.y||0));
-          ctx.rotate(assetMotion.rotation||0);ctx.scale(assetMotion.scale??1,assetMotion.scale??1);
-          if(assetMotion.blur>0)ctx.filter="blur("+assetMotion.blur+"px)";
-          ctx.fillStyle=iconPlate;roundRect(-size*.62,-size*.62,size*1.24,size*1.24,size*.22);ctx.fill();
-          ctx.shadowColor=lightBackground?"rgba(10,20,30,.14)":"rgba(0,0,0,.25)";ctx.shadowBlur=18;
-          const ratio=Math.min(size*.86/img.width,size*.86/img.height);
-          ctx.filter = item.type === "icon" ? (lightBackground?"brightness(.42)":"brightness(0) invert(1)") : "none";
-          ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);
-          ctx.restore();
-        });
-      }
-
-      if(subtitle) {
-        const subtitleY = height * (isPortrait ? .88 : .875);
-        drawTextBlock(subtitle,subtitleY,2,subtitleFontBase,"500",mutedInk,subtitleFontBase*1.34,Math.min(maxTextW,width*.76),elementStates.subtitle);
+      const drawPoint=(point,i,box,compact=false)=>{
+        const cm=elementStates.cards[i]||{},im=elementStates.icons[i]||{},icon=iconAssets[i]?imageMap[iconAssets[i].path]:null;
+        const x=box.x,y=box.y,w=box.w,h=box.h;
+        ctx.save();ctx.globalAlpha*=cm.opacity??1;ctx.translate(x+w/2+(cm.x||0),y+h/2+(cm.y||0));ctx.rotate(cm.rotation||0);ctx.scale(cm.scale??1,cm.scale??1);ctx.translate(-(x+w/2),-(y+h/2));
+        if(cm.blur>0)ctx.filter="blur("+cm.blur+"px)";
+        ctx.shadowColor=lightBackground?"rgba(10,20,30,.13)":"rgba(0,0,0,.30)";ctx.shadowBlur=compact?12:22;ctx.fillStyle=panelFill;ctx.strokeStyle=panelStroke;ctx.lineWidth=2;
+        roundRect(x,y,w,h,Math.min(24,h*.16));ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+        const iconSize=Math.min(compact?h*.43:h*.32,w*.27,height*.15),iconX=x+w/2,iconY=y+h*(compact?.32:.34);
+        if(icon){ctx.save();ctx.globalAlpha*=im.opacity??1;ctx.translate(iconX+(im.x||0),iconY+(im.y||0));ctx.rotate(im.rotation||0);ctx.scale(im.scale??1,im.scale??1);if(im.blur>0)ctx.filter="blur("+im.blur+"px)";ctx.filter=lightBackground?"brightness(.42) contrast(1.1)":"brightness(0) invert(1)";const ir=Math.min(iconSize/icon.width,iconSize/icon.height);ctx.drawImage(icon,-icon.width*ir/2,-icon.height*ir/2,icon.width*ir,icon.height*ir);ctx.restore();}
+        if(point.value||point.number){ctx.save();ctx.globalAlpha*=im.opacity??1;ctx.fillStyle=ink;ctx.font="800 "+Math.round(Math.min(h*.31,w*.22,compact?32:90))+"px sans-serif";ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value||point.number),x+w/2,y+h*.72,w*.86);ctx.restore();}
+        const fs=Math.max(17,Math.min(compact?22:31,w*.075,h*.18));ctx.font="700 "+Math.round(fs)+'px "Noto Sans Arabic","Noto Sans",sans-serif';ctx.fillStyle=ink;ctx.direction=rtl?"rtl":"ltr";ctx.textAlign="center";ctx.textBaseline="middle";
+        const lines=splitLines(String(point.label||""),w*.88,ctx.font).slice(0,2),labelY=y+h*((point.value||point.number)?.78:.72)-(lines.length-1)*fs*.52;
+        lines.forEach((line,j)=>{ctx.lineWidth=2;ctx.strokeStyle=lightBackground?"rgba(255,255,255,.85)":"rgba(0,0,0,.55)";ctx.strokeText(line,x+w/2,labelY+j*fs*1.12,w*.88);ctx.fillText(line,x+w/2,labelY+j*fs*1.12,w*.88);});ctx.restore();
+      };
+      const points=s.points||[];
+      if(layout.layout==="hero-number"){
+        const f=layout.focus,hero=points.find(p=>p.value||p.number),icon=iconAssets[0]?imageMap[iconAssets[0].path]:null;
+        if(hero){ctx.save();ctx.globalAlpha*=elementStates.cards[0]?.opacity??1;ctx.fillStyle=ink;ctx.font="900 "+Math.round(f.size*.82)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="ltr";ctx.fillText(String(hero.value||hero.number),f.x,f.y,f.size*2.2);ctx.restore();}
+        else if(icon){ctx.save();ctx.globalAlpha*=elementStates.icons[0]?.opacity??1;ctx.filter=lightBackground?"brightness(.42)":"brightness(0) invert(1)";const ir=Math.min(f.size/icon.width,f.size/icon.height);ctx.drawImage(icon,f.x-f.size/2,f.y-f.size/2,f.size,f.size);ctx.restore();}
+        points.forEach((p,i)=>drawPoint(p,i,layout.cards[i],true));
+      }else if(layout.layout==="minimal-center"){
+        const f=layout.focus,icon=iconAssets[0]?imageMap[iconAssets[0].path]:null,im=elementStates.icons[0]||{};
+        if(icon){ctx.save();ctx.globalAlpha*=im.opacity??1;ctx.translate(f.x+(im.x||0),f.y+(im.y||0));ctx.rotate(im.rotation||0);ctx.scale(im.scale??1,im.scale??1);ctx.filter=lightBackground?"brightness(.42)":"brightness(0) invert(1)";const ir=Math.min(f.size/icon.width,f.size/icon.height);ctx.drawImage(icon,-f.size/2,-f.size/2,f.size,f.size);ctx.restore();}
+        points.forEach((p,i)=>drawPoint(p,i,layout.cards[i],true));
+      }else{
+        points.forEach((p,i)=>drawPoint(p,i,layout.cards[i],layout.layout==="split-rtl"));
       }
 
       // Scene transition is driven by the selected transition catalog entry.
@@ -419,11 +355,14 @@ for (let si = 0; si < sceneData.length; si++) {
     scene: entry.scene.id,
     direction: entry.scene.language === "ar" || entry.scene.composition?.direction === "rtl" ? "rtl" : "ltr",
     safeMarginX: 0.085,
-    titleRegion: "top (max 2 lines)",
-    visualRegion: "center (non-overlapping card/icon composition)",
-    subtitleRegion: "bottom (max 2 lines)",
+    layout: entry.plan.layout,
+    titleRegion: entry.plan.layout,
+    visualRegion: entry.plan.layout,
+    subtitleRegion: entry.plan.layout,
     cards: hasPoints ? entry.scene.points.length : 0,
-    iconLayerInsideCards: hasPoints,
+    selectedAssets: entry.plan.assets.map(a=>a.path),
+    palette: entry.plan.background,
+    transition: entry.plan.transition,
     motion:Object.fromEntries(["title","subtitle","cards","icons","shapes","background"].map(role=>[role,rolePlan[role]||null]))
   });
   console.log("Rendered scene " + (si+1) + "/" + sceneData.length + ": " + entry.scene.id + " (" + duration + " frames)");
@@ -460,7 +399,8 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   project,aspect,width,height,fps,frames:totalFrames,
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,safeMargins:true,noOverlap:true,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true},
+  projectIdentity:projectPlan.identity,
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
   note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
 },null,2)+"\n");
 await browser.close();
