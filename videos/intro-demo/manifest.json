@@ -1,0 +1,23 @@
+{
+  "project": "intro-demo",
+  "title": "مقدمة إلى Motion Assets Hub",
+  "description": "عرض قصير بثلاث لقطات: تعريف، ثلاث ركائز، وخلاصة مع دعوة لاتخاذ إجراء.",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-intro.js",
+    "scenes/02-three-points.js",
+    "scenes/03-outro.js"
+  ],
+  "validation": {
+    "catalogBackedAssets": true,
+    "avoidAdjacentMotionRepeat": true,
+    "avoidAdjacentTransitionRepeat": true,
+    "avoidAdjacentBackgroundRepeat": true
+  }
+}
