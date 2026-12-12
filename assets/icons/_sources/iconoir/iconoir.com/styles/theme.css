@@ -1,0 +1,146 @@
+/* Shared with pro.iconoir.com: Inter at regular weight with tight tracking,
+   IBM Plex Mono eyebrows, pill buttons, white cards with large radii on soft
+   bands, one dark card. Primary buttons are black, secondary light gray. */
+
+/* Official Inter 4 variable build (rsms.me/inter), Latin subset with every
+   OpenType feature kept. Licensed under the SIL OFL, see Inter-LICENSE.txt. */
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+}
+
+:root {
+  /* Arrow with a soft shadow, also used over links and buttons in place of
+     the hand. The hotspot is the arrow tip. */
+  --cursor: image-set(url('/cursors/default.png') 1x, url('/cursors/default@2x.png') 2x) 6 2, auto;
+  --cursor-pointer: image-set(url('/cursors/default.png') 1x, url('/cursors/default@2x.png') 2x) 6 2, pointer;
+  --black: #000000;
+  --ink: #0a0a0a;
+  --text: #5e5e5e;
+  --mono-ink: #4a4a4a;
+  --muted: #9a9a9a;
+  --line: #e7e7e7;
+  --band: #f5f5f5;
+  --side: #fbfbfb;
+  --card: #ffffff;
+  --white: #ffffff;
+  --gray-btn: #efefef;
+  --gray-btn-hover: #e4e4e4;
+  --dark: #0d0d0d;
+  --dark-text: #a9a9a9;
+
+  --font: InterVariable, 'Inter', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Side margin shared by the nav, icon grid and every page section. */
+  --gutter: 16px;
+
+  color-scheme: light;
+}
+
+@media (min-width: 800px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --gutter: 64px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a[href],
+button,
+summary,
+label[for],
+select,
+[role='button'] {
+  cursor: var(--cursor-pointer);
+}
+
+body {
+  margin: 0;
+  cursor: var(--cursor);
+  background: var(--white);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--font);
+  letter-spacing: -0.01em;
+  /* Inter alternates as on mollie.com: serifed I, spurred G, compact f and t. */
+  font-feature-settings: 'cv08', 'cv10', 'cv12', 'cv13', 'dlig';
+  /* Large text switches to Inter's display cut through the opsz axis. */
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--black);
+  color: var(--white);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1; /* Firefox */
+}
+
+@keyframes bottomAnimation {
+  0% {
+    transform: translateX(-50%) translateY(200px);
+    opacity: 0;
+  }
+  10% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.bottom-notification {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 14px 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.4);
+  animation: 3s cubic-bezier(0.16, 1, 0.3, 1) bottomAnimation;
+  z-index: 2000;
+}
+
+.carbon-img img {
+  border-radius: 10px;
+}

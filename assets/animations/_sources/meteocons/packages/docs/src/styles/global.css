@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Outfit', system-ui, sans-serif;
+
+    --bg: #ffffff;
+    --bg-soft: #f9fafb;
+    --bg-surface: #f3f4f6;
+    --bg-raised: #e5e7eb;
+    --bg-hover: #f3f4f6;
+
+    --amber: #f59e0b;
+    --amber-light: #fbbf24;
+    --amber-dark: #d97706;
+    --amber-glow: rgba(245, 158, 11, 0.12);
+    --amber-bg: rgba(245, 158, 11, 0.08);
+
+    --navy: #1a1a2e;
+    --navy-light: #222240;
+
+    --text: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --text-faint: #d1d5db;
+
+    --border: #f3f4f6;
+    --border-light: #e5e7eb;
+    --border-amber: rgba(245, 158, 11, 0.25);
+
+    --radius-sm: 9px;
+    --radius-md: 15px;
+    --radius-lg: 21px;
+    --radius-xl: 30px;
+
+    --shadow-sm: 0 3px 6px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 6px 15px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 12px 39px rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 24px 81px rgba(0, 0, 0, 0.12);
+    --shadow-amber: 0 9px 33px rgba(245, 158, 11, 0.15);
+
+    --content-width: 1200px;
+    --content-narrow: 800px;
+    --nav-height: 80px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 33px);
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+::selection {
+    background: var(--amber);
+    color: white;
+}
+
+a {
+    color: var(--amber);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--amber-light);
+}
+
+code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+    font-size: 0.875em;
+    background: var(--bg-surface);
+    border: 2px solid var(--border);
+    padding: 3px 6px;
+    border-radius: 6px;
+    color: #b45309;
+}
+
+pre {
+    background: #1a1e2e;
+    color: #c8cdd8;
+    border: 2px solid var(--border);
+    padding: 24px 27px;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    line-height: 1.75;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: 14px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Stagger animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(27px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* Focus styles */
+:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
