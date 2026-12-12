@@ -1,0 +1,25 @@
+# Temporary and generated local files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+.tmp/
+temp/
+tmp/
+coverage/
+node_modules/
+.npm/
+.yarn/
+.env
+.env.*
+!.env.example
+
+# Local render outputs (keep project definitions and manifests tracked)
+videos/**/build/
+videos/**/renders/
+videos/**/preview/
