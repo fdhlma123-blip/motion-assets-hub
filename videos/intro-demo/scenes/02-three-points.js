@@ -16,6 +16,90 @@ export const scene = {
     staggerMs: 120,
     iconTreatment: "stroke-draw"
   },
+  elementMotion: {
+    "title": {
+      "enter": {
+        "durationMs": 520,
+        "easing": "smoothOut",
+        "preset": "slide-ltr",
+        "distance": 84
+      },
+      "exit": {
+        "durationMs": 380,
+        "easing": "snappyInOut",
+        "type": "fade"
+      }
+    },
+    "subtitle": {
+      "enter": {
+        "durationMs": 520,
+        "easing": "smoothOut",
+        "type": "rise",
+        "distance": 44,
+        "delayMs": 100
+      },
+      "exit": {
+        "durationMs": 380,
+        "easing": "snappyInOut",
+        "type": "exit-right",
+        "distance": 70
+      }
+    },
+    "cards": {
+      "enter": {
+        "durationMs": 520,
+        "easing": "smoothOut",
+        "type": "scale",
+        "from": 0.68,
+        "staggerMs": 120
+      },
+      "exit": {
+        "durationMs": 380,
+        "easing": "snappyInOut",
+        "type": "drop",
+        "distance": 68
+      }
+    },
+    "icons": {
+      "enter": {
+        "durationMs": 520,
+        "easing": "smoothOut",
+        "type": "pop",
+        "from": 0.45,
+        "staggerMs": 150
+      },
+      "exit": {
+        "durationMs": 380,
+        "easing": "snappyInOut",
+        "type": "rotate-out"
+      }
+    },
+    "shapes": {
+      "enter": {
+        "durationMs": 520,
+        "easing": "smoothOut",
+        "type": "rotate"
+      },
+      "exit": {
+        "durationMs": 380,
+        "easing": "snappyInOut",
+        "type": "exit-left",
+        "distance": 80
+      }
+    },
+    "background": {
+      "enter": {
+        "durationMs": 1100,
+        "easing": "smoothOut",
+        "type": "rotate"
+      },
+      "exit": {
+        "durationMs": 460,
+        "easing": "snappyInOut",
+        "type": "fade"
+      }
+    }
+  },
   motion: { id: "scale-settle", axis: "scale", from: 0.84, to: 1, staggerMs: 50, blurPx: 4 },
   transition: { id: "iris-zoom", type: "scale-mask", origin: "center", durationMs: 550 },
   background: { id: "graphite-blueprint", type: "technical-grid" },
