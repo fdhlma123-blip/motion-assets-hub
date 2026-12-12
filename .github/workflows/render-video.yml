@@ -50,10 +50,10 @@ jobs:
           }
 
           const categoryRules = {
-            shapes: { prefix: "assets/shapes/", pattern: /\\.svg$/i },
-            icons: { prefix: "assets/icons/", pattern: /\\.svg$/i },
-            illustrations: { prefix: "assets/illustrations/", pattern: /\\.(svg|tsx?|png|jpe?g|webp)$/i },
-            animations: { prefix: "assets/animations/", pattern: /\\.(json|lottie|svg|tsx?|webp)$/i }
+            shapes: { prefix: "assets/shapes/", pattern: /\.svg$/i },
+            icons: { prefix: "assets/icons/", pattern: /\.svg$/i },
+            illustrations: { prefix: "assets/illustrations/", pattern: /\.(svg|tsx?|png|jpe?g|webp)$/i },
+            animations: { prefix: "assets/animations/", pattern: /\.(json|lottie|svg|tsx?|webp)$/i }
           };
 
           const catalogFiles = new Set(catalog.files);
@@ -82,7 +82,7 @@ jobs:
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
             const source = fs.readFileSync(file, "utf8");
             try {
-              new Function(source.replace(/^export\\s+(?=(const|function|class)\\b)/gm, ""));
+              new Function(source.replace(/^export\s+(?=(const|function|class)\b)/gm, ""));
             } catch (error) {
               fail(`Syntax error in ${file}: ${error.message}`);
             }
