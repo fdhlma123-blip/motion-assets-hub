@@ -140,20 +140,26 @@ jobs:
           console.log(`Validation passed: ${project}, ${loaded.length} scenes`);
           NODE
 
-      - name: Render MP4
+      - name: Render MP4 and visual QA
         env:
           PROJECT: ${{ matrix.project }}
           ASPECT: ${{ needs.choose-projects.outputs.aspect }}
         run: |
           node scripts/render-video.mjs --project "$PROJECT" --aspect "$ASPECT"
           test -s "videos/$PROJECT/out.mp4"
+          test -s "videos/$PROJECT/contact-sheet.png"
+          test -s "videos/$PROJECT/visual-qa.json"
+          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.project }}-${{ needs.choose-projects.outputs.artifact_aspect }}-mp4
-          path: videos/${{ matrix.project }}/out.mp4
+          path: |
+            videos/${{ matrix.project }}/out.mp4
+            videos/${{ matrix.project }}/contact-sheet.png
+            videos/${{ matrix.project }}/visual-qa.json
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
