@@ -57,7 +57,7 @@ jobs:
             PROJECTS="$(printf '%s\n' "$CHANGED" | awk -F/ '$1=="videos" && NF>2 {print $2}' | sort -u | jq -R . | jq -s -c .)"
             if [[ "$PROJECTS" == "[]" ]]; then
               if printf '%s\n' "$CHANGED" | grep -Eq '^(catalog\.json|motion/|scripts/render-video\.mjs|scripts/generate-sfx\.py|scripts/plan-projects?\.mjs)'; then
-                PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -printf '%h\n' | sed 's#^videos/##' | sort -u | jq -R . | jq -s -c .)"
+                PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -print0 | while IFS= read -r -d '' file; do if jq -e '.seededComposition == true' "$file" >/dev/null; then dirname "$file" | sed 's#^videos/##'; fi; done | sort -u | jq -R . | jq -s -c .)"
               else
                 PROJECTS='["hook-3s"]'
               fi
