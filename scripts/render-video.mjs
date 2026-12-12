@@ -226,18 +226,22 @@ for (let si = 0; si < sceneData.length; si++) {
       ctx.save();
       const drift = Math.sin((frame/totalFrames)*Math.PI*2)*24;
       if ((bg.id || "").includes("grid") || bg.type === "technical-grid") {
+        const gridLayer=(bg.layers||[]).find(layer=>layer.kind==="fine-grid"||layer.kind==="major-grid");
         ctx.strokeStyle = lightBackground ? "rgba(25,42,56,.12)" : "rgba(180,220,240,.12)";
         ctx.lineWidth = 1;
-        const gap = Math.max(28,Math.round(width/42));
+        const gap = Math.max(20,Number(gridLayer?.spacingPx||Math.round(width/42)));
         for(let x=-gap;x<width+gap;x+=gap){ctx.beginPath();ctx.moveTo(x+drift,0);ctx.lineTo(x+drift,height);ctx.stroke();}
         for(let y=0;y<height;y+=gap){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();}
       } else if ((bg.id || "").includes("dot") || bg.type === "pattern-field") {
+        const dotLayer=(bg.layers||[]).find(layer=>layer.kind==="dot-matrix");
+        const dotGap=Math.max(18,Number(dotLayer?.cellPx||34));
         ctx.fillStyle = lightBackground ? "rgba(25,42,56,.13)" : "rgba(150,245,220,.18)";
-        for(let y=30;y<height;y+=34)for(let x=30;x<width;x+=34){ctx.beginPath();ctx.arc(x+drift,y,1.5,0,Math.PI*2);ctx.fill();}
+        for(let y=30;y<height;y+=dotGap)for(let x=30;x<width;x+=dotGap){ctx.beginPath();ctx.arc(x+drift,y,Number(dotLayer?.radiusPx||1.5),0,Math.PI*2);ctx.fill();}
       } else if ((bg.id || "").includes("orbit") || bg.type === "orbital-geometry") {
+        const orbitLayer=(bg.layers||[]).find(layer=>layer.kind==="orbit-rings");
         ctx.strokeStyle = lightBackground ? "rgba(25,42,56,.16)" : "rgba(205,185,255,.2)";
         ctx.lineWidth = 2;
-        for(let n=0;n<5;n++){ctx.beginPath();ctx.ellipse(width*.78,height*.5,width*(.12+n*.055),height*(.13+n*.055),t*.18,0,Math.PI*2);ctx.stroke();}
+        for(let n=0;n<Number(orbitLayer?.count||5);n++){ctx.beginPath();ctx.ellipse(width*.78,height*.5,width*(.12+n*.055),height*(.13+n*.055),t*.18,0,Math.PI*2);ctx.stroke();}
       } else {
         for(let n=0;n<7;n++){
           const x=width*(.15+n*.12)+Math.sin(t*5+n)*45, y=height*(.2+(n%3)*.27)+Math.cos(t*4+n)*25;
@@ -351,18 +355,20 @@ for (let si = 0; si < sceneData.length; si++) {
         drawTextBlock(subtitle,subtitleY,2,subtitleFontBase,"500",mutedInk,subtitleFontBase*1.34,Math.min(maxTextW,width*.76),elementStates.subtitle);
       }
 
-      // Transition treatment is confined to the first 10% of the scene and never paints an edge stripe.
-      const transitionPulse = clamp((.10-t)/.10,0,1);
-      if(transitionPulse>0 && (transitionId.includes("iris") || transitionId.includes("diagonal"))) {
-        ctx.save();
-        ctx.globalAlpha = .10*transitionPulse;
-        ctx.strokeStyle = lightBackground ? "#17212b" : "#ffffff";
-        ctx.lineWidth = Math.max(2,width*.0015);
-        if(transitionId.includes("iris")) {
-          ctx.beginPath();ctx.arc(width/2,height/2,Math.max(width,height)*(.10+t*.32),0,Math.PI*2);ctx.stroke();
-        } else {
-          ctx.beginPath();ctx.moveTo(width*.18,0);ctx.lineTo(width*.18+height*.3,height);ctx.stroke();
-        }
+      // Scene transition is driven by the selected transition catalog entry.
+      const transitionDuration=Number(entry.transition?.durationMs||450);
+      const transitionWindow=clamp(transitionDuration/(s.durationMs||2500),.08,.28);
+      const transitionPulse=clamp((transitionWindow-t)/transitionWindow,0,1);
+      if(transitionPulse>0){
+        ctx.save();ctx.globalAlpha=.12*transitionPulse;
+        ctx.strokeStyle=lightBackground?"#17212b":"#ffffff";
+        ctx.fillStyle=lightBackground?"rgba(23,33,43,.08)":"rgba(255,255,255,.08)";
+        ctx.lineWidth=Math.max(2,width*.0015);
+        if(transitionId.includes("iris")){ctx.beginPath();ctx.arc(width/2,height/2,Math.max(width,height)*(.08+(transitionWindow-transitionPulse)*.5),0,Math.PI*2);ctx.stroke();}
+        else if(transitionId.includes("diagonal")){ctx.beginPath();ctx.moveTo(width*.18,0);ctx.lineTo(width*.18+height*.3,height);ctx.stroke();}
+        else if(transitionId.includes("shape")||transitionId.includes("wipe")){const x=width*(1-transitionPulse);ctx.fillRect(x,0,width*.018,height);}
+        else if(transitionId.includes("parallax")){ctx.beginPath();ctx.moveTo(width*(.5+transitionPulse*.45),0);ctx.lineTo(width*(.5+transitionPulse*.45),height);ctx.stroke();}
+        else {for(let n=0;n<28;n++){const x=(n*97+frame*13)%width,y=(n*53+frame*7)%height;ctx.fillRect(x,y,2,2);}}
         ctx.restore();
       }
       ctx.restore();
