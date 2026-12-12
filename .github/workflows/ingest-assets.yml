@@ -2,6 +2,11 @@ name: Ingest Open Motion Assets
 
 on:
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ingest-assets.yml"
+      - "SOURCES.md"
 
 permissions:
   contents: write
@@ -11,77 +16,103 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
-      - name: Pull open SVG shapes repositories
+      - name: Prepare source directories
         run: |
-          mkdir -p assets/shapes/_sources
+          mkdir -p assets/shapes/_sources assets/icons/_sources
+          mkdir -p assets/illustrations/_sources assets/animations/_sources
+
+      - name: Ingest shaape shapes
+        continue-on-error: true
+        run: |
           git clone --depth 1 https://github.com/dqev/shaape.git /tmp/shaape
-          cp -r /tmp/shaape/. assets/shapes/_sources/shaape/
-          rm -rf assets/shapes/_sources/shaape/.git
+          mkdir -p assets/shapes/_sources/shaape
+          rsync -a --exclude='.git' --ignore-existing /tmp/shaape/ assets/shapes/_sources/shaape/
 
+      - name: Ingest svg.shapes
+        continue-on-error: true
+        run: |
           git clone --depth 1 https://github.com/anup-a/svg.shapes.git /tmp/svg-shapes
-          cp -r /tmp/svg-shapes/. assets/shapes/_sources/svg-shapes/
-          rm -rf assets/shapes/_sources/svg-shapes/.git
+          mkdir -p assets/shapes/_sources/svg-shapes
+          rsync -a --exclude='.git' --ignore-existing /tmp/svg-shapes/ assets/shapes/_sources/svg-shapes/
 
-      - name: Pull open icon set (Lucide)
+      - name: Ingest Lucide icons
+        continue-on-error: true
         run: |
-          mkdir -p assets/icons/_sources
           git clone --depth 1 https://github.com/lucide-icons/lucide.git /tmp/lucide
-          cp -r /tmp/lucide/icons assets/icons/_sources/lucide-icons
+          mkdir -p assets/icons/_sources/lucide-icons
+          rsync -a --exclude='.git' --ignore-existing /tmp/lucide/ assets/icons/_sources/lucide-icons/
 
-      - name: Pull open illustrations source
+      - name: Ingest Tabler icons
+        continue-on-error: true
         run: |
-          mkdir -p assets/illustrations/_sources
-          git clone --depth 1 https://github.com/elizabetdev/react-kawaii.git /tmp/kawaii
-          cp -r /tmp/kawaii/. assets/illustrations/_sources/react-kawaii/
-          rm -rf assets/illustrations/_sources/react-kawaii/.git
+          git clone --depth 1 https://github.com/tabler-icons/tabler-icons.git /tmp/tabler-icons
+          mkdir -p assets/icons/_sources/tabler-icons
+          rsync -a --exclude='.git' --ignore-existing /tmp/tabler-icons/ assets/icons/_sources/tabler-icons/
 
-      - name: Pull open animated icons source
+      - name: Ingest Iconoir icons
+        continue-on-error: true
         run: |
-          mkdir -p assets/animations/_sources
-          git clone --depth 1 https://github.com/LottieFiles/generative-icons.git /tmp/gen-icons
-          cp -r /tmp/gen-icons/. assets/animations/_sources/generative-icons/
-          rm -rf assets/animations/_sources/generative-icons/.git
+          git clone --depth 1 https://github.com/iconoir-icons/iconoir.git /tmp/iconoir
+          mkdir -p assets/icons/_sources/iconoir
+          rsync -a --exclude='.git' --ignore-existing /tmp/iconoir/ assets/icons/_sources/iconoir/
 
-      - name: Record sources and build catalog
+      - name: Ingest React Kawaii illustrations
+        continue-on-error: true
         run: |
-          cat <<'MD' > SOURCES.md
-          # Sources
-          - dqev/shaape (verify license in subfolder)
-          - anup-a/svg.shapes (verify license in subfolder)
-          - lucide-icons/lucide (ISC - verify upstream)
-          - elizabetdev/react-kawaii (MIT - verify upstream)
-          - LottieFiles/generative-icons (MIT - verify upstream)
-          - Reference lists: notlmn/awesome-icons, awesomelistsio/awesome-icons, MrPeker/awesome-illustrations
-          - Excluded from clone: Vecteezy, SVG Repo
-          MD
-          node -e '
-            const fs = require("fs"), path = require("path");
-            const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, {withFileTypes:true}).flatMap(e => {
-              const p = path.join(d, e.name);
-              return e.isDirectory() ? walk(p) : [p];
-            }) : [];
-            const shapes = walk("assets/shapes").filter(f => f.endsWith(".svg"));
-            const icons = walk("assets/icons").filter(f => f.endsWith(".svg"));
-            const illustrations = walk("assets/illustrations").filter(f => /\.(svg|tsx?)$/.test(f));
-            const animations = walk("assets/animations").filter(f => /\.(json|svg|tsx?)$/.test(f));
-            const catalog = {
-              generatedAt: new Date().toISOString(),
-              counts: {
-                shapes: shapes.length,
-                icons: icons.length,
-                illustrations: illustrations.length,
-                animations: animations.length
-              },
-              files: [...shapes, ...icons, ...illustrations, ...animations].slice(0, 10000)
-            };
-            fs.writeFileSync("catalog.json", JSON.stringify(catalog, null, 2));
-          '
+          git clone --depth 1 https://github.com/elizabetdev/react-kawaii.git /tmp/react-kawaii
+          mkdir -p assets/illustrations/_sources/react-kawaii
+          rsync -a --exclude='.git' --ignore-existing /tmp/react-kawaii/ assets/illustrations/_sources/react-kawaii/
 
-      - name: Commit ingested assets
+      - name: Ingest LottieFiles generative icons
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/LottieFiles/generative-icons.git /tmp/generative-icons
+          mkdir -p assets/animations/_sources/generative-icons
+          rsync -a --exclude='.git' --ignore-existing /tmp/generative-icons/ assets/animations/_sources/generative-icons/
+
+      - name: Ingest Meteocons
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/basmilius/meteocons.git /tmp/meteocons
+          mkdir -p assets/animations/_sources/meteocons
+          rsync -a --exclude='.git' --ignore-existing /tmp/meteocons/ assets/animations/_sources/meteocons/
+
+      - name: Rebuild complete catalog
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const walk = (dir) => fs.existsSync(dir)
+            ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+                const full = path.join(dir, entry.name);
+                return entry.isDirectory() ? walk(full) : [full.split(path.sep).join("/")];
+              })
+            : [];
+          const collect = (dir, test) => walk(dir).filter((file) => test.test(file));
+          const groups = {
+            shapes: collect("assets/shapes", /\.svg$/i),
+            icons: collect("assets/icons", /\.svg$/i),
+            illustrations: collect("assets/illustrations", /\.(svg|tsx?|png|jpe?g|webp)$/i),
+            animations: collect("assets/animations", /\.(json|lottie|svg|tsx?|webp)$/i)
+          };
+          for (const key of Object.keys(groups)) groups[key] = [...new Set(groups[key])].sort();
+          const files = Object.values(groups).flat().sort();
+          const catalog = {
+            generatedAt: new Date().toISOString(),
+            counts: Object.fromEntries(Object.entries(groups).map(([key, values]) => [key, values.length])),
+            files
+          };
+          fs.writeFileSync("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
+          console.log(JSON.stringify({ counts: catalog.counts, totalFiles: files.length }, null, 2));
+          NODE
+
+      - name: Commit ingested assets and catalog
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --staged --quiet || git commit -m "chore: expand icons, illustrations, and catalog"
+          git add assets catalog.json
+          git diff --cached --quiet || git commit -m "chore: ingest motion assets and rebuild catalog"
           git push
