@@ -52,6 +52,20 @@ for(let attempt=0;attempt<5000;attempt++){const candidate=shuffle(transitions,se
 if(!transitionOrder)throw new Error("Could not find a unique transition order.");
 const iconPool=catalog.files.filter(x=>x.startsWith("assets/icons/")&&x.toLowerCase().endsWith(".svg")&&!previous.assets.has(x)).sort();
 const shapePool=catalog.files.filter(x=>x.startsWith("assets/shapes/")&&x.toLowerCase().endsWith(".svg")&&!previous.assets.has(x)).sort();
+const iconKeywordGroups={
+  "عنوان":["text","type","heading","font","message","quote"],"مبهم":["question","help","eye","search"],
+  "سكون":["pause","clock","timer","stop"],"إيقاع":["activity","wave","audio","music","pulse"],
+  "تكدّس":["layers","stack","layout","grid","filter"],"فضول":["eye","search","question","sparkles"],
+  "قيمة":["star","award","target","check","gift"],"بقاء":["play","eye","clock","timer","heart"],
+  "تمرير":["cursor","mouse","arrow","swipe"],"تركيز":["target","focus","eye","crosshair"],
+  "انتقال":["arrow","route","transfer","move"],"سرعة":["bolt","flash","timer","speed"]
+};
+function relevantIconPool(pool,scene){
+ const text=[scene.title,scene.narration,scene.callToAction,...(scene.points||[]).map(p=>p.label)].filter(Boolean).join(" ").toLowerCase(),terms=new Set();
+ for(const [ar,keys] of Object.entries(iconKeywordGroups))if(text.includes(ar))for(const k of keys)terms.add(k);
+ const scored=pool.map(file=>{const hay=file.toLowerCase().split("/").slice(-3).join(" ");let score=0;for(const term of terms)if(hay.includes(term))score++;return {file,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.file.localeCompare(b.file));
+ return scored.length?scored.map(x=>x.file):pool.filter(file=>/(eye|target|clock|timer|play|layers|layout|text|bolt|sparkles|focus|arrow)/i.test(file));
+}
 const used=new Set(),scenePlans={};
 function choose(pool,s){const candidates=pool.filter(x=>!previous.assets.has(x)&&!used.has(x));if(!candidates.length)throw new Error("Asset pool exhausted");const idx=Math.floor(rng(s)()*candidates.length);const v=candidates[idx];used.add(v);return v;}
 function motionPair(s){const r=rng(s);return {enter:{type:entrances[Math.floor(r()*entrances.length)],durationMs:460+Math.floor(r()*360),delayMs:Math.floor(r()*180),easing:easings[Math.floor(r()*easings.length)],distance:48+Math.floor(r()*100),from:.34+r()*.42},exit:{type:exits[Math.floor(r()*exits.length)],durationMs:320+Math.floor(r()*180),easing:easings[Math.floor(r()*easings.length)],distance:40+Math.floor(r()*90),from:.45+r()*.3}};}
@@ -59,7 +73,8 @@ let lastRoleSignatures={};
 for(let i=0;i<count;i++){
  const scene=sceneModules[i],s=hash(project+"|"+seed+"|"+scene.id+"|"+i);
  const iconCount=Math.max(1,(scene.points||[]).length);
- const assetIcons=Array.from({length:iconCount},(_,j)=>choose(iconPool,s+11+j*97));
+ const contextualIcons=relevantIconPool(iconPool,scene);
+ const assetIcons=Array.from({length:iconCount},(_,j)=>choose(contextualIcons.length?contextualIcons:iconPool,s+11+j*97));
  const assetShape=choose(shapePool,s+29);
  const elementMotion={};
  for(const role of roles){
@@ -74,6 +89,6 @@ for(let i=0;i<count;i++){
  scenePlans[scene.id]={layout:layoutOrder[i],background:paletteOrder[i],transition:transitionOrder[i],assets:[...assetIcons.map(path=>({type:"icon",path})),{type:"shape",path:assetShape}],elementMotion};
 }
 const identity={layouts:layoutOrder,paletteIds:paletteOrder,assets:[...used],transitionOrder,layoutSet,assetSeed:seed};
-const output={schema:"motion-project-plan/v1",project,seed,identity,scenePlans};
+const output={schema:"motion-project-plan/v1",project,seed,identity,scenePlans,iconSelection:{strategy:"catalog-path-keyword-filter",keywordGroups:Object.keys(iconKeywordGroups),fallback:"semantic-general-icons"}};
 fs.writeFileSync(path.join(dir,"project-manifest.json"),JSON.stringify(output,null,2)+"\n");
 console.log(JSON.stringify({project,seed,identity,scenes:Object.keys(scenePlans)},null,2));

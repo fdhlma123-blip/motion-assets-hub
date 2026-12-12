@@ -21,8 +21,8 @@ export function getLayoutGeometry(layout,width,height,count=0){
   const gap=.025,cw=Math.min(.78/n,.40),total=n*cw+(n-1)*gap,start=.5-total/2;for(let i=0;i<n;i++)cards.push(rect(start+i*(cw+gap),.36,cw,.37));
   focus={x:width*.5,y:height*.53,size:Math.min(width*.14,height*.21)};
  }else if(layout==="minimal-center"){
-  title={x:width*.5,y:height*.34,maxWidth:safeW*.88,align:"center",maxLines:3};subtitle={x:width*.5,y:height*.83,maxWidth:safeW*.82,align:"center",maxLines:2};
-  const cw=Math.min(.28,.76/n),gap=Math.min(.035,.10/n),total=n*cw+(n-1)*gap,start=.5-total/2;for(let i=0;i<n;i++)cards.push(rect(start+i*(cw+gap),.70,cw,.10));
+  title={x:width*.5,y:height*.34,maxWidth:safeW*.88,align:"center",maxLines:3};subtitle={x:width*.5,y:height*.89,maxWidth:safeW*.82,align:"center",maxLines:2};
+  const cw=Math.min(.28,.76/n),gap=Math.min(.035,.10/n),total=n*cw+(n-1)*gap,start=.5-total/2;for(let i=0;i<n;i++)cards.push(rect(start+i*(cw+gap),.64,cw,.10));
   focus={x:width*.5,y:height*.56,size:Math.min(width*.12,height*.19)};
  }else throw new Error("Unsupported layout: "+layout);
  for(const r of cards)if(r.x<sx||r.y<sy||r.x+r.w>width-sx||r.y+r.h>height-sy)throw new Error("Layout violates safe margins: "+layout);

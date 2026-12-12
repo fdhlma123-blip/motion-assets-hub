@@ -120,6 +120,12 @@ for (let si = 0; si < sceneData.length; si++) {
   const visualAssetCount = sceneAssets.filter(a => a.src && /\.(svg|png|jpe?g|webp)$/i.test(a.path)).length;
   const rolePlan=entry.plan.elementMotion||{};
   const layoutGeometry=getLayoutGeometry(entry.plan.layout,width,height,(entry.scene.points||[]).length);
+  // Keep a deliberate vertical buffer between compact card rows and subtitle captions.
+  if(entry.scene.id==="opening-three-seconds"||entry.scene.id==="every-second-counts"||entry.plan.layout==="minimal-center"){
+    const cardBottom=Math.max(0,...layoutGeometry.cards.map(r=>r.y+r.h));
+    const safeBottom=height*.925,subtitleTop=layoutGeometry.subtitle.y-height*.035;
+    if(subtitleTop<cardBottom+height*.045)layoutGeometry.subtitle.y=Math.min(safeBottom,cardBottom+height*.085);
+  }
   const sampleLocals=[...new Set([Math.round((duration-1)*.12),Math.round((duration-1)*.5),Math.round((duration-1)*.88)])];
   for(let local=0;local<duration;local++,frame++){
     const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
@@ -220,7 +226,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.translate(anchorX+(motionState.x||0),y+(motionState.y||0));
         ctx.rotate(motionState.rotation||0);
         ctx.scale(motionState.scale??1,motionState.scale??1);
-        if(motionState.blur>0)ctx.filter="blur("+motionState.blur+"px)";
+        if(motionState.blur>0)ctx.filter="blur("+Math.min(1.25,motionState.blur)+"px)";
         ctx.translate(-anchorX,-y);
         ctx.direction = rtl ? "rtl" : "ltr";
         ctx.textAlign = align;
@@ -243,7 +249,7 @@ for (let si = 0; si < sceneData.length; si++) {
       const bgMotion=elementStates.background||{};
       ctx.save();ctx.globalAlpha*=bgMotion.opacity??1;
       ctx.translate(width/2+(bgMotion.x||0),height/2+(bgMotion.y||0));ctx.scale(bgMotion.scale??1,bgMotion.scale??1);ctx.rotate(bgMotion.rotation||0);ctx.translate(-width/2,-height/2);
-      if(bgMotion.blur>0)ctx.filter="blur("+bgMotion.blur+"px)";
+      if(bgMotion.blur>0)ctx.filter="blur("+Math.min(1.25,bgMotion.blur)+"px)";
       const gradient = ctx.createLinearGradient(0,0,width,height);
       gradient.addColorStop(0,palette[0] || "#101827");
       gradient.addColorStop(.55,palette[1] || palette[0] || "#172d43");
@@ -296,7 +302,7 @@ for (let si = 0; si < sceneData.length; si++) {
       if(shapeItem){
         const idx=assets.indexOf(shapeItem),img=imageMap[shapeItem.path],st=elementStates.assets[idx]||{},f=layout.focus;
         ctx.save();ctx.globalAlpha*=.28*(st.opacity??1);ctx.translate(f.x+(st.x||0),f.y+(st.y||0));ctx.rotate(st.rotation||0);ctx.scale(st.scale??1,st.scale??1);
-        if(st.blur>0)ctx.filter="blur("+st.blur+"px)";
+        if(st.blur>0)ctx.filter="blur("+Math.min(1.25,st.blur)+"px)";
         const size=f.size*1.5,ratio=Math.min(size/img.width,size/img.height);
         ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);ctx.restore();
       }
@@ -304,15 +310,20 @@ for (let si = 0; si < sceneData.length; si++) {
         const cm=elementStates.cards[i]||{},im=elementStates.icons[i]||{},icon=iconAssets[i]?imageMap[iconAssets[i].path]:null;
         const x=box.x,y=box.y,w=box.w,h=box.h;
         ctx.save();ctx.globalAlpha*=cm.opacity??1;ctx.translate(x+w/2+(cm.x||0),y+h/2+(cm.y||0));ctx.rotate(cm.rotation||0);ctx.scale(cm.scale??1,cm.scale??1);ctx.translate(-(x+w/2),-(y+h/2));
-        if(cm.blur>0)ctx.filter="blur("+cm.blur+"px)";
+        if(cm.blur>0)ctx.filter="blur("+Math.min(1.25,cm.blur)+"px)";
         ctx.shadowColor=lightBackground?"rgba(10,20,30,.13)":"rgba(0,0,0,.30)";ctx.shadowBlur=compact?12:22;ctx.fillStyle=panelFill;ctx.strokeStyle=panelStroke;ctx.lineWidth=2;
-        roundRect(x,y,w,h,Math.min(24,h*.16));ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-        const iconSize=Math.min(compact?h*.43:h*.32,w*.27,height*.15),iconX=x+w/2,iconY=y+h*(compact?.32:.34);
-        if(icon){ctx.save();ctx.globalAlpha*=im.opacity??1;ctx.translate(iconX+(im.x||0),iconY+(im.y||0));ctx.rotate(im.rotation||0);ctx.scale(im.scale??1,im.scale??1);if(im.blur>0)ctx.filter="blur("+im.blur+"px)";ctx.filter=lightBackground?"brightness(.42) contrast(1.1)":"brightness(0) invert(1)";const ir=Math.min(iconSize/icon.width,iconSize/icon.height);ctx.drawImage(icon,-icon.width*ir/2,-icon.height*ir/2,icon.width*ir,icon.height*ir);ctx.restore();}
-        if(point.value||point.number){ctx.save();ctx.globalAlpha*=im.opacity??1;ctx.fillStyle=ink;ctx.font="800 "+Math.round(Math.min(h*.31,w*.22,compact?32:90))+"px sans-serif";ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value||point.number),x+w/2,y+h*.72,w*.86);ctx.restore();}
-        const fs=Math.max(17,Math.min(compact?22:31,w*.075,h*.18));ctx.font="700 "+Math.round(fs)+'px "Noto Sans Arabic","Noto Sans",sans-serif';ctx.fillStyle=ink;ctx.direction=rtl?"rtl":"ltr";ctx.textAlign="center";ctx.textBaseline="middle";
-        const lines=splitLines(String(point.label||""),w*.88,ctx.font).slice(0,2),labelY=y+h*((point.value||point.number)?.78:.72)-(lines.length-1)*fs*.52;
-        lines.forEach((line,j)=>{ctx.lineWidth=2;ctx.strokeStyle=lightBackground?"rgba(255,255,255,.85)":"rgba(0,0,0,.55)";ctx.strokeText(line,x+w/2,labelY+j*fs*1.12,w*.88);ctx.fillText(line,x+w/2,labelY+j*fs*1.12,w*.88);});ctx.restore();
+        roundRect(x,y,w,h,Math.min(24,h*.16));ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.filter="none";
+        const badgeSize=Math.max(38,Math.min(h*.48,w*.14)),badgeX=rtl?x+w-badgeSize-12:x+12,badgeY=y+(h-badgeSize)/2;
+        const iconSize=Math.max(26,Math.min(h*.38,w*.16,height*.12)),iconX=rtl?x+12+iconSize/2:x+w-12-iconSize/2,iconY=y+h/2;
+        const textLeft=rtl?x+iconSize+30:x+badgeSize+28,textRight=rtl?x+w-badgeSize-28:x+w-iconSize-30,textW=Math.max(48,textRight-textLeft),textX=(textLeft+textRight)/2;
+        // Ordinal badge is an isolated column and never shares the Arabic text baseline.
+        const ordinal=String(point.value||point.number||String(i+1).padStart(2,"0"));
+        ctx.save();ctx.fillStyle=lightBackground?"rgba(18,34,48,.10)":"rgba(255,255,255,.12)";ctx.strokeStyle=lightBackground?"rgba(18,34,48,.22)":"rgba(255,255,255,.25)";ctx.lineWidth=1.5;
+        roundRect(badgeX,badgeY,badgeSize,badgeSize,Math.min(13,badgeSize*.24));ctx.fill();ctx.stroke();ctx.fillStyle=ink;ctx.font="800 "+Math.round(badgeSize*.34)+"px sans-serif";ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(ordinal,badgeX+badgeSize/2,badgeY+badgeSize/2,badgeSize-5);ctx.restore();
+        if(icon){ctx.save();ctx.globalAlpha*=im.opacity??1;ctx.translate(iconX+(im.x||0),iconY+(im.y||0));ctx.rotate(im.rotation||0);ctx.scale(im.scale??1,im.scale??1);const ir=Math.min(iconSize/icon.width,iconSize/icon.height);ctx.filter=lightBackground?"brightness(.42) contrast(1.1)":"brightness(0) invert(1)";ctx.drawImage(icon,-icon.width*ir/2,-icon.height*ir/2,icon.width*ir,icon.height*ir);ctx.restore();}
+        const fs=Math.max(17,Math.min(compact?24:32,w*.075,h*.23));ctx.font="700 "+Math.round(fs)+'px "Noto Sans Arabic","Noto Sans",sans-serif';ctx.fillStyle=ink;ctx.direction=rtl?"rtl":"ltr";ctx.textAlign="center";ctx.textBaseline="middle";
+        const lines=splitLines(String(point.label||""),textW,ctx.font).slice(0,2),lineGap=fs*1.14,startY=y+h/2-(lines.length-1)*lineGap/2;
+        lines.forEach((line,j)=>{ctx.lineWidth=2;ctx.strokeStyle=lightBackground?"rgba(255,255,255,.85)":"rgba(0,0,0,.55)";ctx.strokeText(line,textX,startY+j*lineGap,textW);ctx.fillText(line,textX,startY+j*lineGap,textW);});ctx.restore();
       };
       if(layout.layout==="hero-number"){
         const f=layout.focus,hero=points.find(p=>p.value||p.number),icon=iconAssets[0]?imageMap[iconAssets[0].path]:null;
@@ -399,8 +410,9 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
   projectIdentity:projectPlan.identity,
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
-  note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
+  humanQaStatus:"pending-human-qa",
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:null,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
+  note:"Machine checks do not establish visual non-overlap. Human review of contact-sheet.png is required before approval."
 },null,2)+"\n");
 await browser.close();
 
