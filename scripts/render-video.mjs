@@ -344,7 +344,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.restore();
       }
       ctx.restore();
-    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates});
+    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates,layoutGeometry});
     const png = await page.screenshot({ type: "png" });
     fs.writeFileSync(path.join(outDir, "frame-" + String(frame).padStart(6,"0") + ".png"), png);
     if (sampleLocals.includes(local)) contactSamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,file:path.join(outDir,"frame-"+String(frame).padStart(6,"0")+".png")});
