@@ -21,3 +21,9 @@ repository's own LICENSE, NOTICE, and attribution files are retained when presen
 - Existing local files are retained and are not overwritten by ingestion.
 - The catalog is regenerated from files actually present in the repository. Counts are exact per category, and `files` contains the complete sorted path list (not a truncated sample).
 - A missing or unverified license is a review blocker for redistribution, not permission to use the asset without restriction.
+
+ 
+## Generated sound effects
+- Product-story SFX are synthesized at render time by `scripts/generate-sfx.py` using Python's standard-library waveform generation and FFmpeg AAC encoding.
+- No third-party recordings, samples, or bundled audio packs are used; the whoosh, pop, and closing chime are original mathematical syntheses.
+- Output: stereo PCM WAV at 48 kHz plus an AAC preview/master; the final MP4 audio stream is AAC at 48 kHz.
