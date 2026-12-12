@@ -6,7 +6,7 @@ on:
       project:
         description: "Project folder inside videos/"
         required: true
-        default: "intro-demo"
+        default: "hook-3s"
         type: string
       aspect:
         description: "Output aspect ratio"
@@ -45,7 +45,12 @@ jobs:
           INPUT_ASPECT: ${{ inputs.aspect }}
         run: |
           if [[ "$EVENT_NAME" == "push" ]]; then
-            echo 'projects=["intro-demo","launch-promo","product-story"]' >> "$GITHUB_OUTPUT"
+            CHANGED="$(git show --name-only --pretty='' "$GITHUB_SHA")"
+            PROJECTS="$(printf '%s\n' "$CHANGED" | awk -F/ '$1=="videos" && NF>2 {print $2}' | sort -u | jq -R . | jq -s -c .)"
+            if [[ "$PROJECTS" == "[]" ]]; then
+              PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -printf '%h\n' | sed 's#^videos/##' | sort -u | jq -R . | jq -s -c .)"
+            fi
+            echo "projects=$PROJECTS" >> "$GITHUB_OUTPUT"
             echo 'aspect=16:9' >> "$GITHUB_OUTPUT"
             echo 'artifact_aspect=16-9' >> "$GITHUB_OUTPUT"
           else
@@ -158,14 +163,17 @@ jobs:
           NODE
 
       - name: Generate original SFX from manifest timeline
-        if: matrix.project == 'product-story'
         env:
           PROJECT: ${{ matrix.project }}
         run: |
-          python3 scripts/generate-sfx.py --project "$PROJECT"
-          test -s "videos/$PROJECT/sfx.wav"
-          test -s "videos/$PROJECT/sfx.aac"
-          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/sfx.aac"
+          if node -e 'const m=require("./videos/"+process.env.PROJECT+"/manifest.json"); process.exit(m.audio ? 0 : 1)'; then
+            python3 scripts/generate-sfx.py --project "$PROJECT"
+            test -s "videos/$PROJECT/sfx.wav"
+            test -s "videos/$PROJECT/sfx.aac"
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/sfx.aac" | tee /tmp/sfx-audio.json
+            grep -q '"codec_name": "aac"' /tmp/sfx-audio.json
+            grep -q '"sample_rate": "48000"' /tmp/sfx-audio.json
+          fi
 
       - name: Render MP4 and visual QA
         env:
@@ -178,7 +186,16 @@ jobs:
           test -s "videos/$PROJECT/visual-qa.json"
           node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.adjacentShotVariety) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
-          if [[ "$PROJECT" == "product-story" ]]; then ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/out.mp4" | tee /tmp/audio-stream.json; grep -q \"aac\" /tmp/audio-stream.json; grep -q \"48000\" /tmp/audio-stream.json; fi
+          if node -e 'const m=require("./videos/"+process.env.PROJECT+"/manifest.json"); process.exit(m.audio ? 0 : 1)'; then
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/out.mp4" | tee /tmp/audio-stream.json
+            grep -q '"codec_name": "aac"' /tmp/audio-stream.json
+            grep -q '"sample_rate": "48000"' /tmp/audio-stream.json
+          fi
+          if [[ "$PROJECT" == "hook-3s" ]]; then
+            test "$(node -p 'require("./videos/hook-3s/visual-qa.json").frames')" -eq 450
+            duration="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "videos/$PROJECT/out.mp4")"
+            python3 -c 'import sys; d=float(sys.argv[1]); assert 14.95 <= d <= 15.10, f"Expected ~15s, got {d}" "$duration"
+          fi
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4

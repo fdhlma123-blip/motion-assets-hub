@@ -115,7 +115,21 @@ for (let si = 0; si < sceneData.length; si++) {
   for(let local=0;local<duration;local++,frame++){
     const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
     const state=(role,index=0)=>{
-      const base=getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings,motionPresets:textMotions});
+      const basePlan=rolePlan[role]||{};
+      const selectVariant=(plan,i)=>{
+        if(!plan)return plan;
+        const variants=Array.isArray(plan.variants)?plan.variants:null;
+        if(!variants?.length)return plan;
+        const chosen=variants[i%variants.length]||{};
+        const clean={...plan};delete clean.variants;
+        return {...clean,...chosen};
+      };
+      const config={
+        ...basePlan,
+        enter:selectVariant(basePlan.enter,index),
+        exit:selectVariant(basePlan.exit,index)
+      };
+      const base=getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config,easings,motionPresets:textMotions});
       const amplitude={background:13,title:3,subtitle:2,cards:5,icons:7,shapes:9}[role]||3;
       const phase=elapsedMs/1000*(role==="background"?.72:1.35)+index*.83;
       return {...base,x:(base.x||0)+Math.sin(phase)*amplitude,y:(base.y||0)+Math.cos(phase*.91)*amplitude*.58,rotation:(base.rotation||0)+Math.sin(phase*.7)*.009};
@@ -149,7 +163,7 @@ for (let si = 0; si < sceneData.length; si++) {
       const bgLum = palette.reduce((sum,c)=>sum+luminance(c),0)/palette.length;
       const lightBackground = bgLum > .48;
       const ink = lightBackground ? "#17212b" : "#f7fbff";
-      const mutedInk = lightBackground ? "rgba(23,33,43,.78)" : "rgba(247,251,255,.82)";
+      const mutedInk = lightBackground ? "#263746" : "#F5F8FF";
       const panelFill = lightBackground ? "rgba(255,255,255,.68)" : "rgba(4,12,24,.46)";
       const panelStroke = lightBackground ? "rgba(20,32,44,.22)" : "rgba(255,255,255,.28)";
       const iconPlate = lightBackground ? "rgba(15,27,40,.08)" : "rgba(255,255,255,.13)";

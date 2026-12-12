@@ -1,0 +1,113 @@
+{
+  "project": "hook-3s",
+  "title": "لماذا تفشل أغلب الفيديوهات القصيرة في أول 3 ثوانٍ؟",
+  "description": "فيديو توعوي سريع يشرح أسباب فقدان الانتباه في البداية ويقارن بين الازدحام البصري والتركيز الواضح.",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationMs": 15000
+  },
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-opening.js",
+    "scenes/02-reasons.js",
+    "scenes/03-practical-fix.js",
+    "scenes/04-outro.js"
+  ],
+  "validation": {
+    "catalogBackedAssets": true,
+    "avoidAdjacentMotionRepeat": true,
+    "avoidAdjacentTransitionRepeat": true,
+    "avoidAdjacentBackgroundRepeat": true,
+    "safeMargins": true,
+    "noOverlap": true
+  },
+  "motionModel": {
+    "schema": "independent-element-motion-v1",
+    "roles": [
+      "title",
+      "subtitle",
+      "cards",
+      "icons",
+      "shapes",
+      "background"
+    ],
+    "entranceAndExitIndependent": true,
+    "perElementVariants": true,
+    "avoidAdjacentRoleCombinationRepeat": true
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.42,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac"
+    },
+    "events": [
+      {
+        "id": "opening-swipe-whoosh",
+        "type": "whoosh",
+        "atMs": 2600,
+        "gain": 0.3
+      },
+      {
+        "id": "reasons-transition",
+        "type": "whoosh",
+        "atMs": 2920,
+        "gain": 0.34
+      },
+      {
+        "id": "reason-ambiguous-title",
+        "type": "pop",
+        "atMs": 3320,
+        "gain": 0.22
+      },
+      {
+        "id": "reason-stillness",
+        "type": "pop",
+        "atMs": 3770,
+        "gain": 0.22
+      },
+      {
+        "id": "reason-clutter",
+        "type": "pop",
+        "atMs": 4220,
+        "gain": 0.22
+      },
+      {
+        "id": "solution-transition",
+        "type": "whoosh",
+        "atMs": 7420,
+        "gain": 0.34
+      },
+      {
+        "id": "solution-crowded",
+        "type": "pop",
+        "atMs": 7900,
+        "gain": 0.2
+      },
+      {
+        "id": "solution-focus",
+        "type": "pop",
+        "atMs": 8420,
+        "gain": 0.24
+      },
+      {
+        "id": "outro-transition",
+        "type": "whoosh",
+        "atMs": 11920,
+        "gain": 0.32
+      },
+      {
+        "id": "quiet-outro-chime",
+        "type": "chime",
+        "atMs": 13800,
+        "gain": 0.16
+      }
+    ],
+    "note": "Original SFX are synthesized from waveforms at render time; no third-party or copyrighted recordings are bundled."
+  }
+}
