@@ -321,7 +321,7 @@ for (let si = 0; si < sceneData.length; si++) {
           ctx.font = "700 " + Math.round(Math.min(30,cardW*.095)) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
           ctx.textAlign = "center";ctx.textBaseline="middle";ctx.direction=rtl?"rtl":"ltr";
           const labelLines = splitLines(point.label || "",cardW-28,ctx.font).slice(0,2);
-          const labelY = y+cardH*(point.value?.84:.76)-(labelLines.length-1)*16;
+          const labelY = y+cardH*(point.value ? .84 : .76)-(labelLines.length-1)*16;
           labelLines.forEach((line,j)=>ctx.fillText(line,x+cardW/2,labelY+j*32,cardW-28));
           ctx.restore();
         });
