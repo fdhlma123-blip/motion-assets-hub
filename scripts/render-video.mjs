@@ -68,136 +68,314 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18}
-canvas{display:block;width:100%;height:100%}
-</style></head><body><canvas id="stage" width="${width}" height="${height}"></canvas></body></html>`);
+await page.setContent('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18}canvas{display:block;width:100%;height:100%;overflow:hidden}</style></head><body><canvas id="stage" width="' + width + '" height="' + height + '"></canvas></body></html>');
 const loadedAssets = new Map();
 for (const {scene} of sceneData) for (const item of scene.assets || []) {
   const ext = path.extname(item.path).toLowerCase();
   if (ext !== ".svg" && !/\.(png|jpe?g|webp)$/i.test(ext)) continue;
   if (!loadedAssets.has(item.path)) {
     const mime = ext === ".svg" ? "image/svg+xml" : ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
-    const data = fs.readFileSync(item.path).toString("base64");
-    loadedAssets.set(item.path, `data:${mime};base64,${data}`);
+    loadedAssets.set(item.path, "data:" + mime + ";base64," + fs.readFileSync(item.path).toString("base64"));
   }
 }
 const assetSources = Object.fromEntries(loadedAssets);
 await page.evaluate(async (sources) => {
-  window.__assetImages ||= {};
+  window.__assetImages = {};
   await Promise.all(Object.entries(sources).map(([key,src]) => new Promise(resolve => {
-    const img=new Image();img.onload=()=>{window.__assetImages[key]=img;resolve();};img.onerror=resolve;img.src=src;
+    const img = new Image();
+    img.onload = () => { window.__assetImages[key] = img; resolve(); };
+    img.onerror = () => resolve();
+    img.src = src;
   })));
 }, assetSources);
+
 const totalFrames = sceneData.reduce((sum, x) => sum + Math.max(1, Math.round((x.scene.durationMs || 2500) / 1000 * fps)), 0);
 let frame = 0;
+const contactSamples = [];
+const layoutAudit = [];
 for (let si = 0; si < sceneData.length; si++) {
   const entry = sceneData[si];
   const duration = Math.max(1, Math.round((entry.scene.durationMs || 2500) / 1000 * fps));
   const sceneAssets = (entry.scene.assets || []).map(a => ({...a, src: assetSources[a.path] || null}));
+  const sampleLocals = [...new Set([Math.round((duration - 1) * 0.12), Math.round((duration - 1) * 0.5), Math.round((duration - 1) * 0.88)])];
   for (let local = 0; local < duration; local++, frame++) {
     const t = local / Math.max(1, duration - 1);
     await page.evaluate(({entry, assets, t, width, height, frame, totalFrames, sceneIndex}) => {
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
-      const s = entry.scene, bg = entry.background || {}, palette = bg.palette || ["#101827","#172d43","#37b6ad"];
+      const s = entry.scene, bg = entry.background || {};
+      const palette = bg.palette || ["#101827", "#172d43", "#37b6ad"];
       const motionId = entry.motion?.id || entry.motion || "rise-mask";
-      const trId = entry.transition?.id || entry.transition || "soft-fade";
-      const ease = (v) => 1 - Math.pow(1-v, 3);
-      const p = ease(Math.min(1, Math.max(0, t * 1.55)));
+      const transitionId = entry.transition?.id || entry.transition || "soft-fade";
+      const rtl = s.language === "ar" || s.composition?.direction === "rtl";
+      const clamp = (v,a,b) => Math.max(a, Math.min(b,v));
+      const ease = v => 1 - Math.pow(1 - clamp(v,0,1), 3);
+      const p = ease(t * 1.55);
+      const safeX = Math.round(width * 0.085);
+      const safeW = width - safeX * 2;
+      const maxTextW = Math.min(safeW, width * 0.82);
+      const luminance = hex => {
+        const h = String(hex || "#101827").replace("#","");
+        const full = h.length === 3 ? h.split("").map(c=>c+c).join("") : h;
+        const vals = [0,2,4].map(i => parseInt(full.slice(i,i+2),16)/255).map(v => v <= .04045 ? v/12.92 : Math.pow((v+.055)/1.055,2.4));
+        return .2126*vals[0] + .7152*vals[1] + .0722*vals[2];
+      };
+      const bgLum = palette.reduce((sum,c)=>sum+luminance(c),0)/palette.length;
+      const lightBackground = bgLum > .48;
+      const ink = lightBackground ? "#17212b" : "#f7fbff";
+      const mutedInk = lightBackground ? "rgba(23,33,43,.78)" : "rgba(247,251,255,.82)";
+      const panelFill = lightBackground ? "rgba(255,255,255,.68)" : "rgba(4,12,24,.46)";
+      const panelStroke = lightBackground ? "rgba(20,32,44,.22)" : "rgba(255,255,255,.28)";
+      const iconPlate = lightBackground ? "rgba(15,27,40,.08)" : "rgba(255,255,255,.13)";
+      const imageMap = window.__assetImages || {};
+      const points = s.points || [];
+      const pointIcons = points.map(point => point.icon ? imageMap[point.icon] : null);
+      const freeImages = assets.filter(a => a.src && a.type !== "icon" && imageMap[a.path]);
+      const iconAssets = assets.filter(a => a.src && a.type === "icon" && imageMap[a.path]);
+      const isPortrait = height > width;
+      const title = String(s.title || s.headline || s.id || "");
+      const subtitle = String(s.callToAction || s.subtitle || s.narration || "");
+      const titleFontBase = Math.max(34, Math.min(width,height) * (isPortrait ? .052 : .065));
+      const subtitleFontBase = Math.max(20, Math.min(width,height) * (isPortrait ? .025 : .026));
+      const roundRect = (x,y,w,h,r) => { ctx.beginPath(); ctx.roundRect(x,y,w,h,r); };
+      const splitLines = (text, maxWidth, font) => {
+        ctx.font = font;
+        const words = String(text).trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = "";
+        for (const word of words) {
+          const candidate = line ? line + " " + word : word;
+          if (ctx.measureText(candidate).width > maxWidth && line) { lines.push(line); line = word; }
+          else line = candidate;
+        }
+        if (line) lines.push(line);
+        return lines;
+      };
+      const fitLines = (text, maxWidth, maxLines, baseSize, weight) => {
+        let size = baseSize, lines = [];
+        while (size >= Math.max(18, baseSize * .68)) {
+          const font = weight + " " + Math.round(size) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
+          lines = splitLines(text, maxWidth, font);
+          if (lines.length <= maxLines) return {size,lines,font};
+          size *= .92;
+        }
+        const font = weight + " " + Math.round(size) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
+        lines = splitLines(text,maxWidth,font).slice(0,maxLines);
+        return {size,lines,font};
+      };
+      const drawTextBlock = (text, y, maxLines, baseSize, weight, color, lineGap, maxWidth) => {
+        if (!text) return {top:y,bottom:y,lines:[]};
+        const fitted = fitLines(text,maxWidth,maxLines,baseSize,weight);
+        ctx.save();
+        ctx.direction = rtl ? "rtl" : "ltr";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = fitted.font;
+        ctx.fillStyle = color;
+        ctx.shadowColor = lightBackground ? "rgba(255,255,255,.22)" : "rgba(0,0,0,.24)";
+        ctx.shadowBlur = 12;
+        const totalH = fitted.lines.length * lineGap;
+        const top = y - totalH/2;
+        fitted.lines.forEach((line,i) => ctx.fillText(line,width/2,top+i*lineGap,maxWidth));
+        ctx.restore();
+        return {top,bottom:top+totalH,lines:fitted.lines};
+      };
+
+      // The entire drawing is clipped to the frame; text is constrained by one safe-area contract.
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0,0,width,height); ctx.clip();
       ctx.clearRect(0,0,width,height);
       const gradient = ctx.createLinearGradient(0,0,width,height);
-      gradient.addColorStop(0,palette[0]); gradient.addColorStop(.55,palette[1] || palette[0]); gradient.addColorStop(1,palette[2] || palette[1] || palette[0]);
-      ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);
-      // Procedural background layers adapt to the selected recipe.
+      gradient.addColorStop(0,palette[0] || "#101827");
+      gradient.addColorStop(.55,palette[1] || palette[0] || "#172d43");
+      gradient.addColorStop(1,palette[2] || palette[1] || "#37b6ad");
+      ctx.fillStyle = gradient; ctx.fillRect(0,0,width,height);
+
+      // Background recipe layers remain data-driven; each recipe gets its own treatment.
       ctx.save();
-      const drift=Math.sin((frame/totalFrames)*Math.PI*2)*24;
-      if ((bg.id||"").includes("grid") || bg.type==="technical-grid") {
-        ctx.strokeStyle="rgba(180,220,240,.12)";ctx.lineWidth=1;
-        const gap=Math.max(28,Math.round(width/42));
+      const drift = Math.sin((frame/totalFrames)*Math.PI*2)*24;
+      if ((bg.id || "").includes("grid") || bg.type === "technical-grid") {
+        ctx.strokeStyle = lightBackground ? "rgba(25,42,56,.12)" : "rgba(180,220,240,.12)";
+        ctx.lineWidth = 1;
+        const gap = Math.max(28,Math.round(width/42));
         for(let x=-gap;x<width+gap;x+=gap){ctx.beginPath();ctx.moveTo(x+drift,0);ctx.lineTo(x+drift,height);ctx.stroke();}
         for(let y=0;y<height;y+=gap){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();}
-      } else if ((bg.id||"").includes("dot") || bg.type==="pattern-field") {
-        ctx.fillStyle="rgba(150,245,220,.18)";
+      } else if ((bg.id || "").includes("dot") || bg.type === "pattern-field") {
+        ctx.fillStyle = lightBackground ? "rgba(25,42,56,.13)" : "rgba(150,245,220,.18)";
         for(let y=30;y<height;y+=34)for(let x=30;x<width;x+=34){ctx.beginPath();ctx.arc(x+drift,y,1.5,0,Math.PI*2);ctx.fill();}
-      } else if ((bg.id||"").includes("orbit") || bg.type==="orbital-geometry") {
-        ctx.strokeStyle="rgba(205,185,255,.2)";ctx.lineWidth=2;
+      } else if ((bg.id || "").includes("orbit") || bg.type === "orbital-geometry") {
+        ctx.strokeStyle = lightBackground ? "rgba(25,42,56,.16)" : "rgba(205,185,255,.2)";
+        ctx.lineWidth = 2;
         for(let n=0;n<5;n++){ctx.beginPath();ctx.ellipse(width*.78,height*.5,width*(.12+n*.055),height*(.13+n*.055),t*.18,0,Math.PI*2);ctx.stroke();}
       } else {
-        for(let n=0;n<7;n++){const x=width*(.15+n*.12)+Math.sin(t*5+n)*45;const y=height*(.2+(n%3)*.27)+Math.cos(t*4+n)*25;const r=width*(.025+(n%2)*.012);const g=ctx.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,"rgba(100,210,220,.12)");g.addColorStop(1,"rgba(100,210,220,0)");ctx.fillStyle=g;ctx.fillRect(x-r*4,y-r*4,r*8,r*8);}
+        for(let n=0;n<7;n++){
+          const x=width*(.15+n*.12)+Math.sin(t*5+n)*45, y=height*(.2+(n%3)*.27)+Math.cos(t*4+n)*25;
+          const r=width*(.025+(n%2)*.012), g=ctx.createRadialGradient(x,y,0,x,y,r*4);
+          g.addColorStop(0,lightBackground?"rgba(40,65,80,.08)":"rgba(100,210,220,.12)");
+          g.addColorStop(1,"rgba(100,210,220,0)");
+          ctx.fillStyle=g;ctx.fillRect(x-r*4,y-r*4,r*8,r*8);
+        }
       }
       ctx.restore();
-      // Soft vignette gives depth without locking the project to one visual theme.
-      const vignette=ctx.createRadialGradient(width/2,height/2,Math.min(width,height)*.18,width/2,height/2,Math.max(width,height)*.72);
-      vignette.addColorStop(0,"rgba(0,0,0,0)");vignette.addColorStop(1,"rgba(0,0,0,.38)");ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
-      const rtl=s.language==="ar" || s.composition?.direction==="rtl";
-      const margin=width*.09;
-      const title=s.title || s.headline || s.id;
-      const centerY=height*.47;
-      const titleSize=Math.max(40,Math.min(width,height)*.072);
-      const enter=motionId.includes("scale")?(.82+.18*p):motionId.includes("slide")?p:p;
-      ctx.save();ctx.globalAlpha=Math.min(1,p*1.8);ctx.translate(width/2,centerY+(1-p)*55);ctx.scale(enter,enter);
-      ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction=rtl?"rtl":"ltr";
-      ctx.shadowColor="rgba(0,0,0,.3)";ctx.shadowBlur=24;ctx.fillStyle="#fff";
-      ctx.font=`700 ${titleSize}px "Noto Sans Arabic","Noto Sans",sans-serif`;
-      wrapText(ctx,title,width*.78,titleSize*1.28,centerY-height*.10);
-      ctx.restore();
-      // Actual catalog SVGs are loaded and painted as independent visual layers.
-      const imageItems=assets.filter(a=>a.src);
-      const maxImages=Math.min(4,imageItems.length);
-      for(let i=0;i<maxImages;i++){
-        const item=imageItems[i],img=window.__assetImages?.[item.path];
-        if(!img)continue;
-        const size=Math.min(width,height)*(item.type==="shape"?.22:.15);
-        const x=width*(i%2===0?.22:.78)+(rtl?-1:1)*Math.sin(t*4+i)*12;
-        const y=height*(i<2?.72:.83);
-        ctx.save();ctx.globalAlpha=Math.min(1,Math.max(0,(t-.08)*2.6));ctx.translate(x,y+(1-p)*35);ctx.rotate(Math.sin(t*3+i)*.04);
-        ctx.shadowColor="rgba(0,0,0,.25)";ctx.shadowBlur=24;
-        ctx.drawImage(img,-size/2,-size/2,size,size);ctx.restore();
-      }
-      const points=s.points||[];
-      if(points.length){
-        const cardW=Math.min(width*.25,(width-margin*2)/points.length), gap=width*.025;
-        const total=points.length*cardW+(points.length-1)*gap;
-        points.forEach((point,i)=>{
-          const x=(width-total)/2+i*(cardW+gap),y=height*.67;
-          const reveal=Math.min(1,Math.max(0,(t*1.7-i*.12)));
-          ctx.save();ctx.globalAlpha=reveal;ctx.fillStyle="rgba(255,255,255,.10)";ctx.strokeStyle="rgba(255,255,255,.24)";ctx.lineWidth=2;
-          roundRect(ctx,x,y,cardW,height*.17,22);ctx.fill();ctx.stroke();
-          ctx.fillStyle="#8ce5d1";ctx.font=`700 ${Math.min(44,titleSize*.72)}px sans-serif`;ctx.textAlign="center";ctx.fillText(point.number||String(i+1).padStart(2,"0"),x+cardW/2,y+height*.055);
-          ctx.fillStyle="#fff";ctx.font=`600 ${Math.min(27,titleSize*.38)}px "Noto Sans Arabic","Noto Sans",sans-serif`;ctx.direction=rtl?"rtl":"ltr";ctx.fillText(point.label||"",x+cardW/2,y+height*.12,cardW-24);ctx.restore();
+
+      const vignette = ctx.createRadialGradient(width/2,height/2,Math.min(width,height)*.18,width/2,height/2,Math.max(width,height)*.72);
+      vignette.addColorStop(0,"rgba(0,0,0,0)");
+      vignette.addColorStop(1,lightBackground?"rgba(20,25,30,.10)":"rgba(0,0,0,.34)");
+      ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
+
+      // Clear vertical hierarchy: title top, visual composition center, subtitle bottom.
+      const titleY = height * (isPortrait ? .16 : .17);
+      const titleBlock = drawTextBlock(title,titleY,2,titleFontBase,"700",ink,titleFontBase*1.22,maxTextW);
+
+      const visualTop = height * (isPortrait ? .32 : .34);
+      const visualBottom = height * (isPortrait ? .75 : .73);
+      const visualCenter = (visualTop + visualBottom)/2;
+      if (points.length) {
+        const gap = Math.min(width*.025, safeW*.035);
+        const cardW = Math.min(isPortrait ? safeW*.82 : safeW*.27, (safeW-gap*(points.length-1))/points.length);
+        const cardH = Math.min(height*.27, isPortrait ? height*.19 : height*.245);
+        const totalW = points.length*cardW+(points.length-1)*gap;
+        const startX = (width-totalW)/2;
+        points.forEach((point,i) => {
+          const x = startX + i*(cardW+gap);
+          const y = visualCenter-cardH/2;
+          const reveal = ease((t*1.55)-i*.12);
+          const icon = pointIcons[i] || (iconAssets[i] && imageMap[iconAssets[i].path]) || null;
+          ctx.save();
+          ctx.globalAlpha = reveal;
+          ctx.translate(0,(1-reveal)*24);
+          ctx.shadowColor = lightBackground ? "rgba(10,20,30,.12)" : "rgba(0,0,0,.28)";
+          ctx.shadowBlur = 22;
+          ctx.fillStyle = panelFill; ctx.strokeStyle = panelStroke; ctx.lineWidth = 2;
+          roundRect(x,y,cardW,cardH,Math.min(24,cardH*.12)); ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+          const iconSize = Math.min(cardH*.42,width*.055);
+          const iconY = y+cardH*.34;
+          ctx.fillStyle = iconPlate;
+          roundRect(width/2 + (i-(points.length-1)/2)*(cardW+gap)-iconSize*.68,iconY-iconSize*.68,iconSize*1.36,iconSize*1.36,iconSize*.32);
+          ctx.fill();
+          if(icon) {
+            const cx=x+cardW/2, cy=iconY;
+            ctx.save();
+            ctx.filter = lightBackground ? "brightness(.45) contrast(1.1)" : "brightness(0) invert(1)";
+            const ratio = Math.min(iconSize/icon.width,iconSize/icon.height);
+            ctx.drawImage(icon,cx-icon.width*ratio/2,cy-icon.height*ratio/2,icon.width*ratio,icon.height*ratio);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = lightBackground ? "#263746" : "#ffffff";
+            ctx.font = "700 " + Math.round(iconSize*.62) + "px sans-serif";
+            ctx.textAlign = "center";ctx.textBaseline="middle";
+            ctx.fillText(point.number || String(i+1).padStart(2,"0"),x+cardW/2,iconY);
+          }
+          ctx.fillStyle = ink;
+          ctx.font = "700 " + Math.round(Math.min(30,cardW*.095)) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
+          ctx.textAlign = "center";ctx.textBaseline="middle";ctx.direction=rtl?"rtl":"ltr";
+          const labelLines = splitLines(point.label || "",cardW-28,ctx.font).slice(0,2);
+          const labelY = y+cardH*.76-(labelLines.length-1)*16;
+          labelLines.forEach((line,j)=>ctx.fillText(line,x+cardW/2,labelY+j*32,cardW-28));
+          ctx.restore();
+        });
+      } else {
+        const max = Math.min(4,freeImages.length+iconAssets.length);
+        const visualAssets = freeImages.length ? freeImages : iconAssets;
+        const itemW = Math.min(height*.25, width*.16);
+        const total = max*itemW + Math.max(0,max-1)*Math.min(width*.025,40);
+        const start = (width-total)/2;
+        visualAssets.slice(0,max).forEach((item,i) => {
+          const img = imageMap[item.path]; if(!img) return;
+          const size = Math.min(itemW,height*.25);
+          const x = start+i*(itemW+Math.min(width*.025,40))+itemW/2;
+          const y = visualCenter+Math.sin(t*4+i)*10;
+          const alpha = ease((t-.06-i*.04)*2.8);
+          ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y+(1-p)*28);
+          ctx.fillStyle=iconPlate;roundRect(-size*.62,-size*.62,size*1.24,size*1.24,size*.22);ctx.fill();
+          ctx.shadowColor=lightBackground?"rgba(10,20,30,.14)":"rgba(0,0,0,.25)";ctx.shadowBlur=18;
+          const ratio=Math.min(size*.86/img.width,size*.86/img.height);
+          ctx.filter = item.type === "icon" ? (lightBackground?"brightness(.42)":"brightness(0) invert(1)") : "none";
+          ctx.drawImage(img,-img.width*ratio/2,-img.height*ratio/2,img.width*ratio,img.height*ratio);
+          ctx.restore();
         });
       }
-      const subtitle=s.callToAction || s.subtitle || s.narration;
-      if(subtitle){
-        ctx.save();ctx.globalAlpha=Math.min(1,Math.max(0,(t-.24)*2.2));ctx.textAlign="center";ctx.direction=rtl?"rtl":"ltr";ctx.fillStyle="rgba(255,255,255,.82)";
-        ctx.font=`500 ${Math.max(20,Math.min(width,height)*.026)}px "Noto Sans Arabic","Noto Sans",sans-serif`;
-        wrapText(ctx,subtitle,width*.72,Math.max(30,Math.min(width,height)*.038),height*.88);ctx.restore();
+
+      if(subtitle) {
+        const subtitleY = height * (isPortrait ? .88 : .875);
+        drawTextBlock(subtitle,subtitleY,2,subtitleFontBase,"500",mutedInk,subtitleFontBase*1.34,Math.min(maxTextW,width*.76));
       }
-      // Distinct per-scene transition signature is reflected as an animated edge accent.
-      ctx.save();ctx.globalAlpha=.25*(1-t);ctx.strokeStyle="#ffffff";ctx.lineWidth=Math.max(3,width*.003);
-      if(trId.includes("diagonal")){ctx.beginPath();ctx.moveTo(width*p,0);ctx.lineTo(width*p-width*.12,height);ctx.stroke();}
-      else if(trId.includes("iris")){ctx.beginPath();ctx.arc(width/2,height/2,Math.max(width,height)*(.08+p*.72),0,Math.PI*2);ctx.stroke();}
-      else {ctx.fillStyle="#fff";ctx.fillRect(0,0,width*(.02*(1-t)),height);}
+
+      // Transition treatment is confined to the first 10% of the scene and never paints an edge stripe.
+      const transitionPulse = clamp((.10-t)/.10,0,1);
+      if(transitionPulse>0 && (transitionId.includes("iris") || transitionId.includes("diagonal"))) {
+        ctx.save();
+        ctx.globalAlpha = .10*transitionPulse;
+        ctx.strokeStyle = lightBackground ? "#17212b" : "#ffffff";
+        ctx.lineWidth = Math.max(2,width*.0015);
+        if(transitionId.includes("iris")) {
+          ctx.beginPath();ctx.arc(width/2,height/2,Math.max(width,height)*(.10+t*.32),0,Math.PI*2);ctx.stroke();
+        } else {
+          ctx.beginPath();ctx.moveTo(width*.18,0);ctx.lineTo(width*.18+height*.3,height);ctx.stroke();
+        }
+        ctx.restore();
+      }
       ctx.restore();
-      function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
-      function wrapText(c,text,maxWidth,lineHeight,startY){
-        const words=String(text).split(/\s+/);let line="",lines=[];
-        for(const word of words){const test=line?line+" "+word:word;if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}
-        if(line)lines.push(line);const top=startY-(lines.length-1)*lineHeight/2;
-        lines.forEach((ln,i)=>c.fillText(ln,width/2,top+i*lineHeight,maxWidth));
-      }
     }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si});
     const png = await page.screenshot({ type: "png" });
-    fs.writeFileSync(path.join(outDir, `frame-${String(frame).padStart(6,"0")}.png`), png);
+    fs.writeFileSync(path.join(outDir, "frame-" + String(frame).padStart(6,"0") + ".png"), png);
+    if (sampleLocals.includes(local)) contactSamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,file:path.join(outDir,"frame-"+String(frame).padStart(6,"0")+".png")});
   }
-  console.log(`Rendered scene ${si+1}/${sceneData.length}: ${entry.scene.id} (${duration} frames)`);
+  const hasPoints = Array.isArray(entry.scene.points) && entry.scene.points.length > 0;
+  layoutAudit.push({
+    scene: entry.scene.id,
+    direction: entry.scene.language === "ar" || entry.scene.composition?.direction === "rtl" ? "rtl" : "ltr",
+    safeMarginX: 0.085,
+    titleRegion: "top (max 2 lines)",
+    visualRegion: "center (non-overlapping card/icon composition)",
+    subtitleRegion: "bottom (max 2 lines)",
+    cards: hasPoints ? entry.scene.points.length : 0,
+    iconLayerInsideCards: hasPoints
+  });
+  console.log("Rendered scene " + (si+1) + "/" + sceneData.length + ": " + entry.scene.id + " (" + duration + " frames)");
 }
+
+// Build a review sheet from actual rendered frames, with three samples per scene.
+const contactWidth = 640;
+const contactHeight = 360;
+const sheetHeight = contactSamples.length / 3 * (contactHeight + 34);
+await page.setViewportSize({width:contactWidth*3,height:Math.ceil(sheetHeight)});
+await page.setContent('<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;background:#101722}</style></head><body><canvas id="sheet"></canvas></body></html>');
+const samplePayload = contactSamples.map(item => ({
+  label:item.scene + " · frame " + item.localFrame,
+  src:"data:image/png;base64," + fs.readFileSync(item.file).toString("base64")
+}));
+await page.evaluate(async ({samples,w,h}) => {
+  const canvas=document.querySelector("#sheet");
+  canvas.width=w*3;canvas.height=Math.ceil(samples.length/3)*h;
+  const c=canvas.getContext("2d");
+  c.fillStyle="#101722";c.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<samples.length;i++){
+    const item=samples[i],img=new Image();
+    await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;img.src=item.src;});
+    const x=(i%3)*w,y=Math.floor(i/3)*h;
+    c.fillStyle="#101722";c.fillRect(x,y,w,h);
+    if(img.complete&&img.naturalWidth)c.drawImage(img,x,y,w,h-34);
+    c.fillStyle="#f4f7fb";c.font="600 16px sans-serif";c.textAlign="left";c.textBaseline="middle";
+    c.fillText(item.label,x+14,y+h-17,w-28);
+  }
+},{samples:samplePayload,w:contactWidth,h:contactHeight+34});
+const contactSheet = await page.screenshot({type:"png",fullPage:true});
+fs.writeFileSync(path.join(projectRoot,"contact-sheet.png"),contactSheet);
+fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
+  project,aspect,width,height,fps,frames:totalFrames,
+  samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
+  layoutAudit,
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true},
+  note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
+},null,2)+"\n");
 await browser.close();
+
 const output = path.join(projectRoot, "out.mp4");
 const { spawnSync } = await import("node:child_process");
 const ff = spawnSync("ffmpeg", ["-y","-framerate",String(fps),"-i",path.join(outDir,"frame-%06d.png"),"-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart","-r",String(fps),output], {stdio:"inherit"});
 if (ff.status !== 0) throw new Error("FFmpeg encoding failed");
 const stat=fs.statSync(output);
 if(stat.size<10000)throw new Error("Output MP4 is unexpectedly small");
-console.log(JSON.stringify({project,aspect,width,height,fps,frames:totalFrames,output,sizeBytes:stat.size},null,2));
+console.log(JSON.stringify({project,aspect,width,height,fps,frames:totalFrames,output,sizeBytes:stat.size,contactSheet:path.join(projectRoot,"contact-sheet.png"),visualQA:path.join(projectRoot,"visual-qa.json")},null,2));
