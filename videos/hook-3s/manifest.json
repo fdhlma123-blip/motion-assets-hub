@@ -23,7 +23,7 @@
     "uniqueProjectIdentity": true,
     "uniqueSceneLayouts": true,
     "safeMargins": true,
-    "noOverlap": true
+    "humanQaStatus": "pending-human-qa"
   },
   "audio": {
     "sampleRate": 48000,

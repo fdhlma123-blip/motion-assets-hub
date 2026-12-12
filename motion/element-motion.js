@@ -49,6 +49,6 @@ export function getElementMotion({elapsedMs=0,totalMs=2500,index=0,config={},eas
     y:Number(a.y||0)+Number(b.y||0),
     scale:Number(a.scale??1)*Number(b.scale??1),
     rotation:Number(a.rotation||0)+Number(b.rotation||0),
-    blur:Math.max(Number(a.blur||0),Number(b.blur||0))
+    blur:Math.min(1.25,Math.max(Number(a.blur||0),Number(b.blur||0)))
   };
 }
