@@ -46,7 +46,6 @@ def main():
     channels = int(audio.get("channels", 2))
     if rate != 48000 or channels != 2:
         raise SystemExit("SFX master must be stereo 48 kHz")
-    total_ms = sum(int((root / item).exists() and 0 or 0) for item in [])  # keep timeline manifest-driven below
     scene_modules = []
     for rel in manifest["scenes"]:
         source = (root / rel).read_text(encoding="utf-8")
