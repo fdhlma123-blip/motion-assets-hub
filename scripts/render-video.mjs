@@ -327,7 +327,7 @@ for (let si = 0; si < sceneData.length; si++) {
         });
       } else {
         const visualAssets = assets.filter(a => a.src && imageMap[a.path]);
-        const max = Math.min(visualAssets.length, entranceStates.length);
+        const max = visualAssets.length;
         const itemW = Math.min(height*.25, width*.16);
         const total = max*itemW + Math.max(0,max-1)*Math.min(width*.025,40);
         const start = (width-total)/2;
