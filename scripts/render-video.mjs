@@ -315,7 +315,7 @@ for (let si = 0; si < sceneData.length; si++) {
             ctx.rotate(iconMotion.rotation||0);ctx.scale(iconMotion.scale??1,iconMotion.scale??1);
             if(iconMotion.blur>0)ctx.filter="blur("+iconMotion.blur+"px)";
             ctx.fillStyle=lightBackground?"#17212b":"#ffffff";ctx.font="800 "+Math.round(Math.min(40,cardW*.13))+"px sans-serif";
-            ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value),0,0,cardW-24);ctx.restore();
+            ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(point.value),0,0,cardW-24);ctx.restore();
           }
           ctx.fillStyle = ink;
           ctx.font = "700 " + Math.round(Math.min(30,cardW*.095)) + 'px "Noto Sans Arabic","Noto Sans",sans-serif';
