@@ -4,7 +4,26 @@ export function getLayoutGeometry(layout,width,height,count=0){
  const sx=width*.075,sy=height*.075,safeW=width-2*sx,n=Math.max(1,count),cards=[];
  const rect=(x,y,w,h)=>({x:x*width,y:y*height,w:w*width,h:h*height});
  let title,subtitle,focus;
- if(layout==="split-rtl"){
+ if(height>width){
+  const cardW=layout==="side-card"?.72:layout==="minimal-center"?.78:.84;
+  const cardH=Math.min(.115,.48/n),gap=Math.min(.025,.12/n),total=n*cardH+(n-1)*gap,startY=.36-total/2;
+  if(layout==="split-rtl"){
+   title={x:width*.5,y:height*.15,maxWidth:safeW*.90,align:"center",maxLines:3};subtitle={x:width*.5,y:height*.90,maxWidth:safeW*.88,align:"center",maxLines:3};
+   for(let i=0;i<n;i++)cards.push(rect(.08,startY+i*(cardH+gap),.84,cardH));focus={x:width*.5,y:height*.22,size:Math.min(width*.28,height*.13)};
+  }else if(layout==="hero-number"){
+   title={x:width*.5,y:height*.13,maxWidth:safeW*.92,align:"center",maxLines:2};subtitle={x:width*.5,y:height*.91,maxWidth:safeW*.88,align:"center",maxLines:2};
+   for(let i=0;i<n;i++)cards.push(rect(.08,startY+i*(cardH+gap),.84,cardH));focus={x:width*.5,y:height*.23,size:Math.min(width*.32,height*.15)};
+  }else if(layout==="side-card"){
+   title={x:width*.5,y:height*.17,maxWidth:safeW*.82,align:"center",maxLines:3};subtitle={x:width*.5,y:height*.90,maxWidth:safeW*.82,align:"center",maxLines:3};
+   for(let i=0;i<n;i++)cards.push(rect((1-cardW)/2,startY+i*(cardH+gap),cardW,cardH));focus={x:width*.5,y:height*.25,size:Math.min(width*.24,height*.12)};
+  }else if(layout==="comparison-strip"){
+   title={x:width*.5,y:height*.14,maxWidth:safeW*.92,align:"center",maxLines:2};subtitle={x:width*.5,y:height*.90,maxWidth:safeW*.90,align:"center",maxLines:2};
+   const h=Math.min(.14,.52/n),g=Math.min(.025,.10/n),sy0=.34-(n*h+(n-1)*g)/2;for(let i=0;i<n;i++)cards.push(rect(.08,sy0+i*(h+g),.84,h));focus={x:width*.5,y:height*.25,size:Math.min(width*.25,height*.12)};
+  }else if(layout==="minimal-center"){
+   title={x:width*.5,y:height*.20,maxWidth:safeW*.88,align:"center",maxLines:3};subtitle={x:width*.5,y:height*.91,maxWidth:safeW*.84,align:"center",maxLines:2};
+   for(let i=0;i<n;i++)cards.push(rect(.11,startY+i*(cardH+gap),.78,cardH));focus={x:width*.5,y:height*.27,size:Math.min(width*.22,height*.11)};
+  }else throw new Error("Unsupported layout: "+layout);
+ }else if(layout==="split-rtl"){
   title={x:width*.90,y:height*.34,maxWidth:width*.38,align:"right",maxLines:3};subtitle={x:width*.90,y:height*.69,maxWidth:width*.38,align:"right",maxLines:3};
   for(let i=0;i<n;i++)cards.push(rect(.08,.27+i*Math.min(.205,.60/n),.36,Math.min(.17,.58/n)));
   focus={x:width*.295,y:height*.52,size:Math.min(width*.16,height*.24)};
