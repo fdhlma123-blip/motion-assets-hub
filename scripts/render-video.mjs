@@ -139,10 +139,12 @@ for (let si = 0; si < sceneData.length; si++) {
         const clean={...plan};delete clean.variants;
         return {...clean,...chosen};
       };
+      const selectedExit=selectVariant(basePlan.exit,index);
       const config={
         ...basePlan,
         enter:selectVariant(basePlan.enter,index),
-        exit:selectVariant(basePlan.exit,index)
+        // Preserve per-card exit styles, but release all cards in one shared 420ms window.
+        exit:role==="cards"?{...selectedExit,durationMs:420,delayMs:0,staggerMs:0}:{...selectedExit}
       };
       const base=getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config,easings,motionPresets:textMotions});
       const amplitude={background:13,title:3,subtitle:2,cards:5,icons:7,shapes:9}[role]||3;
