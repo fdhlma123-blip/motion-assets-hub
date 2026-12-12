@@ -35,6 +35,7 @@ const [backgroundModule, selectorModule, transitionModule, textModule, easingMod
   importModule("motion/easings.js")
 ]);
 const { backgrounds } = backgroundModule;
+const { getGroupEntrance } = await importModule("motion/group-entrance.js");
 const { pickNext } = selectorModule;
 const transitions = transitionModule.transitions;
 const textMotions = textModule.textMotions;
@@ -47,6 +48,16 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   const mod = await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file, "utf8")).toString("base64")}`);
   const scene = mod.default || mod.scene;
   if (!scene?.id) throw new Error(`Invalid scene module: ${file}`);
+  const elementCollections = [
+    ...(scene.points || []),
+    ...(scene.assets || []),
+    ...(scene.composition?.layers || [])
+  ];
+  for (const element of elementCollections) {
+    if (element.motion || element.transition || element.background) {
+      throw new Error(`Element-level treatment is forbidden in ${scene.id}; define motion, transition, and background once at scene level`);
+    }
+  }
   for (const asset of scene.assets || []) {
     if (!catalogSet.has(asset.path) || !fs.existsSync(asset.path)) throw new Error(`Missing/unlisted asset: ${asset.path}`);
   }
@@ -97,10 +108,18 @@ for (let si = 0; si < sceneData.length; si++) {
   const entry = sceneData[si];
   const duration = Math.max(1, Math.round((entry.scene.durationMs || 2500) / 1000 * fps));
   const sceneAssets = (entry.scene.assets || []).map(a => ({...a, src: assetSources[a.path] || null}));
+  const hasPointCards = Array.isArray(entry.scene.points) && entry.scene.points.length > 0;
+  const visualAssetCount = sceneAssets.filter(a => a.src && /\.(svg|png|jpe?g|webp)$/i.test(a.path)).length;
+  const groupCount = hasPointCards ? entry.scene.points.length : visualAssetCount;
+  const groupStaggerMs = Number(entry.motion?.staggerMs ?? entry.scene.composition?.staggerMs ?? 55);
   const sampleLocals = [...new Set([Math.round((duration - 1) * 0.12), Math.round((duration - 1) * 0.5), Math.round((duration - 1) * 0.88)])];
   for (let local = 0; local < duration; local++, frame++) {
     const t = local / Math.max(1, duration - 1);
-    await page.evaluate(({entry, assets, t, width, height, frame, totalFrames, sceneIndex}) => {
+    const elapsedMs = t * (entry.scene.durationMs || 2500);
+    const entranceStates = Array.from({length:groupCount},(_,index)=>getGroupEntrance({
+      elapsedMs,index,count:groupCount,durationMs:420,staggerMs:groupStaggerMs,motion:entry.motion
+    }));
+    await page.evaluate(({entry, assets, t, width, height, frame, totalFrames, sceneIndex, entranceStates}) => {
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
@@ -239,11 +258,14 @@ for (let si = 0; si < sceneData.length; si++) {
         points.forEach((point,i) => {
           const x = startX + i*(cardW+gap);
           const y = visualCenter-cardH/2;
-          const reveal = ease((t*1.55)-i*.12);
+          const entrance = entranceStates[i] || {opacity:1,translateX:0,translateY:0,scale:1,blurPx:0};
           const icon = pointIcons[i] || (iconAssets[i] && imageMap[iconAssets[i].path]) || null;
           ctx.save();
-          ctx.globalAlpha = reveal;
-          ctx.translate(0,(1-reveal)*24);
+          ctx.globalAlpha = entrance.opacity;
+          ctx.translate(x+cardW/2+entrance.translateX,y+cardH/2+entrance.translateY);
+          ctx.scale(entrance.scale,entrance.scale);
+          ctx.translate(-(x+cardW/2),-(y+cardH/2));
+          if(entrance.blurPx>0) ctx.filter = "blur(" + entrance.blurPx + "px)";
           ctx.shadowColor = lightBackground ? "rgba(10,20,30,.12)" : "rgba(0,0,0,.28)";
           ctx.shadowBlur = 22;
           ctx.fillStyle = panelFill; ctx.strokeStyle = panelStroke; ctx.lineWidth = 2;
@@ -276,8 +298,8 @@ for (let si = 0; si < sceneData.length; si++) {
           ctx.restore();
         });
       } else {
-        const max = Math.min(4,freeImages.length+iconAssets.length);
-        const visualAssets = freeImages.length ? freeImages : iconAssets;
+        const visualAssets = assets.filter(a => a.src && imageMap[a.path]);
+        const max = Math.min(visualAssets.length, entranceStates.length);
         const itemW = Math.min(height*.25, width*.16);
         const total = max*itemW + Math.max(0,max-1)*Math.min(width*.025,40);
         const start = (width-total)/2;
@@ -285,9 +307,12 @@ for (let si = 0; si < sceneData.length; si++) {
           const img = imageMap[item.path]; if(!img) return;
           const size = Math.min(itemW,height*.25);
           const x = start+i*(itemW+Math.min(width*.025,40))+itemW/2;
-          const y = visualCenter+Math.sin(t*4+i)*10;
-          const alpha = ease((t-.06-i*.04)*2.8);
-          ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y+(1-p)*28);
+          const y = visualCenter;
+          const entrance = entranceStates[i] || {opacity:1,translateX:0,translateY:0,scale:1,blurPx:0};
+          ctx.save();ctx.globalAlpha=entrance.opacity;
+          ctx.translate(x+entrance.translateX,y+entrance.translateY);
+          ctx.scale(entrance.scale,entrance.scale);
+          if(entrance.blurPx>0) ctx.filter = "blur(" + entrance.blurPx + "px)";
           ctx.fillStyle=iconPlate;roundRect(-size*.62,-size*.62,size*1.24,size*1.24,size*.22);ctx.fill();
           ctx.shadowColor=lightBackground?"rgba(10,20,30,.14)":"rgba(0,0,0,.25)";ctx.shadowBlur=18;
           const ratio=Math.min(size*.86/img.width,size*.86/img.height);
@@ -317,7 +342,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.restore();
       }
       ctx.restore();
-    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si});
+    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,entranceStates});
     const png = await page.screenshot({ type: "png" });
     fs.writeFileSync(path.join(outDir, "frame-" + String(frame).padStart(6,"0") + ".png"), png);
     if (sampleLocals.includes(local)) contactSamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,file:path.join(outDir,"frame-"+String(frame).padStart(6,"0")+".png")});
@@ -331,7 +356,15 @@ for (let si = 0; si < sceneData.length; si++) {
     visualRegion: "center (non-overlapping card/icon composition)",
     subtitleRegion: "bottom (max 2 lines)",
     cards: hasPoints ? entry.scene.points.length : 0,
-    iconLayerInsideCards: hasPoints
+    iconLayerInsideCards: hasPoints,
+    entrance: {
+      scope: "scene",
+      groupCount,
+      curve: "ease-out-cubic",
+      staggerMs: groupStaggerMs,
+      axis: entry.motion?.axis || "y",
+      direction: "shared"
+    }
   });
   console.log("Rendered scene " + (si+1) + "/" + sceneData.length + ": " + entry.scene.id + " (" + duration + " frames)");
 }
@@ -367,7 +400,7 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   project,aspect,width,height,fps,frames:totalFrames,
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true},
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.085,titleMaxLines:2,subtitleMaxLines:2,edgeStripeRemoved:true,contrastAdaptive:true,contactSheetGenerated:true,sceneScopedMotion:true,sharedEntranceCurve:true,staggeredGroupEntrance:true},
   note:"Geometric layout checks are deterministic; inspect contact-sheet.png for final visual approval."
 },null,2)+"\n");
 await browser.close();
