@@ -11,7 +11,7 @@ export const scene = {
     layers: [
       { role: "illustration", asset: "assets/illustrations/_sources/react-kawaii/packages/react-kawaii/src/components/Astronaut.tsx", anchor: "left-center", scale: 0.82 },
       { role: "shape-accent", asset: "assets/shapes/_sources/shaape/shapes/gradient/Arrow_1.svg", anchor: "right-bottom", scale: 0.7, rotateDeg: -12 },
-      { role: "title", text: "الفكرة أولاً", motion: "rise-mask" }
+      { role: "title", text: "الفكرة أولاً" }
     ]
   },
   motion: { id: "rise-mask", axis: "y", distance: 42, staggerMs: 45 },
