@@ -31,14 +31,16 @@ function pose(type,p,distance=56,from=.72){
     default: return {};
   }
 }
-export function getElementMotion({elapsedMs=0,totalMs=2500,index=0,config={},easings={}}={}){
+export function getElementMotion({elapsedMs=0,totalMs=2500,index=0,config={},easings={},motionPresets=[]}={}){
   const enter=config.enter||{type:"rise",durationMs:520,easing:"smoothOut"};
   const exit=config.exit||{type:"fade",durationMs:360,easing:"snappyInOut"};
+  const preset=motionPresets.find(item=>item.id===enter.preset);
+  const presetType=preset?.axis==="y"?"rise":preset?.axis==="x"?(Number(preset.distance)<0?"slide-left":"slide-right"):preset?.axis==="scale"?"scale":preset?.axis==="tracking"?"scale":null;
   const enterDelay=Math.max(0,Number(enter.delayMs||0)+index*Number(enter.staggerMs||0));
   const enterP=eased((elapsedMs-enterDelay)/Math.max(1,Number(enter.durationMs||520)),enter.easing||"smoothOut",easings);
   const exitDuration=Math.max(1,Number(exit.durationMs||360));
   const exitP=eased((elapsedMs-(totalMs-exitDuration-Number(exit.delayMs||0)))/exitDuration,exit.easing||"snappyInOut",easings);
-  const a=pose(enter.type||"rise",enterP,Number(enter.distance??56),Number(enter.from??.72));
+  const a=pose(enter.type||presetType||"rise",enterP,Number(enter.distance??preset?.distance??56),Number(enter.from??preset?.from??.72));
   const b=pose(exit.type||"fade",exitP,Number(exit.distance??48),Number(exit.from??.84));
   return {
     opacity:(enter.type==="fade"?enterP:Math.min(1,enterP*1.25))*(exit.type==="fade"?1-exitP:1),
