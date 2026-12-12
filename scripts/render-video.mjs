@@ -364,7 +364,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.strokeStyle=lightBackground?"#17212b":"#ffffff";
         ctx.fillStyle=lightBackground?"rgba(23,33,43,.08)":"rgba(255,255,255,.08)";
         ctx.lineWidth=Math.max(2,width*.0015);
-        if(transitionId.includes("iris")){ctx.beginPath();ctx.arc(width/2,height/2,Math.max(width,height)*(.08+(transitionWindow-transitionPulse)*.5),0,Math.PI*2);ctx.stroke();}
+        if(transitionId.includes("iris")){ctx.beginPath();ctx.arc(width/2,height/2,Math.max(width,height)*(.08+(1-transitionPulse)*.5),0,Math.PI*2);ctx.stroke();}
         else if(transitionId.includes("diagonal")){ctx.beginPath();ctx.moveTo(width*.18,0);ctx.lineTo(width*.18+height*.3,height);ctx.stroke();}
         else if(transitionId.includes("shape")||transitionId.includes("wipe")){const x=width*(1-transitionPulse);ctx.fillRect(x,0,width*.018,height);}
         else if(transitionId.includes("parallax")){ctx.beginPath();ctx.moveTo(width*(.5+transitionPulse*.45),0);ctx.lineTo(width*(.5+transitionPulse*.45),height);ctx.stroke();}
