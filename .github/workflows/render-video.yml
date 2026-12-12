@@ -1,4 +1,4 @@
-name: Render Scenes Check
+name: Validate Motion Video Projects
 
 on:
   workflow_dispatch:
@@ -6,15 +6,102 @@ on:
       project:
         description: "Project folder inside videos/"
         required: true
-        default: "demo"
+        default: "intro-demo"
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "catalog.json"
+      - "motion/**"
+      - "videos/**"
+      - ".github/workflows/render-video.yml"
+
+permissions:
+  contents: read
 
 jobs:
-  check:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify catalog and motion modules
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate catalog, motion modules, and scenes
+        env:
+          PROJECT: ${{ inputs.project || 'intro-demo' }}
         run: |
-          test -f catalog.json
-          node --check motion/easings.js motion/text-motion.js motion/transitions.js motion/selector.js motion/backgrounds.js
-          echo "Project requested: ${{ inputs.project }}"
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+
+          const fail = (message) => { console.error(`::error::${message}`); process.exit(1); };
+          const catalogPath = "catalog.json";
+          if (!fs.existsSync(catalogPath)) fail("catalog.json is missing");
+          const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+          if (!catalog.counts || !Array.isArray(catalog.files)) fail("catalog.json must contain counts and files[]");
+          for (const category of ["shapes", "icons", "illustrations", "animations"]) {
+            if (!Number.isInteger(catalog.counts[category]) || catalog.counts[category] < 0) fail(`Invalid count for ${category}`);
+          }
+          const catalogFiles = new Set(catalog.files);
+          for (const file of catalog.files) {
+            if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
+          }
+          console.log(`Catalog OK: ${catalog.files.length} listed files`);
+
+          const modules = [
+            "motion/easings.js",
+            "motion/text-motion.js",
+            "motion/transitions.js",
+            "motion/selector.js",
+            "motion/backgrounds.js"
+          ];
+          for (const file of modules) {
+            if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
+            const source = fs.readFileSync(file, "utf8");
+            try { new Function(source.replace(/^export\s+(?=(const|function|class)\b)/gm, "")); }
+            catch (error) { fail(`Syntax error in ${file}: ${error.message}`); }
+          }
+          console.log("Motion modules OK");
+
+          const project = process.env.PROJECT || "intro-demo";
+          if (!/^[a-zA-Z0-9._-]+$/.test(project)) fail("Invalid project name");
+          const root = path.join("videos", project);
+          const sceneDir = path.join(root, "scenes");
+          const manifestPath = path.join(root, "manifest.json");
+          if (!fs.existsSync(sceneDir)) fail(`Missing scene directory: ${sceneDir}`);
+          if (!fs.existsSync(manifestPath)) fail(`Missing manifest: ${manifestPath}`);
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+          if (!Array.isArray(manifest.scenes) || manifest.scenes.length < 1) fail("manifest.scenes must be a non-empty array");
+
+          const loaded = [];
+          for (const entry of manifest.scenes) {
+            const scenePath = path.join(root, entry);
+            if (!fs.existsSync(scenePath)) fail(`Missing scene file: ${scenePath}`);
+            const source = fs.readFileSync(scenePath, "utf8");
+            let scene;
+            try {
+              const encoded = Buffer.from(source).toString("base64");
+              const module = await import(`data:text/javascript;base64,${encoded}`);
+              scene = module.default || module.scene;
+            } catch (error) { fail(`Cannot load scene ${scenePath}: ${error.message}`); }
+            if (!scene || !scene.id) fail(`Scene ${scenePath} must export a scene with an id`);
+            for (const asset of scene.assets || []) {
+              if (!catalogFiles.has(asset.path)) fail(`Scene asset is not listed in catalog.json: ${asset.path}`);
+              if (!fs.existsSync(asset.path)) fail(`Scene asset file is missing: ${asset.path}`);
+            }
+            loaded.push(scene);
+          }
+          for (let i = 1; i < loaded.length; i++) {
+            for (const key of ["motion", "transition", "background"]) {
+              const current = loaded[i][key]?.id || loaded[i][key];
+              const previous = loaded[i - 1][key]?.id || loaded[i - 1][key];
+              if (current && current === previous) fail(`Adjacent scenes repeat ${key}: ${current}`);
+            }
+          }
+          console.log(`Project ${project} OK: ${loaded.length} scenes; assets are catalog-backed; adjacent treatments differ`);
+          NODE
