@@ -114,7 +114,12 @@ for (let si = 0; si < sceneData.length; si++) {
   const sampleLocals=[...new Set([Math.round((duration-1)*.12),Math.round((duration-1)*.5),Math.round((duration-1)*.88)])];
   for(let local=0;local<duration;local++,frame++){
     const t=local/Math.max(1,duration-1),elapsedMs=t*(entry.scene.durationMs||2500);
-    const state=(role,index=0)=>getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings,motionPresets:textMotions});
+    const state=(role,index=0)=>{
+      const base=getElementMotion({elapsedMs,totalMs:entry.scene.durationMs||2500,index,config:rolePlan[role]||{},easings,motionPresets:textMotions});
+      const amplitude={background:13,title:3,subtitle:2,cards:5,icons:7,shapes:9}[role]||3;
+      const phase=elapsedMs/1000*(role==="background"?.72:1.35)+index*.83;
+      return {...base,x:(base.x||0)+Math.sin(phase)*amplitude,y:(base.y||0)+Math.cos(phase*.91)*amplitude*.58,rotation:(base.rotation||0)+Math.sin(phase*.7)*.009};
+    };
     const elementStates={
       background:state("background"),title:state("title"),subtitle:state("subtitle"),
       cards:(entry.scene.points||[]).map((_,i)=>state("cards",i)),
