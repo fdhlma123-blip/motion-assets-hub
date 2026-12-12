@@ -103,5 +103,10 @@ jobs:
               if (current && current === previous) fail(`Adjacent scenes repeat ${key}: ${current}`);
             }
           }
-          console.log(`Project ${project} OK: ${loaded.length} scenes; assets are catalog-backed; adjacent treatments differ`);
+          const scriptPath = path.join(root, "script.json");
+if (fs.existsSync(scriptPath)) {
+  const script = JSON.parse(fs.readFileSync(scriptPath, "utf8"));
+  if (!Array.isArray(script.shots) || script.shots.length < 1) fail(`${scriptPath} must contain shots[]`);
+}
+console.log(`Project ${project} OK: ${loaded.length} scenes; assets are catalog-backed; adjacent treatments differ`);
           NODE
