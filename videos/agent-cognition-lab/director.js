@@ -97,10 +97,14 @@
     const p=scene.visual.palette,portrait=h>w,cx=w*.5,rootY=h*(portrait?.265:.55),active=1,pulse=.72+.28*Math.sin(t*10);
     const branches=[{y:portrait?.405:.29,label:"تنفيذ مباشر",sub:"مخاطرة أعلى",color:"#D96A58"},{y:portrait?.555:.51,label:"تحليل الخيارات",sub:"المسار المختار",color:p[2]},{y:portrait?.705:.72,label:"طلب توضيح",sub:"معلومات ناقصة",color:"#B78B53"}];
     glow(c,cx,rootY,portrait?180:460,p[2],.14);
-    if(portrait){rr(c,w*.36,rootY-34,w*.28,68,18,p[1],p[2]);txt(c,"الأمر",cx,rootY,25,"#FFF8E9");
-      branches.forEach((b,i)=>{const y=h*b.y,top=y-48;c.save();c.globalAlpha=i===active?1:.28;c.strokeStyle=b.color;c.lineWidth=i===active?6:3;c.beginPath();c.moveTo(cx,rootY+35);c.bezierCurveTo(cx,rootY+65,cx,top-28,cx,top-3);c.stroke();c.restore();rr(c,w*.13,top,w*.74,96,20,i===active?"rgba(24,78,65,.98)":"rgba(54,40,29,.90)",b.color);if(i===active){glow(c,cx,y,105,b.color,.24*pulse);c.save();c.strokeStyle="#FFF1B8";c.lineWidth=4;c.globalAlpha=.6+.4*pulse;c.strokeRect(w*.13+3,top+3,w*.74-6,90);c.restore();}txt(c,b.label,cx,y-8,25,"#FFF8E9");txt(c,b.sub,cx,y+24,19,i===active?"#D9FFE9":"#B9A68D");});
-    }else{const rootX=w*.83;rr(c,rootX-58,rootY-58,116,116,20,p[1],p[2]);txt(c,"الأمر",rootX,rootY,25,"#FFF8E9");
-      branches.forEach((b,i)=>{const x=w*.22,y=h*b.y,left=x-8,right=x+392,top=y-53;c.save();c.globalAlpha=i===active?1:.25;c.strokeStyle=b.color;c.lineWidth=i===active?8:4;c.lineCap="round";c.beginPath();c.moveTo(rootX-58,rootY);c.bezierCurveTo(rootX-150,rootY+(y-rootY)*.18,right+90,y,right,y);c.stroke();c.restore();rr(c,left,top,400,106,22,i===active?"rgba(13,63,57,.97)":"rgba(49,39,33,.78)",b.color);if(i===active){glow(c,x+190,y,170,b.color,.20*pulse);c.save();c.strokeStyle="#FFF1B8";c.lineWidth=4;c.globalAlpha=.55+.45*pulse;c.strokeRect(left+3,top+3,394,100);c.restore();}txt(c,b.label,x+190,y-12,27,"#FFF9EC");txt(c,b.sub,x+190,y+25,18,i===active?"#D9FFE9":"#B9A68D");});
+    if(portrait){
+      rr(c,w*.36,rootY-34,w*.28,68,18,p[1],p[2]);txt(c,"الأمر",cx,rootY,25,"#FFF8E9");
+      branches.forEach(b=>{const top=h*b.y-48;c.save();c.globalAlpha=b===branches[active]?1:.28;c.strokeStyle=b.color;c.lineWidth=b===branches[active]?6:3;c.beginPath();c.moveTo(cx,rootY+35);c.bezierCurveTo(cx,rootY+65,cx,top-28,cx,top-3);c.stroke();c.restore();});
+      branches.forEach((b,i)=>{const y=h*b.y,top=y-48,isActive=i===active;rr(c,w*.13,top,w*.74,96,20,isActive?"rgba(24,78,65,.98)":"rgba(54,40,29,.90)",b.color);if(isActive){glow(c,cx,y,105,b.color,.24*pulse);c.save();c.strokeStyle="#FFF1B8";c.lineWidth=4;c.globalAlpha=.6+.4*pulse;c.strokeRect(w*.13+3,top+3,w*.74-6,90);c.restore();}txt(c,b.label,cx,y-8,25,"#FFF8E9");txt(c,b.sub,cx,y+24,19,isActive?"#D9FFE9":"#B9A68D");});
+    }else{
+      const rootX=w*.83;rr(c,rootX-58,rootY-58,116,116,20,p[1],p[2]);txt(c,"الأمر",rootX,rootY,25,"#FFF8E9");
+      branches.forEach(b=>{const x=w*.22,y=h*b.y,right=x+392;c.save();c.globalAlpha=b===branches[active]?1:.25;c.strokeStyle=b.color;c.lineWidth=b===branches[active]?8:4;c.lineCap="round";c.beginPath();c.moveTo(rootX-58,rootY);c.bezierCurveTo(rootX-150,rootY+(y-rootY)*.18,right+90,y,right,y);c.stroke();c.restore();});
+      branches.forEach((b,i)=>{const x=w*.22,y=h*b.y,left=x-8,top=y-53,isActive=i===active;rr(c,left,top,400,106,22,isActive?"rgba(13,63,57,.97)":"rgba(49,39,33,.78)",b.color);if(isActive){glow(c,x+190,y,170,b.color,.20*pulse);c.save();c.strokeStyle="#FFF1B8";c.lineWidth=4;c.globalAlpha=.55+.45*pulse;c.strokeRect(left+3,top+3,394,100);c.restore();}txt(c,b.label,x+190,y-12,27,"#FFF9EC");txt(c,b.sub,x+190,y+25,18,isActive?"#D9FFE9":"#B9A68D");});
     }
   }
   function drawToolIcon(c,type,x,y,color){
@@ -113,13 +117,13 @@
   }
   function drawTools(c,w,h,t,scene){
     const p=scene.visual.palette,portrait=h>w,cx=w*.5,cy=h*(portrait?.39:.56),active=Math.min(3,Math.floor(clamp(t)*4)),pulse=.7+.3*Math.sin(t*13);
-    const nodes=portrait?[{x:.5,y:.53,name:"المتصفح",type:"browser",col:p[2]},{x:.5,y:.64,name:"الطرفية",type:"terminal",col:p[3]},{x:.5,y:.75,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.5,y:.86,name:"واجهات API",type:"api",col:"#FFB3A0"}]:[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
-    const hubR=portrait?66:130,cardW=portrait?w*.70:280,cardH=portrait?78:144;glow(c,cx,cy,portrait?170:330,p[2],.20);
+    const nodes=portrait?[{x:.5,y:.51,name:"المتصفح",type:"browser",col:p[2]},{x:.5,y:.62,name:"الطرفية",type:"terminal",col:p[3]},{x:.5,y:.73,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.5,y:.84,name:"واجهات API",type:"api",col:"#FFB3A0"}]:[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
+    const hubR=portrait?66:130,cardW=portrait?w*.70:280,cardH=portrait?112:144;glow(c,cx,cy,portrait?170:330,p[2],.20);
     nodes.forEach((a,i)=>{const x=w*a.x,y=h*a.y,delay=i*.23,q=ease(clamp((t-delay-.02)/.20)),isActive=i===active,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy)),edgeT=1-Math.min((cardW*.5+18)/Math.max(1,Math.abs(dx)),(cardH*.5+18)/Math.max(1,Math.abs(dy))),end=[cx+dx*edgeT,cy+dy*edgeT],start=[cx+dx/len*hubR,cy+dy/len*hubR];
       c.save();c.globalAlpha=.18+.82*q;c.strokeStyle=a.col;c.lineWidth=isActive?6:3;c.setLineDash([10,9]);c.lineDashOffset=-t*100-i*18;c.beginPath();c.moveTo(...start);c.lineTo(...end);c.stroke();c.setLineDash([]);
       const packet=(t*1.2+i*.31)%1,px=mix(start[0],end[0],packet),py=mix(start[1],end[1],packet);if(q>.05){glow(c,px,py,24,a.col,.65);c.fillStyle="#fff";c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();}
       const left=x-cardW/2,top=y-cardH/2;rr(c,left,top,cardW,cardH,portrait?18:24,"rgba(8,25,43,.97)",a.col);if(isActive&&q>.8){glow(c,x,y,portrait?90:145,a.col,.25*pulse);c.strokeStyle="#FFFFFF";c.lineWidth=4;c.globalAlpha=.55+.45*pulse;c.strokeRect(left+3,top+3,cardW-6,cardH-6);}
-      drawToolIcon(c,a.type,x,y-(portrait?10:10),a.col);txt(c,a.name,x,y+(portrait?28:48),portrait?26:22,"#F4FAFF");if(isActive&&q>.8){c.fillStyle=a.col;c.beginPath();c.arc(x+cardW*.38,y-cardH*.32,7,0,Math.PI*2);c.fill();}c.restore();
+      drawToolIcon(c,a.type,x,y-(portrait?22:10),a.col);txt(c,a.name,x,y+(portrait?42:48),portrait?26:22,"#F4FAFF");if(isActive&&q>.8){c.fillStyle=a.col;c.beginPath();c.arc(x+cardW*.38,y-cardH*.32,7,0,Math.PI*2);c.fill();}c.restore();
     });
     c.save();c.translate(cx,cy);const r=hubR+Math.sin(t*4)*5;c.strokeStyle=p[2];c.lineWidth=portrait?5:8;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();c.fillStyle="#101C34";c.beginPath();c.arc(0,0,r*.82,0,Math.PI*2);c.fill();txt(c,"AGENT",0,-6,portrait?24:36,"#FFFFFF","center",portrait?120:220,900);txt(c,"تنسيق الأدوات",0,portrait?22:36,portrait?14:18,p[2]);c.restore();
   }
@@ -161,18 +165,18 @@
     lines.forEach((v,i)=>txt(c,v,w*.5,y-(lines.length-1)*lh/2+i*lh,fs,"#FFFFFF","center",boxW*.9,700));c.restore();
   }
   function drawHook(c,w,h,t,scene,portrait){
-    const p=scene.visual.palette,cx=w*.5,slide=ease(clamp(t/.19)),stop=ease(clamp((t-.10)/.08)),question=ease(clamp((t-.14)/.07));backdrop(c,w,h,t,scene);
-    if(portrait){const bw=w*.78,bh=150,bx=(w-bw)/2,by=h*.28+(1-slide)*100;rr(c,bx,by,bw,bh,26,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",cx,by-28,26,p[2]);txt(c,"أنجز المهمة الآن",cx,by+8,31,"#F4FFFC");
+    const p=scene.visual.palette,cx=w*.5,slide=ease(clamp(t/.19)),stop=ease(clamp((t-.10)/.08)),question=ease(clamp((t-.14)/.07)),intro=1-ease(clamp((t-.24)/.13));backdrop(c,w,h,t,scene);if(t>.27)drawSignal(c,w,h,clamp((t-.27)/.73),scene);if(intro<.999)c.save();if(intro<.999)c.globalAlpha=intro;
+    if(portrait){const bw=w*.78,bh=150,bx=(w-bw)/2,by=h*.28+(1-slide)*100;rr(c,bx,by,bw,bh,26,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",cx,by-28,26,p[2]);txt(c,"أنجز المهمة الآن",cx,by+84,31,"#F4FFFC");
       if(stop>.01){const sy=h*.48;c.save();c.globalAlpha=stop;glow(c,cx,sy,120,"#FF625E",.35);c.strokeStyle="#FF625E";c.lineWidth=12;c.beginPath();c.arc(cx,sy,54,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(cx-27,sy+27);c.lineTo(cx+27,sy-27);c.stroke();c.restore();}
       if(question>.01){c.save();c.globalAlpha=question;txt(c,"هل ينفذ",cx,h*.63,58,"#FFFFFF","center",w*.9,900);txt(c,"أم يفكر أولاً؟",cx,h*.70,58,"#FFD38B","center",w*.92,900);c.restore();}
-    }else{const bw=w*.38,bh=150,bx=w*.10+(1-slide)*-220,by=h*.39;rr(c,bx,by,bw,bh,25,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",bx+bw*.5,by-28,25,p[2]);txt(c,"أنجز المهمة الآن",bx+bw*.5,by+8,32,"#F4FFFC");
+    }else{const bw=w*.38,bh=150,bx=w*.10+(1-slide)*-220,by=h*.39;rr(c,bx,by,bw,bh,25,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",bx+bw*.5,by-28,25,p[2]);txt(c,"أنجز المهمة الآن",bx+bw*.5,by+84,32,"#F4FFFC");
       if(stop>.01){const sx=w*.61,sy=h*.46;c.save();c.globalAlpha=stop;glow(c,sx,sy,115,"#FF625E",.35);c.strokeStyle="#FF625E";c.lineWidth=12;c.beginPath();c.arc(sx,sy,52,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(sx-26,sy+26);c.lineTo(sx+26,sy-26);c.stroke();c.restore();}
       if(question>.01){c.save();c.globalAlpha=question;txt(c,"هل ينفذ أم",w*.62,h*.68,56,"#FFFFFF","center",w*.7,900);txt(c,"يفكر أولاً؟",w*.62,h*.76,56,"#FFD38B","center",w*.7,900);c.restore();}
     }drawTimedCaption(c,w,h,t,scene,portrait);
   }
   function drawSocialCta(c,w,h,t,scene,portrait){
     const p=scene.visual.palette,cx=w*.5,pulse=.88+.12*Math.sin(t*16);backdrop(c,w,h,t,scene);glow(c,cx,h*.48,portrait?300:540,p[2],.22);
-    if(portrait){txt(c,"خلّنا نسمع رأيك",cx,h*.28,30,p[2],"center",w*.86,800);txt(c,"برأيك:",cx,h*.42,48,"#FFFFFF","center",w*.9,800);txt(c,"ما أهم مرحلة",cx,h*.50,54,"#FFD38B","center",w*.92,900);txt(c,"في عمل الوكيل الذكي؟",cx,h*.58,42,"#FFFFFF","center",w*.94,800);rr(c,w*.14,h*.70,w*.72,104,24,"rgba(10,52,48,.96)",p[2]);txt(c,"اكتب تعليقك • تابعنا",cx,h*.755,30,"#E9FFF8","center",w*.68,800);
+    if(portrait){txt(c,"خلّنا نسمع رأيك",cx,h*.28,30,p[2],"center",w*.86,800);txt(c,"برأيك:",cx,h*.42,48,"#FFFFFF","center",w*.9,800);txt(c,"ما أهم مرحلة",cx,h*.50,54,"#FFD38B","center",w*.92,900);txt(c,"في عمل الوكيل الذكي؟",cx,h*.58,42,"#FFFFFF","center",w*.94,800);rr(c,w*.14,h*.70,w*.72,104,24,"rgba(10,52,48,.96)",p[2]);txt(c,"اكتب تعليقك • تابعنا",cx,h*.73,30,"#E9FFF8","center",w*.68,800);
     }else{txt(c,"خلّنا نسمع رأيك",cx,h*.30,30,p[2],"center",w*.8,800);txt(c,"برأيك: ما أهم مرحلة",cx,h*.47,54,"#FFFFFF","center",w*.86,900);txt(c,"في عمل الوكيل الذكي؟",cx,h*.56,54,"#FFD38B","center",w*.86,900);rr(c,w*.29,h*.68,w*.42,82,22,"rgba(10,52,48,.96)",p[2]);txt(c,"اكتب تعليقك • تابعنا",cx,h*.72,28,"#E9FFF8","center",w*.4,800);}
     c.save();c.globalAlpha=pulse;c.strokeStyle=p[2];c.lineWidth=4;c.beginPath();c.arc(cx,h*(portrait?.85:.83),portrait?16:19,0,Math.PI*2);c.stroke();c.restore();drawTimedCaption(c,w,h,t,scene,portrait);
   }
