@@ -172,7 +172,7 @@
     }else{const bw=w*.38,bh=150,bx=w*.10+(1-slide)*-220,by=h*.39;rr(c,bx,by,bw,bh,25,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",bx+bw*.5,by-28,25,p[2]);txt(c,"أنجز المهمة الآن",bx+bw*.5,by+84,32,"#F4FFFC");
       if(stop>.01){const sx=w*.61,sy=h*.46;c.save();c.globalAlpha=stop;glow(c,sx,sy,115,"#FF625E",.35);c.strokeStyle="#FF625E";c.lineWidth=12;c.beginPath();c.arc(sx,sy,52,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(sx-26,sy+26);c.lineTo(sx+26,sy-26);c.stroke();c.restore();}
       if(question>.01){c.save();c.globalAlpha=question;txt(c,"هل ينفذ أم",w*.62,h*.68,56,"#FFFFFF","center",w*.7,900);txt(c,"يفكر أولاً؟",w*.62,h*.76,56,"#FFD38B","center",w*.7,900);c.restore();}
-    }drawTimedCaption(c,w,h,t,scene,portrait);
+    }if(intro<.999)c.restore();drawTimedCaption(c,w,h,t,scene,portrait);
   }
   function drawSocialCta(c,w,h,t,scene,portrait){
     const p=scene.visual.palette,cx=w*.5,pulse=.88+.12*Math.sin(t*16);backdrop(c,w,h,t,scene);glow(c,cx,h*.48,portrait?300:540,p[2],.22);
