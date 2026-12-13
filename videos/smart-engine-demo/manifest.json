@@ -1,0 +1,139 @@
+{
+  "project": "smart-engine-demo",
+  "title": "كيف تعمل الخدمات الرقمية؟ رحلة طلب عربي من الواجهة إلى النتيجة",
+  "description": "عرض تقني لأربعة أنماط من التمثيل البصري الذكي: محاكاة الواجهة، المقارنة، الوحدات المترابطة، وفحص التفاصيل.",
+  "seededComposition": true,
+  "seed": 20261213,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-ui-walkthrough.js",
+    "scenes/02-comparison-slider.js",
+    "scenes/03-modular-reveal.js",
+    "scenes/04-detail-inspection.js"
+  ],
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.38,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac"
+    },
+    "events": [
+      {
+        "id": "scene1-enter",
+        "type": "whoosh",
+        "atMs": 0,
+        "gain": 0.24
+      },
+      {
+        "id": "ui-focus",
+        "type": "click",
+        "atMs": 1100,
+        "gain": 0.42
+      },
+      {
+        "id": "ui-typing",
+        "type": "typing",
+        "atMs": 1550,
+        "gain": 0.22
+      },
+      {
+        "id": "ui-submit",
+        "type": "click",
+        "atMs": 3400,
+        "gain": 0.46
+      },
+      {
+        "id": "scene2-enter",
+        "type": "whoosh",
+        "atMs": 5000,
+        "gain": 0.22
+      },
+      {
+        "id": "slider-move",
+        "type": "whoosh",
+        "atMs": 6200,
+        "gain": 0.2
+      },
+      {
+        "id": "compare-reveal",
+        "type": "pop",
+        "atMs": 8500,
+        "gain": 0.3
+      },
+      {
+        "id": "scene3-enter",
+        "type": "whoosh",
+        "atMs": 10000,
+        "gain": 0.22
+      },
+      {
+        "id": "module-connect",
+        "type": "pop",
+        "atMs": 11500,
+        "gain": 0.34
+      },
+      {
+        "id": "module-connect-2",
+        "type": "pop",
+        "atMs": 12800,
+        "gain": 0.3
+      },
+      {
+        "id": "scene4-enter",
+        "type": "whoosh",
+        "atMs": 15000,
+        "gain": 0.22
+      },
+      {
+        "id": "inspect-focus",
+        "type": "chime",
+        "atMs": 16500,
+        "gain": 0.2
+      },
+      {
+        "id": "detail-pop",
+        "type": "pop",
+        "atMs": 18200,
+        "gain": 0.28
+      }
+    ]
+  },
+  "validation": {
+    "catalogBackedAssets": true,
+    "avoidAdjacentMotionRepeat": true,
+    "avoidAdjacentTransitionRepeat": true,
+    "avoidAdjacentBackgroundRepeat": true,
+    "smartSceneTypes": true
+  },
+  "motionModel": {
+    "schema": "independent-element-motion-v1",
+    "roles": [
+      "title",
+      "subtitle",
+      "cards",
+      "icons",
+      "shapes",
+      "background"
+    ],
+    "entranceAndExitIndependent": true,
+    "avoidAdjacentRoleCombinationRepeat": true
+  },
+  "visualEngine": {
+    "name": "visual-storytelling",
+    "version": 1,
+    "sceneTypes": [
+      "ui-walkthrough",
+      "comparison-slider",
+      "modular-reveal",
+      "detail-inspection"
+    ]
+  }
+}

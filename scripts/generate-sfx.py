@@ -25,6 +25,15 @@ def synth(kind, duration, rate, gain, seed):
             freq = 210 * math.exp(-5.0*t) + 68
             phase += 2*math.pi*freq/rate
             value = (math.sin(phase) * 0.78 + math.sin(phase*2.01)*0.16) * env
+        elif kind == "click":
+            freq = 980 * math.exp(-22.0*t) + 180
+            phase += 2*math.pi*freq/rate
+            value = (math.sin(phase)*0.62 + math.sin(phase*2.7)*0.12) * env
+        elif kind == "typing":
+            noise = rng.uniform(-1.0,1.0)
+            lp += 0.24 * (noise-lp)
+            gate = 1.0 if int(t*34)%3==0 else 0.18
+            value = lp * gate * env * 0.72
         elif kind == "chime":
             value = sum(a * math.sin(2*math.pi*f*t) for f,a in ((660,.55),(990,.27),(1320,.12)))
             value *= math.exp(-3.7*t) * env
@@ -61,7 +70,7 @@ def main():
     for index, event in enumerate(events):
         at = int(event["atMs"])
         kind = event["type"]
-        duration = {"whoosh":0.42, "pop":0.18, "chime":0.95}.get(kind)
+        duration = {"whoosh":0.42, "pop":0.18, "click":0.055, "typing":0.24, "chime":0.95}.get(kind)
         if duration is None:
             raise SystemExit("Unknown SFX type: " + kind)
         if at < 0 or at >= timeline_ms:

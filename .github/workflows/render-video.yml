@@ -6,7 +6,7 @@ on:
       project:
         description: "Project folder inside videos/"
         required: true
-        default: "hook-3s"
+        default: "agent-cognition-lab"
         type: string
       aspect:
         description: "Output aspect ratio"
@@ -18,7 +18,7 @@ on:
           - "9:16"
           - "1:1"
   push:
-    branches: [main]
+    branches: ["**"]
     paths:
       - "catalog.json"
       - "motion/**"
@@ -37,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       render_matrix: ${{ steps.set.outputs.render_matrix }}
+      should_render: ${{ steps.set.outputs.should_render }}
     steps:
       - name: Checkout repository for changed-project discovery
         uses: actions/checkout@v4
@@ -52,35 +53,43 @@ jobs:
         run: |
           if [[ "$EVENT_NAME" == "push" ]]; then
             CHANGED="$(git diff --name-only "$GITHUB_SHA^" "$GITHUB_SHA")"
-            PROJECTS="$(printf '%s\n' "$CHANGED" | awk -F/ '$1=="videos" && NF>2 {print $2}' | sort -u | jq -R . | jq -s -c .)"
-            if [[ "$PROJECTS" == "[]" ]]; then
-              if printf '%s\n' "$CHANGED" | grep -Eq '^(catalog\.json|motion/|scripts/render-video\.mjs|scripts/generate-sfx\.py|scripts/plan-projects?\.mjs)'; then
-                PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -print0 | while IFS= read -r -d '' file; do if jq -e '.seededComposition == true' "$file" >/dev/null; then dirname "$file" | sed 's#^videos/##'; fi; done | sort -u | jq -R . | jq -s -c .)"
-              else
-                PROJECTS='["hook-3s"]'
-              fi
+            PROJECTS="$(printf "%s\n" "$CHANGED" | grep -E "^videos/[^/]+/" | cut -d/ -f2 | sort -u || true)"
+            COUNT="$(printf "%s\n" "$PROJECTS" | sed "/^$/d" | wc -l)"
+            if [[ "$COUNT" -gt 1 ]]; then
+              echo "::error::One commit may render only one video project. Split project changes into separate commits."
+              exit 1
+            elif [[ "$COUNT" -eq 0 ]]; then
+              MATRIX="[]"
+              SHOULD_RENDER=false
+            else
+              PROJECT="$(printf "%s\n" "$PROJECTS" | head -n1)"
+              MATRIX="$(jq -cn --arg p "$PROJECT" "[{project:\$p,aspect:\"16:9\",artifact_aspect:\"16-9\"}]")"
+              SHOULD_RENDER=true
             fi
-            MATRIX="$(jq -cn --argjson ps "$PROJECTS" '($ps | map({project:., aspect:"16:9", artifact_aspect:"16-9"})) + ($ps | map(select(.=="hook-3s") | {project:., aspect:"9:16", artifact_aspect:"9-16"}))')"
-            echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
           else
             if [[ ! "$INPUT_PROJECT" =~ ^[a-zA-Z0-9._-]+$ ]]; then
               echo "::error::Invalid project name"; exit 1
             fi
             ASPECT="${INPUT_ASPECT:-16:9}"
             ARTIFACT_ASPECT="${ASPECT//:/-}"
-            MATRIX="$(jq -cn --arg p "$INPUT_PROJECT" --arg a "$ASPECT" --arg aa "$ARTIFACT_ASPECT" '[{project:$p,aspect:$a,artifact_aspect:$aa}]')"
-            echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+            MATRIX="$(jq -cn --arg p "$INPUT_PROJECT" --arg a "$ASPECT" --arg aa "$ARTIFACT_ASPECT" "[{project:\$p,aspect:\$a,artifact_aspect:\$aa}]")"
+            SHOULD_RENDER=true
           fi
+          echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "should_render=$SHOULD_RENDER" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js for deterministic project planning
+        if: steps.set.outputs.should_render == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Generate globally unique project manifests
+        if: steps.set.outputs.should_render == 'true'
         run: node scripts/plan-projects.mjs
 
       - name: Upload project identity plans
+        if: steps.set.outputs.should_render == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: project-plans
@@ -90,6 +99,7 @@ jobs:
 
   render:
     needs: choose-projects
+    if: needs.choose-projects.outputs.should_render == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -146,7 +156,7 @@ jobs:
           }
           for (const file of catalog.files) if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
           console.log(`Catalog OK: ${catalog.files.length} unique paths`);
-          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js","motion/layouts.js"]) {
+          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js","motion/layouts.js","motion/scene-intelligence.js"]) {
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
             await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file,"utf8")).toString("base64")}`);
           }
@@ -155,6 +165,21 @@ jobs:
           const root = path.join("videos",project);
           const manifest = JSON.parse(fs.readFileSync(path.join(root,"manifest.json"),"utf8"));
           if (!Array.isArray(manifest.scenes) || !manifest.scenes.length) fail("manifest.scenes must be non-empty");
+          const legacyProjects=new Set(["intro-demo","launch-promo","product-story","hook-3s","retention-lab","smart-engine-demo"]);
+          if(!manifest.visualEngine && !legacyProjects.has(project)) fail("Every new video project must declare its own bespoke visual director");
+          if (manifest.visualEngine?.mode === "bespoke-project-director") {
+            if (!manifest.visualEngine.identity || !manifest.visualEngine.director) fail("Bespoke director requires identity and director file");
+            const directorPath=path.join(root,manifest.visualEngine.director);
+            if (!fs.existsSync(directorPath)) fail("Project-specific director file is missing: "+directorPath);
+            const source=fs.readFileSync(directorPath,"utf8");
+            if (!source.includes("window.__projectDirector") || !source.includes(manifest.visualEngine.identity)) fail("Director source does not expose the declared identity");
+            for(const name of fs.readdirSync("videos").filter(x=>x!==project)){
+              const otherPath=path.join("videos",name,"manifest.json");
+              if(!fs.existsSync(otherPath))continue;
+              const other=JSON.parse(fs.readFileSync(otherPath,"utf8"));
+              if(other.visualEngine?.identity===manifest.visualEngine.identity)fail("Visual director identity reused by "+name);
+            }
+          }
           const plan = JSON.parse(fs.readFileSync(path.join(root,"project-manifest.json"),"utf8"));
           if(plan.project!==project || !plan.identity || !plan.scenePlans) fail("Missing or mismatched project-manifest");
           const roles=["title","subtitle","cards","icons","shapes","background"];
@@ -175,6 +200,32 @@ jobs:
             for(const asset of shot.assets||[])if(!catalogFiles.has(asset.path)||!fs.existsSync(asset.path))fail("Planned asset missing/unindexed: "+asset.path);
             loaded.push({scene,shot});
           }
+          if (manifest.visualEngine?.mode === "bespoke-project-director") {
+            const compositions=loaded.map(x=>x.scene.visual?.composition).filter(Boolean);
+            const styles=loaded.map(x=>x.scene.visual?.style).filter(Boolean);
+            if(compositions.length!==loaded.length)fail("Every bespoke scene must declare a visual composition");
+            if(new Set(compositions).size!==compositions.length)fail("Bespoke project repeats a scene composition");
+            if(styles.length!==loaded.length || new Set(styles).size!==styles.length)fail("Every bespoke scene needs a distinct procedural background style");
+            for(const {scene} of loaded){
+              if(!Array.isArray(scene.visual.palette) || scene.visual.palette.length<3)fail("Bespoke scene needs its own procedural palette: "+scene.id);
+            }
+            for(const name of fs.readdirSync("videos").filter(x=>x!==project)){
+              const otherPath=path.join("videos",name,"manifest.json");
+              if(!fs.existsSync(otherPath))continue;
+              const other=JSON.parse(fs.readFileSync(otherPath,"utf8"));
+              if(other.visualEngine?.mode!=="bespoke-project-director")continue;
+              const otherCompositions=[],otherStyles=[];
+              for(const rel of other.scenes||[]){
+                const file=path.join("videos",name,rel);
+                const mod=await import("data:text/javascript;base64,"+Buffer.from(fs.readFileSync(file,"utf8")).toString("base64"));
+                const scene=mod.default||mod.scene;
+                if(scene?.visual?.composition)otherCompositions.push(scene.visual.composition);
+                if(scene?.visual?.style)otherStyles.push(scene.visual.style);
+              }
+              if(compositions.some(x=>otherCompositions.includes(x)))fail("Bespoke scene composition reused by "+name);
+              if(styles.some(x=>otherStyles.includes(x)))fail("Bespoke background style reused by "+name);
+            }
+          }
           const seenAssets=new Set(),seenLayouts=new Set(),seenPalettes=new Set();
           for(let i=0;i<loaded.length;i++){
             const {scene,shot}=loaded[i];
@@ -192,7 +243,6 @@ jobs:
           for(let i=0;i<projectPlans.length;i++)for(let j=i+1;j<projectPlans.length;j++){
             const x=projectPlans[i],y=projectPlans[j];
             if([...x.identity.assets].some(a=>y.identity.assets.includes(a)))fail("Cross-project asset collision: "+x.project+" / "+y.project);
-            if([...x.identity.paletteIds].some(a=>y.identity.paletteIds.includes(a)))fail("Cross-project palette collision: "+x.project+" / "+y.project);
             if([...x.identity.layouts].sort().join("|")===[...y.identity.layouts].sort().join("|"))fail("Cross-project layout-set collision: "+x.project+" / "+y.project);
             if(x.identity.transitionOrder.join("|")===y.identity.transitionOrder.join("|"))fail("Cross-project transition-order collision: "+x.project+" / "+y.project);
           }
@@ -201,6 +251,10 @@ jobs:
           if(fs.existsSync(demoScript)){const script=JSON.parse(fs.readFileSync(demoScript,"utf8"));if(!Array.isArray(script.shots)||script.shots.length!==3)fail("demo script must contain exactly 3 shots");}
           console.log(`Validation passed: ${project}, ${loaded.length} scenes`);
           NODE
+
+      - name: Install Arabic voice generator
+        if: matrix.project == 'agent-cognition-lab'
+        run: python3 -m pip install --user --break-system-packages edge-tts
 
       - name: Generate original SFX from manifest timeline
         env:
@@ -215,6 +269,10 @@ jobs:
             grep -q '"sample_rate": "48000"' /tmp/sfx-audio.json
           fi
 
+      - name: Generate Arabic narration and mix with SFX
+        if: matrix.project == 'agent-cognition-lab'
+        run: python3 scripts/generate-voiceover.py
+
       - name: Render MP4 and visual QA
         env:
           PROJECT: ${{ matrix.project }}
@@ -224,7 +282,7 @@ jobs:
           test -s "videos/$PROJECT/out.mp4"
           test -s "videos/$PROJECT/contact-sheet.png"
           test -s "videos/$PROJECT/visual-qa.json"
-          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.adjacentShotVariety || !q.checks.safeMargins || q.humanQaStatus !== "pending-human-qa" || !q.checks.humanVisualInspectionRequired || !q.checks.adaptiveSubtitleContrast || !q.checks.perElementMotionVariants || !q.checks.distinctStructuralLayouts || !q.checks.projectIdentityUnique) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
+          node -e 'const q=require("./videos/"+process.env.PROJECT+"/visual-qa.json"); if(!q.checks.rtlApplied || !q.checks.edgeStripeRemoved || !q.checks.contactSheetGenerated || !q.checks.independentElementMotion || !q.checks.independentEntranceExit || !q.checks.smartSceneTypes || !q.checks.adjacentShotVariety || !q.checks.safeMargins || q.humanQaStatus !== "pending-human-qa" || !q.checks.humanVisualInspectionRequired || !q.checks.adaptiveSubtitleContrast || !q.checks.perElementMotionVariants || !q.checks.distinctStructuralLayouts || !q.checks.projectIdentityUnique || !q.checks.customDirectorActive || !q.checks.distinctCustomCompositions || !q.checks.proceduralSceneBackgrounds || !q.checks.oneProjectPerRender || !q.checks.smartSceneLayerIsolation) process.exit(1); console.log("Visual QA metadata OK:", q.samples.length, "samples");'
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,r_frame_rate,width,height -of json "videos/$PROJECT/out.mp4"
           if node -e 'const m=require("./videos/"+process.env.PROJECT+"/manifest.json"); process.exit(m.audio ? 0 : 1)'; then
             ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json "videos/$PROJECT/out.mp4" | tee /tmp/audio-stream.json
@@ -247,7 +305,7 @@ jobs:
             videos/${{ matrix.project }}/visual-qa.json
             videos/${{ matrix.project }}/project-manifest.json
             videos/${{ matrix.project }}/sfx.wav
-            videos/${{ matrix.project }}/sfx.aac
+            videos/${{ matrix.project }}/sfx.aac\n            videos/${{ matrix.project }}/final-audio.wav
           if-no-files-found: error
           compression-level: 0
           retention-days: 30

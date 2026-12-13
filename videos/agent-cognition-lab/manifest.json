@@ -1,0 +1,104 @@
+{
+  "project": "agent-cognition-lab",
+  "title": "كيف يفكر الوكيل الذكي قبل أن ينفذ أمرك؟",
+  "description": "نسخة إنتاجية سردية بتعليق عربي متزامن، وتصميم عمودي وأفقي، وأربع مراحل مرئية من فهم الطلب إلى التحقق.",
+  "seed": 2026121307,
+  "seededComposition": true,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationMs": 30000
+  },
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-signal-intake.js",
+    "scenes/02-decision-tree.js",
+    "scenes/03-tool-orchestra.js",
+    "scenes/04-proof-of-work.js"
+  ],
+  "visualEngine": {
+    "mode": "bespoke-project-director",
+    "director": "director.js",
+    "identity": "agent-neural-forge-v2",
+    "description": "Responsive landscape and portrait art direction: neural intake, editorial decision tree, tool orchestration, and proof-of-work verification with Arabic narration captions."
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.18,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac",
+      "mixWav": "final-audio.wav"
+    },
+    "events": [
+      {
+        "id": "hook-hit",
+        "type": "pop",
+        "atMs": 350,
+        "gain": 0.12
+      },
+      {
+        "id": "signal-arrival",
+        "type": "whoosh",
+        "atMs": 1500,
+        "gain": 0.12
+      },
+      {
+        "id": "neural-lock",
+        "type": "chime",
+        "atMs": 5200,
+        "gain": 0.1
+      },
+      {
+        "id": "decision-branch",
+        "type": "whoosh",
+        "atMs": 7600,
+        "gain": 0.12
+      },
+      {
+        "id": "selected-path",
+        "type": "pop",
+        "atMs": 11200,
+        "gain": 0.12
+      },
+      {
+        "id": "tool-connectors",
+        "type": "whoosh",
+        "atMs": 14500,
+        "gain": 0.12
+      },
+      {
+        "id": "tool-snap",
+        "type": "click",
+        "atMs": 19500,
+        "gain": 0.1
+      },
+      {
+        "id": "verification-scan",
+        "type": "whoosh",
+        "atMs": 22500,
+        "gain": 0.1
+      },
+      {
+        "id": "verified-result",
+        "type": "chime",
+        "atMs": 28000,
+        "gain": 0.1
+      }
+    ]
+  },
+  "validation": {
+    "bespokeDirectorRequired": true,
+    "uniqueSceneCompositions": true,
+    "noSharedSceneTemplate": true,
+    "proceduralSceneBackgrounds": true,
+    "oneProjectPerRender": true,
+    "voiceoverRequired": true,
+    "voice": "ar-SA-HamedNeural",
+    "portraitLayoutRequired": true,
+    "humanQaStatus": "pending-human-qa"
+  }
+}
