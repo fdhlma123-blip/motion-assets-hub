@@ -113,8 +113,8 @@
   }
   function drawTools(c,w,h,t,scene){
     const p=scene.visual.palette,portrait=h>w,cx=w*.5,cy=h*(portrait?.39:.56),active=Math.min(3,Math.floor(clamp(t)*4)),pulse=.7+.3*Math.sin(t*13);
-    const nodes=portrait?[{x:.5,y:.56,name:"المتصفح",type:"browser",col:p[2]},{x:.5,y:.68,name:"الطرفية",type:"terminal",col:p[3]},{x:.5,y:.80,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.5,y:.91,name:"واجهات API",type:"api",col:"#FFB3A0"}]:[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
-    const hubR=portrait?72:130,cardW=portrait?w*.70:280,cardH=portrait?88:144;glow(c,cx,cy,portrait?170:330,p[2],.20);
+    const nodes=portrait?[{x:.5,y:.53,name:"المتصفح",type:"browser",col:p[2]},{x:.5,y:.64,name:"الطرفية",type:"terminal",col:p[3]},{x:.5,y:.75,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.5,y:.86,name:"واجهات API",type:"api",col:"#FFB3A0"}]:[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
+    const hubR=portrait?66:130,cardW=portrait?w*.70:280,cardH=portrait?78:144;glow(c,cx,cy,portrait?170:330,p[2],.20);
     nodes.forEach((a,i)=>{const x=w*a.x,y=h*a.y,delay=i*.23,q=ease(clamp((t-delay-.02)/.20)),isActive=i===active,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy)),scale=Math.min((cardW*.5+18)/Math.max(1,Math.abs(dx)),(cardH*.5+18)/Math.max(1,Math.abs(dy))),end=[cx+dx*scale,cy+dy*scale],start=[cx+dx/len*hubR,cy+dy/len*hubR];
       c.save();c.globalAlpha=.18+.82*q;c.strokeStyle=a.col;c.lineWidth=isActive?6:3;c.setLineDash([10,9]);c.lineDashOffset=-t*100-i*18;c.beginPath();c.moveTo(...start);c.lineTo(...end);c.stroke();c.setLineDash([]);
       const packet=(t*1.2+i*.31)%1,px=mix(start[0],end[0],packet),py=mix(start[1],end[1],packet);if(q>.05){glow(c,px,py,24,a.col,.65);c.fillStyle="#fff";c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();}
@@ -181,7 +181,7 @@
     if(comp==="hook-stop-question"){drawHook(c,w,h,t,scene,true);return;}if(comp==="social-cta"){drawSocialCta(c,w,h,t,scene,true);return;}
     backdrop(c,w,h,t,scene);txt(c,v.eyebrow||"رحلة الوكيل الذكي",w*.5,h*.055,23,v.palette[2],"center",w*.86,800);txt(c,scene.title,w*.5,h*.125,43,v.ink||"#fff","center",w*.86,800);line(c,[[w*.34,h*.19],[w*.66,h*.19]],v.palette[2],4);
     if(comp==="signal-neural")drawSignal(c,w,h,t,scene);else if(comp==="decision-tree")drawDecision(c,w,h,t,scene);else if(comp==="tool-orchestra")drawTools(c,w,h,t,scene);else if(comp==="verification-console")drawVerify(c,w,h,t,scene);
-    txt(c,scene.callToAction,w*.5,h*.835,24,v.subInk||v.palette[2],"center",w*.86,700);drawTimedCaption(c,w,h,t,scene,true);
+    if(comp!=="tool-orchestra")txt(c,scene.callToAction,w*.5,h*.835,24,v.subInk||v.palette[2],"center",w*.86,700);drawTimedCaption(c,w,h,t,scene,true);
   }
   function render({ctx,width,height,t,scene,frame,sceneIndex}){
     const v=scene.visual||{},portrait=height>width,comp=v.composition;if(portrait){renderPortrait(ctx,width,height,t,scene);return;}
