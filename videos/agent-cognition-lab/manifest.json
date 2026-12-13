@@ -100,5 +100,6 @@
     "voice": "ar-SA-HamedNeural",
     "portraitLayoutRequired": true,
     "humanQaStatus": "pending-human-qa"
-  }
+  },
+  "productionRelease": "v2-narrated-responsive"
 }
