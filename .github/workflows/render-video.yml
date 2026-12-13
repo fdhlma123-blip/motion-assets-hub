@@ -146,7 +146,7 @@ jobs:
           }
           for (const file of catalog.files) if (!fs.existsSync(file)) fail(`Catalog path does not exist: ${file}`);
           console.log(`Catalog OK: ${catalog.files.length} unique paths`);
-          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js","motion/layouts.js",\n      - "motion/scene-intelligence.js"]) {
+          for (const file of ["motion/easings.js","motion/text-motion.js","motion/transitions.js","motion/selector.js","motion/backgrounds.js","motion/element-motion.js","motion/layouts.js","motion/scene-intelligence.js"]) {
             if (!fs.existsSync(file)) fail(`Missing motion module: ${file}`);
             await import(`data:text/javascript;base64,${Buffer.from(fs.readFileSync(file,"utf8")).toString("base64")}`);
           }
