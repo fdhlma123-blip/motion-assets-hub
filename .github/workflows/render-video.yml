@@ -273,6 +273,8 @@ jobs:
           p="videos/agent-cognition-lab/voiceover-timing.json"
           d=json.load(open(p,encoding="utf-8"))
           assert d["policy"]["preserveAllSpeech"] and not d["policy"]["audioTrim"] and not d["policy"]["timeStretch"]
+          source=open("scripts/generate-voiceover.py",encoding="utf-8").read()
+          assert "atrim" not in source and "atempo" not in source
           assert d["scenes"][-1]["endMs"]-d["scenes"][-1]["speechEndMs"] >= 2000
           print("Audio-driven timeline verified:", d["timelineDurationMs"], "ms")
           PY
@@ -289,6 +291,27 @@ jobs:
             grep -q '"codec_name": "aac"' /tmp/sfx-audio.json
             grep -q '"sample_rate": "48000"' /tmp/sfx-audio.json
           fi
+
+      - name: Mix complete narration with generated SFX and validate loudness
+        if: matrix.project == 'agent-cognition-lab'
+        run: |
+          ffmpeg -y -v error -i "videos/agent-cognition-lab/voice-timeline.wav" -i "videos/agent-cognition-lab/sfx.wav" \
+            -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-15:TP=-1.0:LRA=7:linear=false[out]" \
+            -map "[out]" -ar 48000 -ac 2 "videos/agent-cognition-lab/final-audio.wav"
+          ffmpeg -hide_banner -i "videos/agent-cognition-lab/final-audio.wav" -af loudnorm=I=-15:TP=-1:LRA=7:print_format=json -f null - 2> /tmp/loudness.json
+          python3 - <<'PY'
+          import json,re,subprocess
+          p="videos/agent-cognition-lab/final-audio.wav"
+          log=open("/tmp/loudness.json").read()
+          vals={k:float(v) for k,v in re.findall(r'"(input_i|input_tp)":\s*"(-?[0-9.]+)"',log)}
+          assert "input_i" in vals and "input_tp" in vals, log
+          assert -16.0 <= vals["input_i"] <= -14.0, vals
+          assert -1.3 <= vals["input_tp"] <= -0.8, vals
+          d=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p],text=True))
+          t=json.load(open("videos/agent-cognition-lab/voiceover-timing.json",encoding="utf-8"))
+          assert abs(d-t["timelineDurationMs"]/1000)<0.03,(d,t["timelineDurationMs"])
+          print(json.dumps({"integratedLufs":vals["input_i"],"truePeakDbtp":vals["input_tp"],"durationSeconds":d}))
+          PY
 
       - name: Render MP4 and visual QA
         env:
