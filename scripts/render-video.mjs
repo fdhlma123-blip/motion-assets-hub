@@ -312,7 +312,6 @@ for (let si = 0; si < sceneData.length; si++) {
       // Five true structural compositions selected by the seeded project plan.
       const layout=layoutGeometry;
       const sceneType = entry.sceneType || s.sceneType || "modular-reveal";
-      const smartScene = SCENE_TYPES.includes(sceneType);
       drawTextBlock(title,layout.title.y,layout.title.maxLines,titleFontBase,"700",ink,titleFontBase*1.2,layout.title.maxWidth,elementStates.title,layout.title.x,layout.title.align);
       drawTextBlock(subtitle,layout.subtitle.y,layout.subtitle.maxLines,subtitleFontBase,"600",mutedInk,subtitleFontBase*1.28,layout.subtitle.maxWidth,elementStates.subtitle,layout.subtitle.x,layout.subtitle.align);
 
