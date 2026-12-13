@@ -94,27 +94,14 @@
     for(let i=0;i<3;i++){const a=(t*1.2+i/3)%1,x=mix(cx+r*1.1,outX-115,a);glow(c,x,cy,22,p[3],.8);}
   }
   function drawDecision(c,w,h,t,scene){
-    const p=scene.visual.palette,rootX=w*.83,rootY=h*.55;
-    glow(c,w*.52,h*.55,460,p[2],.16);
-    // Decision root is a rotating diamond; branches are drawn independently.
-    c.save();c.translate(rootX,rootY);c.rotate(Math.PI/4+Math.sin(t*1.4)*.08);
-    rr(c,-62,-62,124,124,20,p[1],p[2]);c.restore();
-    txt(c,"الأمر",rootX,rootY,26,"#FFF8E9");
-    const branches=[{y:.29,label:"تنفيذ مباشر",sub:"مخاطرة أعلى",color:"#D96A58",active:false},{y:.51,label:"تحليل الخيارات",sub:"مسار مختار",color:p[2],active:true},{y:.72,label:"طلب توضيح",sub:"معلومات ناقصة",color:"#B78B53",active:false}];
-    branches.forEach((b,i)=>{
-      const x=w*.22,y=h*b.y,progress=ease(clamp((t-.12-i*.06)/.58));
-      const end=[x+210,y],start=[rootX-72,rootY],cp1=[w*.69,rootY+(y-rootY)*.18],cp2=[w*.43,y];
-      c.save();c.globalAlpha=b.active?1:.46;c.strokeStyle=b.color;c.lineWidth=b.active?8:4;c.lineCap="round";
-      c.beginPath();c.moveTo(...start);c.bezierCurveTo(...cp1,...cp2,...end);c.stroke();
-      const point=cubic(start,cp1,cp2,end,(t*1.15+i*.22)%1);
-      glow(c,point[0],point[1],b.active?48:24,b.color,.72);
-      rr(c,x-8,y-53,400,106,22,b.active?"rgba(13,63,57,.94)":"rgba(49,39,33,.88)",b.color);
-      txt(c,b.label,x+190,y-12,27,"#FFF9EC");txt(c,b.sub,x+190,y+25,18,b.color);
-      c.restore();
-      if(b.active){c.save();c.strokeStyle="#E8FFD8";c.lineWidth=5;c.beginPath();c.arc(x+355,y,18,0,Math.PI*2*progress);c.stroke();c.restore();}
-    });
-    // Tiny decision criteria orbit around the chosen branch.
-    ["الهدف","الوقت","الأمان"].forEach((s,i)=>{const x=w*(.32+i*.13),y=h*.88+Math.sin(t*2+i)*8;rr(c,x-68,y-24,136,48,14,"rgba(255,248,231,.9)","rgba(122,83,48,.35)");txt(c,s,x,y,18,"#65462D");});
+    const p=scene.visual.palette,portrait=h>w,cx=w*.5,rootY=h*(portrait?.265:.55),active=1,pulse=.72+.28*Math.sin(t*10);
+    const branches=[{y:portrait?.405:.29,label:"تنفيذ مباشر",sub:"مخاطرة أعلى",color:"#D96A58"},{y:portrait?.555:.51,label:"تحليل الخيارات",sub:"المسار المختار",color:p[2]},{y:portrait?.705:.72,label:"طلب توضيح",sub:"معلومات ناقصة",color:"#B78B53"}];
+    glow(c,cx,rootY,portrait?180:460,p[2],.14);
+    if(portrait){rr(c,w*.36,rootY-34,w*.28,68,18,p[1],p[2]);txt(c,"الأمر",cx,rootY,25,"#FFF8E9");
+      branches.forEach((b,i)=>{const y=h*b.y,top=y-48;c.save();c.globalAlpha=i===active?1:.28;c.strokeStyle=b.color;c.lineWidth=i===active?6:3;c.beginPath();c.moveTo(cx,rootY+35);c.bezierCurveTo(cx,rootY+65,cx,top-28,cx,top-3);c.stroke();c.restore();rr(c,w*.13,top,w*.74,96,20,i===active?"rgba(24,78,65,.98)":"rgba(54,40,29,.90)",b.color);if(i===active){glow(c,cx,y,105,b.color,.24*pulse);c.save();c.strokeStyle="#FFF1B8";c.lineWidth=4;c.globalAlpha=.6+.4*pulse;c.strokeRect(w*.13+3,top+3,w*.74-6,90);c.restore();}txt(c,b.label,cx,y-8,25,"#FFF8E9");txt(c,b.sub,cx,y+24,19,i===active?"#D9FFE9":"#B9A68D");});
+    }else{const rootX=w*.83;rr(c,rootX-58,rootY-58,116,116,20,p[1],p[2]);txt(c,"الأمر",rootX,rootY,25,"#FFF8E9");
+      branches.forEach((b,i)=>{const x=w*.22,y=h*b.y,left=x-8,right=x+392,top=y-53;c.save();c.globalAlpha=i===active?1:.25;c.strokeStyle=b.color;c.lineWidth=i===active?8:4;c.lineCap="round";c.beginPath();c.moveTo(rootX-58,rootY);c.bezierCurveTo(rootX-150,rootY+(y-rootY)*.18,right+90,y,right,y);c.stroke();c.restore();rr(c,left,top,400,106,22,i===active?"rgba(13,63,57,.97)":"rgba(49,39,33,.78)",b.color);if(i===active){glow(c,x+190,y,170,b.color,.20*pulse);c.save();c.strokeStyle="#FFF1B8";c.lineWidth=4;c.globalAlpha=.55+.45*pulse;c.strokeRect(left+3,top+3,394,100);c.restore();}txt(c,b.label,x+190,y-12,27,"#FFF9EC");txt(c,b.sub,x+190,y+25,18,i===active?"#D9FFE9":"#B9A68D");});
+    }
   }
   function drawToolIcon(c,type,x,y,color){
     c.save();c.translate(x,y);c.strokeStyle=color;c.fillStyle="rgba(255,255,255,.06)";c.lineWidth=5;
@@ -125,25 +112,16 @@
     c.restore();
   }
   function drawTools(c,w,h,t,scene){
-    const p=scene.visual.palette,cx=w*.5,cy=h*.56;
-    glow(c,cx,cy,330,p[2],.22);
-    const tools=[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
-    tools.forEach((a,i)=>{
-      const x=w*a.x,y=h*a.y,delay=i*.12,q=ease(clamp((t-delay-.06)/.38));
-      const start=[cx,cy],end=[x,y],bend=[mix(cx,x,.52),mix(cy,y,.5)+(i%2?80:-80)];
-      c.save();c.globalAlpha=.25+.75*q;c.strokeStyle=a.col;c.lineWidth=5;c.setLineDash([12,10]);c.lineDashOffset=-t*95-i*22;
-      c.beginPath();c.moveTo(...start);c.quadraticCurveTo(...bend,...end);c.stroke();c.setLineDash([]);
-      const pos=[mix(cx,x,(t*1.4+i*.24)%1),mix(cy,y,(t*1.4+i*.24)%1)];
-      glow(c,pos[0],pos[1],38,a.col,.7);c.fillStyle="#FFFFFF";c.beginPath();c.arc(pos[0],pos[1],6,0,Math.PI*2);c.fill();
-      c.translate(x,y+(1-q)*70);c.rotate((1-q)*(.18-i*.1));rr(c,-140,-72,280,144,24,"rgba(8,25,43,.94)",a.col);
-      drawToolIcon(c,a.type,0,-10,a.col);txt(c,a.name,0,48,22,"#F4FAFF");
-      c.restore();
+    const p=scene.visual.palette,portrait=h>w,cx=w*.5,cy=h*(portrait?.39:.56),active=Math.min(3,Math.floor(clamp(t)*4)),pulse=.7+.3*Math.sin(t*13);
+    const nodes=portrait?[{x:.5,y:.56,name:"المتصفح",type:"browser",col:p[2]},{x:.5,y:.68,name:"الطرفية",type:"terminal",col:p[3]},{x:.5,y:.80,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.5,y:.91,name:"واجهات API",type:"api",col:"#FFB3A0"}]:[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
+    const hubR=portrait?72:130,cardW=portrait?w*.70:280,cardH=portrait?88:144;glow(c,cx,cy,portrait?170:330,p[2],.20);
+    nodes.forEach((a,i)=>{const x=w*a.x,y=h*a.y,delay=i*.23,q=ease(clamp((t-delay-.02)/.20)),isActive=i===active,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy)),scale=Math.min((cardW*.5+18)/Math.max(1,Math.abs(dx)),(cardH*.5+18)/Math.max(1,Math.abs(dy))),end=[cx+dx*scale,cy+dy*scale],start=[cx+dx/len*hubR,cy+dy/len*hubR];
+      c.save();c.globalAlpha=.18+.82*q;c.strokeStyle=a.col;c.lineWidth=isActive?6:3;c.setLineDash([10,9]);c.lineDashOffset=-t*100-i*18;c.beginPath();c.moveTo(...start);c.lineTo(...end);c.stroke();c.setLineDash([]);
+      const packet=(t*1.2+i*.31)%1,px=mix(start[0],end[0],packet),py=mix(start[1],end[1],packet);if(q>.05){glow(c,px,py,24,a.col,.65);c.fillStyle="#fff";c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();}
+      const left=x-cardW/2,top=y-cardH/2;rr(c,left,top,cardW,cardH,portrait?18:24,"rgba(8,25,43,.97)",a.col);if(isActive&&q>.8){glow(c,x,y,portrait?90:145,a.col,.25*pulse);c.strokeStyle="#FFFFFF";c.lineWidth=4;c.globalAlpha=.55+.45*pulse;c.strokeRect(left+3,top+3,cardW-6,cardH-6);}
+      drawToolIcon(c,a.type,x,y-(portrait?10:10),a.col);txt(c,a.name,x,y+(portrait?28:48),portrait?26:22,"#F4FAFF");if(isActive&&q>.8){c.fillStyle=a.col;c.beginPath();c.arc(x+cardW*.38,y-cardH*.32,7,0,Math.PI*2);c.fill();}c.restore();
     });
-    c.save();c.translate(cx,cy);const r=130+Math.sin(t*3)*8;
-    c.strokeStyle=p[2];c.lineWidth=8;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
-    c.fillStyle="#101C34";c.beginPath();c.arc(0,0,r*.83,0,Math.PI*2);c.fill();
-    for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.22;c.fillStyle=i%2?p[3]:p[2];c.beginPath();c.arc(Math.cos(a)*r*.65,Math.sin(a)*r*.65,7,0,Math.PI*2);c.fill();}
-    txt(c,"AGENT",0,-8,36,"#FFFFFF","center",220,900);txt(c,"تنسيق الأدوات",0,36,18,p[2]);c.restore();
+    c.save();c.translate(cx,cy);const r=hubR+Math.sin(t*4)*5;c.strokeStyle=p[2];c.lineWidth=portrait?5:8;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();c.fillStyle="#101C34";c.beginPath();c.arc(0,0,r*.82,0,Math.PI*2);c.fill();txt(c,"AGENT",0,-6,portrait?24:36,"#FFFFFF","center",portrait?120:220,900);txt(c,"تنسيق الأدوات",0,portrait?22:36,portrait?14:18,p[2]);c.restore();
   }
   function drawVerify(c,w,h,t,scene){
     const p=scene.visual.palette,progress=ease(clamp((t-.08)/.78));
