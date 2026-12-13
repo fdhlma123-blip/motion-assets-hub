@@ -1,5 +1,5 @@
 (() => {
-  const ID = "agent-neural-forge-v1";
+  const ID = "agent-neural-forge-v2";
   const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
   const ease = v => { v=clamp(v); return v*v*(3-2*v); };
   const mix = (a,b,t) => a+(b-a)*t;
@@ -175,23 +175,49 @@
     }
     const scanX=mix(x,x+tw,(t*1.3)%1);c.fillStyle="rgba(115,238,218,.18)";c.fillRect(scanX,y+60,3,th-80);
   }
+  function renderPortrait(c,w,h,t,scene){
+    const p=scene.visual.palette,col=p[2],cx=w*.5,comp=scene.visual.composition;
+    backdrop(c,w,h,t,scene);
+    txt(c,scene.visual.eyebrow||"رحلة الوكيل الذكي",cx,h*.055,23,col,"center",w*.86,800);
+    txt(c,scene.title,cx,h*.125,43,scene.visual.ink||"#fff","center",w*.86,800);
+    line(c,[[w*.34,h*.19],[w*.66,h*.19]],col,4);
+    if(comp==="signal-neural"){
+      ["الهدف","السياق","القيود"].forEach((v,i)=>{const y=h*(.26+i*.075);rr(c,w*.32,y-25,w*.36,50,16,"rgba(7,35,48,.94)",col);txt(c,v,cx,y,22,"#E9FFFB");line(c,[[cx,y+26],[cx,h*.49-95]],col,3);});
+      const cy=h*.53,r=w*.19;glow(c,cx,cy,r*2.2,col,.22);c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle="#123F4A";c.fill();c.strokeStyle=col;c.lineWidth=5;c.stroke();
+      for(let i=0;i<19;i++){const a=i*2.399,rrr=r*(.12+(i%5)*.15),x=cx+Math.cos(a)*rrr,y=cy+Math.sin(a)*rrr;c.fillStyle=i%3?"#D8FFF6":p[3];c.beginPath();c.arc(x,y,5+(i%3),0,Math.PI*2);c.fill();}
+      txt(c,"مهمة قابلة للتنفيذ",cx,h*.70,25,scene.visual.subInk||col);
+    }else if(comp==="decision-tree"){
+      rr(c,w*.39,h*.235,w*.22,72,18,p[1],col);txt(c,"الأمر",cx,h*.27,25,scene.visual.ink);
+      const rows=[["تنفيذ مباشر","مخاطرة أعلى"],["تحليل الخيارات","المسار المختار"],["طلب توضيح","معلومات ناقصة"]];
+      rows.forEach((a,i)=>{const y=h*(.40+i*.13),active=i===1;line(c,[[cx,h*.31],[cx,y-42]],active?col:"#A98762",active?6:3);rr(c,w*.17,y-39,w*.66,78,18,active?"rgba(35,81,67,.96)":"rgba(58,42,30,.92)",active?col:"#92704F");txt(c,a[0],cx,y-8,23,"#FFF7E8");txt(c,a[1],cx,y+20,17,active?col:"#D4B18A");});
+    }else if(comp==="tool-orchestra"){
+      const cy=h*.43,r=w*.15;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle="#102A3C";c.fill();c.strokeStyle=col;c.lineWidth=7;c.stroke();txt(c,"AGENT",cx,cy-8,28,"#fff");txt(c,"تنسيق الأدوات",cx,cy+24,17,col);
+      const items=[["المتصفح",w*.27,h*.66],["الطرفية",w*.73,h*.66],["الملفات",w*.27,h*.78],["واجهات API",w*.73,h*.78]];
+      items.forEach((a,i)=>{line(c,[[cx,cy+r*.75],[a[1],a[2]-30]],col,3);rr(c,a[1]-w*.19,a[2]-31,w*.38,62,15,"rgba(6,27,43,.96)",i%2?p[3]:col);txt(c,a[0],a[1],a[2],21,"#F0FFFD");});
+    }else{
+      const x=w*.12,y=h*.27,pw=w*.76,ph=h*.35;rr(c,x,y,pw,ph,20,"rgba(5,15,27,.94)","rgba(105,224,210,.6)");
+      ["فهم الطلب","اختيار الأداة","تنفيذ الإجراء","فحص النتيجة"].forEach((v,i)=>{const yy=y+ph*(.17+i*.21),done=t>(i+1)/4;txt(c,v,x+pw*.48,yy,21,"#F2F7FA");c.beginPath();c.arc(x+pw*.86,yy,12,0,Math.PI*2);c.fillStyle=done?col:"#40515C";c.fill();if(done)txt(c,"✓",x+pw*.86,yy,16,"#062A28");});
+      const cy=h*.73,r=w*.12;c.beginPath();c.arc(cx,cy,r,-Math.PI*.5,-Math.PI*.5+Math.PI*2*ease(t));c.strokeStyle=col;c.lineWidth=16;c.stroke();txt(c,Math.round(ease(t)*100)+"%",cx,cy,36,"#fff");
+    }
+    txt(c,scene.callToAction,cx,h*.845,24,scene.visual.subInk||col,"center",w*.86,700);
+    const words=String(scene.narration||"").split(/\\s+/),lines=[];let row="";c.font='22px "Noto Sans Arabic",sans-serif';
+    for(const word of words){const next=row?row+" "+word:word;if(c.measureText(next).width>w*.78&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
+    const shown=lines.slice(0,3),lh=31,cy=h*.925;rr(c,w*.07,cy-shown.length*lh/2-15,w*.86,shown.length*lh+30,16,"rgba(2,9,17,.88)","rgba(255,255,255,.14)");
+    shown.forEach((v,i)=>txt(c,v,cx,cy-(shown.length-1)*lh/2+i*lh,21,"#F7FAFC","center",w*.80,600));
+  }
   function render({ctx,width,height,t,scene,frame,sceneIndex}){
+    if(height>width){renderPortrait(ctx,width,height,t,scene);return;}
     const v=scene.visual||{};backdrop(ctx,width,height,t,scene);header(ctx,width,scene);
     if(v.composition==="signal-neural")drawSignal(ctx,width,height,t,scene);
     else if(v.composition==="decision-tree")drawDecision(ctx,width,height,t,scene);
     else if(v.composition==="tool-orchestra")drawTools(ctx,width,height,t,scene);
     else if(v.composition==="verification-console")drawVerify(ctx,width,height,t,scene);
-    // Bespoke per-scene transition language: radial pulse, branch trace, cable snap, scan sweep.
+    const words=String(scene.narration||"").split(/\\s+/),lines=[];let row="";ctx.font='22px "Noto Sans Arabic",sans-serif';
+    for(const word of words){const next=row?row+" "+word:word;if(ctx.measureText(next).width>width*.76&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
+    const shown=lines.slice(0,2),lh=30,cy=height*.925;rr(ctx,width*.09,cy-shown.length*lh/2-14,width*.82,shown.length*lh+28,16,"rgba(2,9,17,.86)","rgba(255,255,255,.14)");
+    shown.forEach((v,i)=>txt(ctx,v,width*.5,cy-(shown.length-1)*lh/2+i*lh,20,"#F7FAFC","center",width*.78,600));
     const q=clamp(t/.18),alpha=1-ease(q);
-    if(alpha>.001){ctx.save();ctx.globalAlpha=alpha*.34;ctx.strokeStyle=v.palette[2];ctx.lineWidth=8;
-      if(v.composition==="signal-neural"){ctx.beginPath();ctx.arc(width*.54,height*.55,80+q*560,0,Math.PI*2);ctx.stroke();}
-      else if(v.composition==="decision-tree"){ctx.beginPath();ctx.moveTo(width*.83,height*.55);ctx.lineTo(mix(width*.83,width*.2,q),height*.55);ctx.stroke();}
-      else if(v.composition==="tool-orchestra"){for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(width*.5,height*.56,80+q*180+i*22,0,Math.PI*2);ctx.stroke();}}
-      else{ctx.fillStyle=v.palette[2];ctx.fillRect(width*(1-q),height*.24,width*.012,height*.58);}
-      ctx.restore();
-    }
-    // Scene-specific exit marks are not inherited from a shared transition preset.
-    if(t>.88){const a=ease((t-.88)/.12);ctx.save();ctx.globalAlpha=a*.42;ctx.fillStyle=v.palette[3];ctx.fillRect(0,0,width*a,height);ctx.restore();}
+    if(alpha>.001){ctx.save();ctx.globalAlpha=alpha*.28;ctx.strokeStyle=v.palette[2];ctx.lineWidth=8;ctx.beginPath();ctx.arc(width*.5,height*.55,80+q*560,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
   window.__projectDirector={id:ID,render};
 })();
