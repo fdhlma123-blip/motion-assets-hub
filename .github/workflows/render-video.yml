@@ -165,6 +165,19 @@ jobs:
           const root = path.join("videos",project);
           const manifest = JSON.parse(fs.readFileSync(path.join(root,"manifest.json"),"utf8"));
           if (!Array.isArray(manifest.scenes) || !manifest.scenes.length) fail("manifest.scenes must be non-empty");
+          if (manifest.visualEngine?.mode === "bespoke-project-director") {
+            if (!manifest.visualEngine.identity || !manifest.visualEngine.director) fail("Bespoke director requires identity and director file");
+            const directorPath=path.join(root,manifest.visualEngine.director);
+            if (!fs.existsSync(directorPath)) fail("Project-specific director file is missing: "+directorPath);
+            const source=fs.readFileSync(directorPath,"utf8");
+            if (!source.includes("window.__projectDirector") || !source.includes(manifest.visualEngine.identity)) fail("Director source does not expose the declared identity");
+            for(const name of fs.readdirSync("videos").filter(x=>x!==project)){
+              const otherPath=path.join("videos",name,"manifest.json");
+              if(!fs.existsSync(otherPath))continue;
+              const other=JSON.parse(fs.readFileSync(otherPath,"utf8"));
+              if(other.visualEngine?.identity===manifest.visualEngine.identity)fail("Visual director identity reused by "+name);
+            }
+          }
           const plan = JSON.parse(fs.readFileSync(path.join(root,"project-manifest.json"),"utf8"));
           if(plan.project!==project || !plan.identity || !plan.scenePlans) fail("Missing or mismatched project-manifest");
           const roles=["title","subtitle","cards","icons","shapes","background"];
@@ -184,6 +197,14 @@ jobs:
             for(const role of roles)if(!shot.elementMotion?.[role]?.enter?.type || !shot.elementMotion?.[role]?.exit?.type)fail("Missing independent "+role+" choreography in "+scene.id);
             for(const asset of shot.assets||[])if(!catalogFiles.has(asset.path)||!fs.existsSync(asset.path))fail("Planned asset missing/unindexed: "+asset.path);
             loaded.push({scene,shot});
+          }
+          if (manifest.visualEngine?.mode === "bespoke-project-director") {
+            const compositions=loaded.map(x=>x.scene.visual?.composition).filter(Boolean);
+            if(compositions.length!==loaded.length)fail("Every bespoke scene must declare a visual composition");
+            if(new Set(compositions).size!==compositions.length)fail("Bespoke project repeats a scene composition");
+            for(const {scene} of loaded){
+              if(!scene.visual?.style || !Array.isArray(scene.visual.palette) || scene.visual.palette.length<3)fail("Bespoke scene needs its own procedural style and palette: "+scene.id);
+            }
           }
           const seenAssets=new Set(),seenLayouts=new Set(),seenPalettes=new Set();
           for(let i=0;i<loaded.length;i++){
