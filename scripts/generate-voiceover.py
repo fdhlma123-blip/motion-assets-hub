@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory() as td:
                 start = round(float(match.group(1)) * ratio, 6)
                 end = round(float(match.group(2)) * ratio, 6)
                 return f"start:{start:g},end:{end:g}"
-            retimed = re.sub(r'start:(\d+(?:\.\d+)?),end:(\d+(?:\.\d+)?)',retime_caption,captions_match.group(1))
+            retimed = re.sub(r'start:(\d+(?:\.\d+)?|\.\d+),end:(\d+(?:\.\d+)?|\.\d+)',retime_caption,captions_match.group(1))
             if retimed == captions_match.group(1):
                 raise SystemExit(f"No valid caption intervals found in {rel}")
             source = source[:captions_match.start(1)] + retimed + source[captions_match.end(1):]
