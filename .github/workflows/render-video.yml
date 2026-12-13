@@ -37,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       render_matrix: ${{ steps.set.outputs.render_matrix }}
+      should_render: ${{ steps.set.outputs.should_render }}
     steps:
       - name: Checkout repository for changed-project discovery
         uses: actions/checkout@v4
@@ -52,35 +53,43 @@ jobs:
         run: |
           if [[ "$EVENT_NAME" == "push" ]]; then
             CHANGED="$(git diff --name-only "$GITHUB_SHA^" "$GITHUB_SHA")"
-            PROJECTS="$(printf '%s\n' "$CHANGED" | awk -F/ '$1=="videos" && NF>2 {print $2}' | sort -u | jq -R . | jq -s -c .)"
-            if [[ "$PROJECTS" == "[]" ]]; then
-              if printf '%s\n' "$CHANGED" | grep -Eq '^(catalog\.json|motion/|scripts/render-video\.mjs|scripts/generate-sfx\.py|scripts/plan-projects?\.mjs)'; then
-                PROJECTS="$(find videos -mindepth 2 -maxdepth 2 -name manifest.json -print0 | while IFS= read -r -d '' file; do if jq -e '.seededComposition == true' "$file" >/dev/null; then dirname "$file" | sed 's#^videos/##'; fi; done | sort -u | jq -R . | jq -s -c .)"
-              else
-                PROJECTS='["hook-3s"]'
-              fi
+            PROJECTS="$(printf "%s\n" "$CHANGED" | grep -E "^videos/[^/]+/" | cut -d/ -f2 | sort -u || true)"
+            COUNT="$(printf "%s\n" "$PROJECTS" | sed "/^$/d" | wc -l)"
+            if [[ "$COUNT" -gt 1 ]]; then
+              echo "::error::One commit may render only one video project. Split project changes into separate commits."
+              exit 1
+            elif [[ "$COUNT" -eq 0 ]]; then
+              MATRIX="[]"
+              SHOULD_RENDER=false
+            else
+              PROJECT="$(printf "%s\n" "$PROJECTS" | head -n1)"
+              MATRIX="$(jq -cn --arg p "$PROJECT" "[{project:\$p,aspect:\"16:9\",artifact_aspect:\"16-9\"}]")"
+              SHOULD_RENDER=true
             fi
-            MATRIX="$(jq -cn --argjson ps "$PROJECTS" '($ps | map({project:., aspect:"16:9", artifact_aspect:"16-9"})) + ($ps | map(select(.=="hook-3s") | {project:., aspect:"9:16", artifact_aspect:"9-16"}))')"
-            echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
           else
             if [[ ! "$INPUT_PROJECT" =~ ^[a-zA-Z0-9._-]+$ ]]; then
               echo "::error::Invalid project name"; exit 1
             fi
             ASPECT="${INPUT_ASPECT:-16:9}"
             ARTIFACT_ASPECT="${ASPECT//:/-}"
-            MATRIX="$(jq -cn --arg p "$INPUT_PROJECT" --arg a "$ASPECT" --arg aa "$ARTIFACT_ASPECT" '[{project:$p,aspect:$a,artifact_aspect:$aa}]')"
-            echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+            MATRIX="$(jq -cn --arg p "$INPUT_PROJECT" --arg a "$ASPECT" --arg aa "$ARTIFACT_ASPECT" "[{project:\$p,aspect:\$a,artifact_aspect:\$aa}]")"
+            SHOULD_RENDER=true
           fi
+          echo "render_matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "should_render=$SHOULD_RENDER" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js for deterministic project planning
+        if: steps.set.outputs.should_render == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Generate globally unique project manifests
+        if: steps.set.outputs.should_render == 'true'
         run: node scripts/plan-projects.mjs
 
       - name: Upload project identity plans
+        if: steps.set.outputs.should_render == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: project-plans
@@ -90,6 +99,7 @@ jobs:
 
   render:
     needs: choose-projects
+    if: needs.choose-projects.outputs.should_render == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
