@@ -124,7 +124,16 @@ for (let si = 0; si < sceneData.length; si++) {
   const hasPointCards = Array.isArray(entry.scene.points) && entry.scene.points.length > 0;
   const visualAssetCount = sceneAssets.filter(a => a.src && /\.(svg|png|jpe?g|webp)$/i.test(a.path)).length;
   const rolePlan=entry.plan.elementMotion||{};
-  const layoutGeometry=getLayoutGeometry(entry.plan.layout,width,height,(entry.scene.points||[]).length);
+  const sceneType=entry.sceneType || entry.scene.sceneType || "modular-reveal";
+  const smartScene=SCENE_TYPES.includes(sceneType);
+  const layoutGeometry=getLayoutGeometry(entry.plan.layout,width,height,smartScene?0:(entry.scene.points||[]).length);
+  // Smart scenes own the complete composition: reserve a dedicated header band
+  // and keep every visual metaphor below it, with a protected caption band.
+  if(smartScene){
+    layoutGeometry.title={...layoutGeometry.title,x:width*.5,y:height*.105,maxLines:2,maxWidth:width*.82,align:"center"};
+    layoutGeometry.subtitle={...layoutGeometry.subtitle,x:width*.5,y:height*.215,maxLines:2,maxWidth:width*.78,align:"center"};
+    layoutGeometry.focus={...layoutGeometry.focus,x:width*.5,y:height*.57,size:Math.min(width,height)*.16};
+  }
   // Keep a deliberate vertical buffer between compact card rows and subtitle captions.
   if(entry.scene.id==="opening-three-seconds"||entry.scene.id==="every-second-counts"||entry.plan.layout==="minimal-center"){
     const cardBottom=Math.max(0,...layoutGeometry.cards.map(r=>r.y+r.h));
@@ -302,10 +311,12 @@ for (let si = 0; si < sceneData.length; si++) {
 
       // Five true structural compositions selected by the seeded project plan.
       const layout=layoutGeometry;
+      const sceneType = entry.sceneType || s.sceneType || "modular-reveal";
+      const smartScene = SCENE_TYPES.includes(sceneType);
       drawTextBlock(title,layout.title.y,layout.title.maxLines,titleFontBase,"700",ink,titleFontBase*1.2,layout.title.maxWidth,elementStates.title,layout.title.x,layout.title.align);
       drawTextBlock(subtitle,layout.subtitle.y,layout.subtitle.maxLines,subtitleFontBase,"600",mutedInk,subtitleFontBase*1.28,layout.subtitle.maxWidth,elementStates.subtitle,layout.subtitle.x,layout.subtitle.align);
 
-      const shapeItem=assets.find(a=>a.type==="shape"&&a.src&&imageMap[a.path]);
+      const shapeItem=smartScene?null:assets.find(a=>a.type==="shape"&&a.src&&imageMap[a.path]);
       if(shapeItem){
         const idx=assets.indexOf(shapeItem),img=imageMap[shapeItem.path],st=elementStates.assets[idx]||{},f=layout.focus;
         ctx.save();ctx.globalAlpha*=.28*(st.opacity??1);ctx.translate(f.x+(st.x||0),f.y+(st.y||0));ctx.rotate(st.rotation||0);ctx.scale(st.scale??1,st.scale??1);
@@ -332,7 +343,7 @@ for (let si = 0; si < sceneData.length; si++) {
         const lines=splitLines(String(point.label||""),textW,ctx.font).slice(0,2),lineGap=fs*1.14,startY=y+h/2-(lines.length-1)*lineGap/2;
         lines.forEach((line,j)=>{ctx.lineWidth=2;ctx.strokeStyle=lightBackground?"rgba(255,255,255,.85)":"rgba(0,0,0,.55)";ctx.strokeText(line,textX,startY+j*lineGap,textW);ctx.fillText(line,textX,startY+j*lineGap,textW);});ctx.restore();
       };
-      if(layout.layout==="hero-number"){
+      if(!smartScene && layout.layout==="hero-number"){
         const f=layout.focus,hero=points.find(p=>p.value||p.number),icon=iconAssets[0]?imageMap[iconAssets[0].path]:null;
         if(hero){ctx.save();ctx.globalAlpha*=elementStates.cards[0]?.opacity??1;ctx.fillStyle=ink;ctx.font="900 "+Math.round(f.size*.82)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="ltr";ctx.fillText(String(hero.value||hero.number),f.x,f.y,f.size*2.2);ctx.restore();}
         else if(icon){ctx.save();ctx.globalAlpha*=elementStates.icons[0]?.opacity??1;ctx.filter=lightBackground?"brightness(.42)":"brightness(0) invert(1)";const ir=Math.min(f.size/icon.width,f.size/icon.height);ctx.drawImage(icon,f.x-f.size/2,f.y-f.size/2,f.size,f.size);ctx.restore();}
@@ -345,8 +356,8 @@ for (let si = 0; si < sceneData.length; si++) {
         points.forEach((p,i)=>drawPoint(p,i,layout.cards[i],layout.layout==="split-rtl"));
       }
 
-      // Visual Storytelling Engine: scene-specific visual metaphors, composed from primitives.
-      const sceneType = entry.sceneType || s.sceneType || "modular-reveal";
+      // Visual Storytelling Engine: each smart scene is a self-contained composition.
+      // Legacy cards, point labels and catalog shape overlays are intentionally excluded.
       const sceneEase = ease(t * 1.7);
       const drawPanel = (x,y,w,h,fill=panelFill,stroke=panelStroke,r=24) => {
         ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;roundRect(x,y,w,h,r);ctx.fill();ctx.stroke();
