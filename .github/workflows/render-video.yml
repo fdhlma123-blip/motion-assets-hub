@@ -258,7 +258,9 @@ jobs:
 
       - name: Install Arabic voice generator
         if: matrix.project == 'agent-cognition-lab'
-        run: python3 -m pip install --user --break-system-packages edge-tts
+        run: |
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Generate original SFX from manifest timeline
         env:
