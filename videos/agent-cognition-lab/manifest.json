@@ -101,5 +101,6 @@
     "portraitLayoutRequired": true,
     "humanQaStatus": "pending-human-qa"
   },
-  "productionRelease": "v2-narrated-responsive"
+  "productionRelease": "v2-narrated-responsive",
+  "productionBuild": "v2.1"
 }
