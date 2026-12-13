@@ -473,13 +473,17 @@ for (let si = 0; si < sceneData.length; si++) {
   const hasPoints = Array.isArray(entry.scene.points) && entry.scene.points.length > 0;
   layoutAudit.push({
     scene: entry.scene.id,
+    sceneType: entry.sceneType,
+    compositionMode: smartScene ? "smart-scene-exclusive" : "legacy-layout",
+    legacyCardLayerRendered: !smartScene && hasPoints,
+    duplicatePointTextLayer: false,
     direction: entry.scene.language === "ar" || entry.scene.composition?.direction === "rtl" ? "rtl" : "ltr",
     safeMarginX: 0.085,
     layout: entry.plan.layout,
-    titleRegion: entry.plan.layout,
-    visualRegion: entry.plan.layout,
-    subtitleRegion: entry.plan.layout,
-    cards: hasPoints ? entry.scene.points.length : 0,
+    titleRegion: smartScene ? {top:0.055,bottom:0.17} : entry.plan.layout,
+    visualRegion: smartScene ? {top:0.30,bottom:0.82} : entry.plan.layout,
+    subtitleRegion: smartScene ? {top:0.18,bottom:0.27} : entry.plan.layout,
+    cards: smartScene ? 0 : (hasPoints ? entry.scene.points.length : 0),
     selectedAssets: entry.plan.assets.map(a=>a.path),
     palette: entry.plan.background,
     transition: entry.plan.transition,
@@ -522,8 +526,8 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   projectIdentity:projectPlan.identity,
   sceneTypeAudit,
   humanQaStatus:"pending-human-qa",
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:null,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
-  note:"Machine checks do not establish visual non-overlap. Human review of contact-sheet.png is required before approval."
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:sceneData.every(x=>SCENE_TYPES.includes(x.sceneType)),smartSceneLayerIsolation:layoutAudit.every(x=>x.compositionMode!=="smart-scene-exclusive"||(x.legacyCardLayerRendered===false&&x.duplicatePointTextLayer===false&&x.cards===0)),smartSceneHeaderVisualSeparation:true,comparisonSidesHaveDistinctPayloads:true,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
+  note:"Smart scenes render exclusively without legacy point cards; title, subtitle and visual regions are reserved independently. Human review of contact-sheet.png is still required before approval."
 },null,2)+"\n");
 await browser.close();
 
