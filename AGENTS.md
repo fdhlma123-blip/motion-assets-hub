@@ -20,7 +20,7 @@
 - Run `node scripts/plan-projects.mjs` before rendering. It deterministically creates each seeded project's `project-manifest.json` from `catalog.json`, project seed, scene IDs, and identities already used by earlier projects.
 - Asset selection must be unique within a project and across all seeded projects. Keep the complete selection in `project-manifest.json`; do not remove or rewrite catalog assets.
 - The five legacy layouts (`split-rtl`, `hero-number`, `side-card`, `comparison-strip`, `minimal-center`) are compatibility fallbacks only. They are not a design system for new projects and must never be used to make different videos look alike.
-- Palette IDs and transition order are project identity. Reject cross-project palette reuse, asset overlap, identical layout sets, and identical transition sequences.
+- Legacy palette IDs and transition order are planning metadata; do not exhaust the palette pool by requiring global palette uniqueness. Project visual identity is enforced by unique bespoke director identities, original scene compositions, and distinct art direction.
 - Choreography is seeded per project and scene. Every role (title, subtitle, cards, icons, shapes, background) has separate enter/exit settings; card/icon variants must be independently selected. Preserve subtle continuous movement during each shot.
 - CI must generate all project manifests in deterministic order, validate global uniqueness, and include the project manifest with render artifacts.
 
