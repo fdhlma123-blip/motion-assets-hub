@@ -115,7 +115,7 @@
     const p=scene.visual.palette,portrait=h>w,cx=w*.5,cy=h*(portrait?.39:.56),active=Math.min(3,Math.floor(clamp(t)*4)),pulse=.7+.3*Math.sin(t*13);
     const nodes=portrait?[{x:.5,y:.53,name:"المتصفح",type:"browser",col:p[2]},{x:.5,y:.64,name:"الطرفية",type:"terminal",col:p[3]},{x:.5,y:.75,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.5,y:.86,name:"واجهات API",type:"api",col:"#FFB3A0"}]:[{x:.22,y:.37,name:"المتصفح",type:"browser",col:p[2]},{x:.78,y:.37,name:"الطرفية",type:"terminal",col:p[3]},{x:.22,y:.76,name:"الملفات",type:"files",col:"#A9A2FF"},{x:.78,y:.76,name:"واجهات API",type:"api",col:"#FFB3A0"}];
     const hubR=portrait?66:130,cardW=portrait?w*.70:280,cardH=portrait?78:144;glow(c,cx,cy,portrait?170:330,p[2],.20);
-    nodes.forEach((a,i)=>{const x=w*a.x,y=h*a.y,delay=i*.23,q=ease(clamp((t-delay-.02)/.20)),isActive=i===active,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy)),scale=Math.min((cardW*.5+18)/Math.max(1,Math.abs(dx)),(cardH*.5+18)/Math.max(1,Math.abs(dy))),end=[cx+dx*scale,cy+dy*scale],start=[cx+dx/len*hubR,cy+dy/len*hubR];
+    nodes.forEach((a,i)=>{const x=w*a.x,y=h*a.y,delay=i*.23,q=ease(clamp((t-delay-.02)/.20)),isActive=i===active,dx=x-cx,dy=y-cy,len=Math.max(1,Math.hypot(dx,dy)),edgeT=1-Math.min((cardW*.5+18)/Math.max(1,Math.abs(dx)),(cardH*.5+18)/Math.max(1,Math.abs(dy))),end=[cx+dx*edgeT,cy+dy*edgeT],start=[cx+dx/len*hubR,cy+dy/len*hubR];
       c.save();c.globalAlpha=.18+.82*q;c.strokeStyle=a.col;c.lineWidth=isActive?6:3;c.setLineDash([10,9]);c.lineDashOffset=-t*100-i*18;c.beginPath();c.moveTo(...start);c.lineTo(...end);c.stroke();c.setLineDash([]);
       const packet=(t*1.2+i*.31)%1,px=mix(start[0],end[0],packet),py=mix(start[1],end[1],packet);if(q>.05){glow(c,px,py,24,a.col,.65);c.fillStyle="#fff";c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();}
       const left=x-cardW/2,top=y-cardH/2;rr(c,left,top,cardW,cardH,portrait?18:24,"rgba(8,25,43,.97)",a.col);if(isActive&&q>.8){glow(c,x,y,portrait?90:145,a.col,.25*pulse);c.strokeStyle="#FFFFFF";c.lineWidth=4;c.globalAlpha=.55+.45*pulse;c.strokeRect(left+3,top+3,cardW-6,cardH-6);}
@@ -161,7 +161,7 @@
     lines.forEach((v,i)=>txt(c,v,w*.5,y-(lines.length-1)*lh/2+i*lh,fs,"#FFFFFF","center",boxW*.9,700));c.restore();
   }
   function drawHook(c,w,h,t,scene,portrait){
-    const p=scene.visual.palette,cx=w*.5,slide=ease(clamp(t/.19)),stop=ease(clamp((t-.12)/.10)),question=ease(clamp((t-.18)/.10));backdrop(c,w,h,t,scene);
+    const p=scene.visual.palette,cx=w*.5,slide=ease(clamp(t/.19)),stop=ease(clamp((t-.10)/.08)),question=ease(clamp((t-.14)/.07));backdrop(c,w,h,t,scene);
     if(portrait){const bw=w*.78,bh=150,bx=(w-bw)/2,by=h*.28+(1-slide)*100;rr(c,bx,by,bw,bh,26,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",cx,by-28,26,p[2]);txt(c,"أنجز المهمة الآن",cx,by+8,31,"#F4FFFC");
       if(stop>.01){const sy=h*.48;c.save();c.globalAlpha=stop;glow(c,cx,sy,120,"#FF625E",.35);c.strokeStyle="#FF625E";c.lineWidth=12;c.beginPath();c.arc(cx,sy,54,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(cx-27,sy+27);c.lineTo(cx+27,sy-27);c.stroke();c.restore();}
       if(question>.01){c.save();c.globalAlpha=question;txt(c,"هل ينفذ",cx,h*.63,58,"#FFFFFF","center",w*.9,900);txt(c,"أم يفكر أولاً؟",cx,h*.70,58,"#FFD38B","center",w*.92,900);c.restore();}
