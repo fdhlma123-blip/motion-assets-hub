@@ -30,10 +30,12 @@ with tempfile.TemporaryDirectory() as temp:
     subprocess.run(args + ["-filter_complex", graph, "-map", "[out]", "-ar", "48000", "-ac", "2", str(voice)], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-i", str(root / "sfx.wav"), "-filter_complex", "[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-15:TP=-1.0:LRA=7:linear=true[out]", "-map", "[out]", "-ar", "48000", "-ac", "2", str(root / "final-audio.wav")], check=True)
     analysis = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(root / "final-audio.wav"), "-af", "loudnorm=I=-15:TP=-1.0:LRA=7:print_format=json", "-f", "null", "-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
-    blocks = re.findall(r'\\{[^{}]*"input_i"[^{}]*\\}', analysis.stderr, re.S)
-    measured = json.loads(blocks[-1]) if blocks else {}
-    integrated = float(measured.get("input_i", "nan"))
-    peak = float(measured.get("input_tp", "nan"))
+    integrated_match = re.search(r'"input_i"\s*:\s*"([^"]+)"', analysis.stderr)
+    peak_match = re.search(r'"input_tp"\s*:\s*"([^"]+)"', analysis.stderr)
+    if not integrated_match or not peak_match:
+        raise SystemExit("Unable to parse FFmpeg loudnorm report: " + analysis.stderr[-2000:])
+    integrated = float(integrated_match.group(1))
+    peak = float(peak_match.group(1))
     if not (-16.2 <= integrated <= -13.8):
         raise SystemExit(f"Integrated loudness outside release target: {integrated} LUFS")
     if peak > -0.8:
