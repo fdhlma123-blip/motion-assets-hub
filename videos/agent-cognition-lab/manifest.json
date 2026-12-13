@@ -1,10 +1,15 @@
 {
   "project": "agent-cognition-lab",
-  "title": "كيف يفكر الوكيل الذكي؟ من فهم الأمر إلى تنفيذ المهمة والتحقق منها",
-  "description": "فيديو موشن جرافيك أصلي بهوية بصرية مستقلة: تدفق عصبي للطلب، شجرة قرارات، أوركسترا أدوات، ومختبر تحقق.",
+  "title": "كيف يفكر الوكيل الذكي قبل أن ينفذ أمرك؟",
+  "description": "نسخة إنتاجية سردية بتعليق عربي متزامن، وتصميم عمودي وأفقي، وأربع مراحل مرئية من فهم الطلب إلى التحقق.",
   "seed": 2026121307,
   "seededComposition": true,
-  "format": {"width":1920,"height":1080,"fps":30,"durationMs":20000},
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationMs": 30000
+  },
   "language": "ar",
   "sceneDirectory": "scenes",
   "scenes": [
@@ -16,31 +21,84 @@
   "visualEngine": {
     "mode": "bespoke-project-director",
     "director": "director.js",
-    "identity": "agent-neural-forge-v1",
-    "description": "Neural signal visualization, editorial decision tree, tool orchestration circuit, and verification console. Each scene uses a different composition, procedural background, motion grammar, and transition."
+    "identity": "agent-neural-forge-v2",
+    "description": "Responsive landscape and portrait art direction: neural intake, editorial decision tree, tool orchestration, and proof-of-work verification with Arabic narration captions."
   },
   "audio": {
-    "sampleRate":48000,
-    "channels":2,
-    "masterGain":0.30,
-    "generated":{"wav":"sfx.wav","aac":"sfx.aac"},
-    "events":[
-      {"id":"signal-arrival","type":"whoosh","atMs":0,"gain":0.25},
-      {"id":"neural-lock","type":"chime","atMs":2200,"gain":0.18},
-      {"id":"decision-branch","type":"whoosh","atMs":5000,"gain":0.23},
-      {"id":"selected-path","type":"pop","atMs":7600,"gain":0.22},
-      {"id":"tool-connectors","type":"whoosh","atMs":10000,"gain":0.24},
-      {"id":"tool-snap","type":"pop","atMs":12300,"gain":0.25},
-      {"id":"verification-scan","type":"whoosh","atMs":15000,"gain":0.20},
-      {"id":"verified-result","type":"chime","atMs":18500,"gain":0.18}
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.18,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac",
+      "mixWav": "final-audio.wav"
+    },
+    "events": [
+      {
+        "id": "hook-hit",
+        "type": "pop",
+        "atMs": 350,
+        "gain": 0.12
+      },
+      {
+        "id": "signal-arrival",
+        "type": "whoosh",
+        "atMs": 1500,
+        "gain": 0.12
+      },
+      {
+        "id": "neural-lock",
+        "type": "chime",
+        "atMs": 5200,
+        "gain": 0.1
+      },
+      {
+        "id": "decision-branch",
+        "type": "whoosh",
+        "atMs": 7600,
+        "gain": 0.12
+      },
+      {
+        "id": "selected-path",
+        "type": "pop",
+        "atMs": 11200,
+        "gain": 0.12
+      },
+      {
+        "id": "tool-connectors",
+        "type": "whoosh",
+        "atMs": 14500,
+        "gain": 0.12
+      },
+      {
+        "id": "tool-snap",
+        "type": "click",
+        "atMs": 19500,
+        "gain": 0.1
+      },
+      {
+        "id": "verification-scan",
+        "type": "whoosh",
+        "atMs": 22500,
+        "gain": 0.1
+      },
+      {
+        "id": "verified-result",
+        "type": "chime",
+        "atMs": 28000,
+        "gain": 0.1
+      }
     ]
   },
   "validation": {
-    "bespokeDirectorRequired":true,
-    "uniqueSceneCompositions":true,
-    "noSharedSceneTemplate":true,
-    "proceduralSceneBackgrounds":true,
-    "oneProjectPerRender":true,
-    "humanQaStatus":"pending-human-qa"
+    "bespokeDirectorRequired": true,
+    "uniqueSceneCompositions": true,
+    "noSharedSceneTemplate": true,
+    "proceduralSceneBackgrounds": true,
+    "oneProjectPerRender": true,
+    "voiceoverRequired": true,
+    "voice": "ar-SA-HamedNeural",
+    "portraitLayoutRequired": true,
+    "humanQaStatus": "pending-human-qa"
   }
 }
