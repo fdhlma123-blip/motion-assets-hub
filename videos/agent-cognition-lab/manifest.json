@@ -109,5 +109,5 @@
     "verificationMustReach100": true
   },
   "productionRelease": "v3-social-ready",
-  "productionBuild": "v3.1-final-render"
+  "productionBuild": "v3.2-loudness-fix"
 }
