@@ -1,5 +1,5 @@
 (() => {
-  const ID = "agent-neural-forge-v2";
+  const ID = "agent-neural-forge-v3";
   const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
   const ease = v => { v=clamp(v); return v*v*(3-2*v); };
   const mix = (a,b,t) => a+(b-a)*t;
@@ -153,49 +153,42 @@
     }
     const scanX=mix(x,x+tw,(t*1.3)%1);c.fillStyle="rgba(115,238,218,.18)";c.fillRect(scanX,y+60,3,th-80);
   }
+  function drawTimedCaption(c,w,h,t,scene,portrait){
+    const item=(scene.captions||[]).find(x=>t>=x.start&&t<x.end);if(!item)return;
+    const fs=portrait?32:28,y=h*.94,boxW=w*(portrait?.88:.84),lines=[];c.save();c.font=`700 ${fs}px "Noto Sans Arabic",sans-serif`;let row="";
+    for(const word of item.text.split(/\\s+/)){const next=row?row+" "+word:word;if(c.measureText(next).width>boxW*.88&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
+    const lh=fs*1.35,bh=lines.length*lh+26;rr(c,(w-boxW)/2,y-bh/2,boxW,bh,18,"rgba(2,9,17,.92)","rgba(255,255,255,.22)");
+    lines.forEach((v,i)=>txt(c,v,w*.5,y-(lines.length-1)*lh/2+i*lh,fs,"#FFFFFF","center",boxW*.9,700));c.restore();
+  }
+  function drawHook(c,w,h,t,scene,portrait){
+    const p=scene.visual.palette,cx=w*.5,slide=ease(clamp(t/.19)),stop=ease(clamp((t-.12)/.10)),question=ease(clamp((t-.18)/.10));backdrop(c,w,h,t,scene);
+    if(portrait){const bw=w*.78,bh=150,bx=(w-bw)/2,by=h*.28+(1-slide)*100;rr(c,bx,by,bw,bh,26,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",cx,by-28,26,p[2]);txt(c,"أنجز المهمة الآن",cx,by+8,31,"#F4FFFC");
+      if(stop>.01){const sy=h*.48;c.save();c.globalAlpha=stop;glow(c,cx,sy,120,"#FF625E",.35);c.strokeStyle="#FF625E";c.lineWidth=12;c.beginPath();c.arc(cx,sy,54,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(cx-27,sy+27);c.lineTo(cx+27,sy-27);c.stroke();c.restore();}
+      if(question>.01){c.save();c.globalAlpha=question;txt(c,"هل ينفذ",cx,h*.63,58,"#FFFFFF","center",w*.9,900);txt(c,"أم يفكر أولاً؟",cx,h*.70,58,"#FFD38B","center",w*.92,900);c.restore();}
+    }else{const bw=w*.38,bh=150,bx=w*.10+(1-slide)*-220,by=h*.39;rr(c,bx,by,bw,bh,25,"rgba(7,34,48,.97)",p[2]);txt(c,"أمر جديد",bx+bw*.5,by-28,25,p[2]);txt(c,"أنجز المهمة الآن",bx+bw*.5,by+8,32,"#F4FFFC");
+      if(stop>.01){const sx=w*.61,sy=h*.46;c.save();c.globalAlpha=stop;glow(c,sx,sy,115,"#FF625E",.35);c.strokeStyle="#FF625E";c.lineWidth=12;c.beginPath();c.arc(sx,sy,52,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(sx-26,sy+26);c.lineTo(sx+26,sy-26);c.stroke();c.restore();}
+      if(question>.01){c.save();c.globalAlpha=question;txt(c,"هل ينفذ أم",w*.62,h*.68,56,"#FFFFFF","center",w*.7,900);txt(c,"يفكر أولاً؟",w*.62,h*.76,56,"#FFD38B","center",w*.7,900);c.restore();}
+    }drawTimedCaption(c,w,h,t,scene,portrait);
+  }
+  function drawSocialCta(c,w,h,t,scene,portrait){
+    const p=scene.visual.palette,cx=w*.5,pulse=.88+.12*Math.sin(t*16);backdrop(c,w,h,t,scene);glow(c,cx,h*.48,portrait?300:540,p[2],.22);
+    if(portrait){txt(c,"خلّنا نسمع رأيك",cx,h*.28,30,p[2],"center",w*.86,800);txt(c,"برأيك:",cx,h*.42,48,"#FFFFFF","center",w*.9,800);txt(c,"ما أهم مرحلة",cx,h*.50,54,"#FFD38B","center",w*.92,900);txt(c,"في عمل الوكيل الذكي؟",cx,h*.58,42,"#FFFFFF","center",w*.94,800);rr(c,w*.14,h*.70,w*.72,104,24,"rgba(10,52,48,.96)",p[2]);txt(c,"اكتب تعليقك • تابعنا",cx,h*.755,30,"#E9FFF8","center",w*.68,800);
+    }else{txt(c,"خلّنا نسمع رأيك",cx,h*.30,30,p[2],"center",w*.8,800);txt(c,"برأيك: ما أهم مرحلة",cx,h*.47,54,"#FFFFFF","center",w*.86,900);txt(c,"في عمل الوكيل الذكي؟",cx,h*.56,54,"#FFD38B","center",w*.86,900);rr(c,w*.29,h*.68,w*.42,82,22,"rgba(10,52,48,.96)",p[2]);txt(c,"اكتب تعليقك • تابعنا",cx,h*.72,28,"#E9FFF8","center",w*.4,800);}
+    c.save();c.globalAlpha=pulse;c.strokeStyle=p[2];c.lineWidth=4;c.beginPath();c.arc(cx,h*(portrait?.85:.83),portrait?16:19,0,Math.PI*2);c.stroke();c.restore();drawTimedCaption(c,w,h,t,scene,portrait);
+  }
   function renderPortrait(c,w,h,t,scene){
-    const p=scene.visual.palette,col=p[2],cx=w*.5,comp=scene.visual.composition;
-    backdrop(c,w,h,t,scene);
-    txt(c,scene.visual.eyebrow||"رحلة الوكيل الذكي",cx,h*.055,23,col,"center",w*.86,800);
-    txt(c,scene.title,cx,h*.125,43,scene.visual.ink||"#fff","center",w*.86,800);
-    line(c,[[w*.34,h*.19],[w*.66,h*.19]],col,4);
-    if(comp==="signal-neural"){
-      ["الهدف","السياق","القيود"].forEach((v,i)=>{const y=h*(.26+i*.075);rr(c,w*.32,y-25,w*.36,50,16,"rgba(7,35,48,.94)",col);txt(c,v,cx,y,22,"#E9FFFB");line(c,[[cx,y+26],[cx,h*.49-95]],col,3);});
-      const cy=h*.53,r=w*.19;glow(c,cx,cy,r*2.2,col,.22);c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle="#123F4A";c.fill();c.strokeStyle=col;c.lineWidth=5;c.stroke();
-      for(let i=0;i<19;i++){const a=i*2.399,rrr=r*(.12+(i%5)*.15),x=cx+Math.cos(a)*rrr,y=cy+Math.sin(a)*rrr;c.fillStyle=i%3?"#D8FFF6":p[3];c.beginPath();c.arc(x,y,5+(i%3),0,Math.PI*2);c.fill();}
-      txt(c,"مهمة قابلة للتنفيذ",cx,h*.70,25,scene.visual.subInk||col);
-    }else if(comp==="decision-tree"){
-      rr(c,w*.39,h*.235,w*.22,72,18,p[1],col);txt(c,"الأمر",cx,h*.27,25,scene.visual.ink);
-      const rows=[["تنفيذ مباشر","مخاطرة أعلى"],["تحليل الخيارات","المسار المختار"],["طلب توضيح","معلومات ناقصة"]];
-      rows.forEach((a,i)=>{const y=h*(.40+i*.13),active=i===1;line(c,[[cx,h*.31],[cx,y-42]],active?col:"#A98762",active?6:3);rr(c,w*.17,y-39,w*.66,78,18,active?"rgba(35,81,67,.96)":"rgba(58,42,30,.92)",active?col:"#92704F");txt(c,a[0],cx,y-8,23,"#FFF7E8");txt(c,a[1],cx,y+20,17,active?col:"#D4B18A");});
-    }else if(comp==="tool-orchestra"){
-      const cy=h*.43,r=w*.15;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle="#102A3C";c.fill();c.strokeStyle=col;c.lineWidth=7;c.stroke();txt(c,"AGENT",cx,cy-8,28,"#fff");txt(c,"تنسيق الأدوات",cx,cy+24,17,col);
-      const items=[["المتصفح",w*.27,h*.66],["الطرفية",w*.73,h*.66],["الملفات",w*.27,h*.78],["واجهات API",w*.73,h*.78]];
-      items.forEach((a,i)=>{line(c,[[cx,cy+r*.75],[a[1],a[2]-30]],col,3);rr(c,a[1]-w*.19,a[2]-31,w*.38,62,15,"rgba(6,27,43,.96)",i%2?p[3]:col);txt(c,a[0],a[1],a[2],21,"#F0FFFD");});
-    }else{
-      const x=w*.12,y=h*.27,pw=w*.76,ph=h*.35;rr(c,x,y,pw,ph,20,"rgba(5,15,27,.94)","rgba(105,224,210,.6)");
-      ["فهم الطلب","اختيار الأداة","تنفيذ الإجراء","فحص النتيجة"].forEach((v,i)=>{const yy=y+ph*(.17+i*.21),done=t>(i+1)/4;txt(c,v,x+pw*.48,yy,21,"#F2F7FA");c.beginPath();c.arc(x+pw*.86,yy,12,0,Math.PI*2);c.fillStyle=done?col:"#40515C";c.fill();if(done)txt(c,"✓",x+pw*.86,yy,16,"#062A28");});
-      const cy=h*.73,r=w*.12;c.beginPath();c.arc(cx,cy,r,-Math.PI*.5,-Math.PI*.5+Math.PI*2*ease(t));c.strokeStyle=col;c.lineWidth=16;c.stroke();txt(c,Math.round(ease(t)*100)+"%",cx,cy,36,"#fff");
-    }
-    txt(c,scene.callToAction,cx,h*.845,24,scene.visual.subInk||col,"center",w*.86,700);
-    const words=String(scene.narration||"").split(/\\s+/),lines=[];let row="";c.font='22px "Noto Sans Arabic",sans-serif';
-    for(const word of words){const next=row?row+" "+word:word;if(c.measureText(next).width>w*.78&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
-    const shown=lines.slice(0,3),lh=31,cy=h*.925;rr(c,w*.07,cy-shown.length*lh/2-15,w*.86,shown.length*lh+30,16,"rgba(2,9,17,.88)","rgba(255,255,255,.14)");
-    shown.forEach((v,i)=>txt(c,v,cx,cy-(shown.length-1)*lh/2+i*lh,21,"#F7FAFC","center",w*.80,600));
+    const v=scene.visual||{},comp=v.composition;
+    if(comp==="hook-stop-question"){drawHook(c,w,h,t,scene,true);return;}if(comp==="social-cta"){drawSocialCta(c,w,h,t,scene,true);return;}
+    backdrop(c,w,h,t,scene);txt(c,v.eyebrow||"رحلة الوكيل الذكي",w*.5,h*.055,23,v.palette[2],"center",w*.86,800);txt(c,scene.title,w*.5,h*.125,43,v.ink||"#fff","center",w*.86,800);line(c,[[w*.34,h*.19],[w*.66,h*.19]],v.palette[2],4);
+    if(comp==="signal-neural")drawSignal(c,w,h,t,scene);else if(comp==="decision-tree")drawDecision(c,w,h,t,scene);else if(comp==="tool-orchestra")drawTools(c,w,h,t,scene);else if(comp==="verification-console")drawVerify(c,w,h,t,scene);
+    txt(c,scene.callToAction,w*.5,h*.835,24,v.subInk||v.palette[2],"center",w*.86,700);drawTimedCaption(c,w,h,t,scene,true);
   }
   function render({ctx,width,height,t,scene,frame,sceneIndex}){
-    if(height>width){renderPortrait(ctx,width,height,t,scene);return;}
-    const v=scene.visual||{};backdrop(ctx,width,height,t,scene);header(ctx,width,scene);
-    if(v.composition==="signal-neural")drawSignal(ctx,width,height,t,scene);
-    else if(v.composition==="decision-tree")drawDecision(ctx,width,height,t,scene);
-    else if(v.composition==="tool-orchestra")drawTools(ctx,width,height,t,scene);
-    else if(v.composition==="verification-console")drawVerify(ctx,width,height,t,scene);
-    const words=String(scene.narration||"").split(/\\s+/),lines=[];let row="";ctx.font='22px "Noto Sans Arabic",sans-serif';
-    for(const word of words){const next=row?row+" "+word:word;if(ctx.measureText(next).width>width*.76&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
-    const shown=lines.slice(0,2),lh=30,cy=height*.925;rr(ctx,width*.09,cy-shown.length*lh/2-14,width*.82,shown.length*lh+28,16,"rgba(2,9,17,.86)","rgba(255,255,255,.14)");
-    shown.forEach((v,i)=>txt(ctx,v,width*.5,cy-(shown.length-1)*lh/2+i*lh,20,"#F7FAFC","center",width*.78,600));
-    const q=clamp(t/.18),alpha=1-ease(q);
-    if(alpha>.001){ctx.save();ctx.globalAlpha=alpha*.28;ctx.strokeStyle=v.palette[2];ctx.lineWidth=8;ctx.beginPath();ctx.arc(width*.5,height*.55,80+q*560,0,Math.PI*2);ctx.stroke();ctx.restore();}
+    const v=scene.visual||{},portrait=height>width,comp=v.composition;if(portrait){renderPortrait(ctx,width,height,t,scene);return;}
+    if(comp==="hook-stop-question"){drawHook(ctx,width,height,t,scene,false);return;}if(comp==="social-cta"){drawSocialCta(ctx,width,height,t,scene,false);return;}
+    backdrop(ctx,width,height,t,scene);header(ctx,width,scene);
+    if(comp==="signal-neural")drawSignal(ctx,width,height,t,scene);else if(comp==="decision-tree")drawDecision(ctx,width,height,t,scene);else if(comp==="tool-orchestra")drawTools(ctx,width,height,t,scene);else if(comp==="verification-console")drawVerify(ctx,width,height,t,scene);
+    drawTimedCaption(ctx,width,height,t,scene,false);const q=clamp(t/.18),alpha=1-ease(q);if(alpha>.001){ctx.save();ctx.globalAlpha=alpha*.28;ctx.strokeStyle=v.palette[2];ctx.lineWidth=8;ctx.beginPath();ctx.arc(width*.5,height*.55,80+q*560,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
   window.__projectDirector={id:ID,render};
 })();
