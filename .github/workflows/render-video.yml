@@ -165,6 +165,8 @@ jobs:
           const root = path.join("videos",project);
           const manifest = JSON.parse(fs.readFileSync(path.join(root,"manifest.json"),"utf8"));
           if (!Array.isArray(manifest.scenes) || !manifest.scenes.length) fail("manifest.scenes must be non-empty");
+          const legacyProjects=new Set(["intro-demo","launch-promo","product-story","hook-3s","retention-lab","smart-engine-demo"]);
+          if(!manifest.visualEngine && !legacyProjects.has(project)) fail("Every new video project must declare its own bespoke visual director");
           if (manifest.visualEngine?.mode === "bespoke-project-director") {
             if (!manifest.visualEngine.identity || !manifest.visualEngine.director) fail("Bespoke director requires identity and director file");
             const directorPath=path.join(root,manifest.visualEngine.director);
@@ -200,10 +202,28 @@ jobs:
           }
           if (manifest.visualEngine?.mode === "bespoke-project-director") {
             const compositions=loaded.map(x=>x.scene.visual?.composition).filter(Boolean);
+            const styles=loaded.map(x=>x.scene.visual?.style).filter(Boolean);
             if(compositions.length!==loaded.length)fail("Every bespoke scene must declare a visual composition");
             if(new Set(compositions).size!==compositions.length)fail("Bespoke project repeats a scene composition");
+            if(styles.length!==loaded.length || new Set(styles).size!==styles.length)fail("Every bespoke scene needs a distinct procedural background style");
             for(const {scene} of loaded){
-              if(!scene.visual?.style || !Array.isArray(scene.visual.palette) || scene.visual.palette.length<3)fail("Bespoke scene needs its own procedural style and palette: "+scene.id);
+              if(!Array.isArray(scene.visual.palette) || scene.visual.palette.length<3)fail("Bespoke scene needs its own procedural palette: "+scene.id);
+            }
+            for(const name of fs.readdirSync("videos").filter(x=>x!==project)){
+              const otherPath=path.join("videos",name,"manifest.json");
+              if(!fs.existsSync(otherPath))continue;
+              const other=JSON.parse(fs.readFileSync(otherPath,"utf8"));
+              if(other.visualEngine?.mode!=="bespoke-project-director")continue;
+              const otherCompositions=[],otherStyles=[];
+              for(const rel of other.scenes||[]){
+                const file=path.join("videos",name,rel);
+                const mod=await import("data:text/javascript;base64,"+Buffer.from(fs.readFileSync(file,"utf8")).toString("base64"));
+                const scene=mod.default||mod.scene;
+                if(scene?.visual?.composition)otherCompositions.push(scene.visual.composition);
+                if(scene?.visual?.style)otherStyles.push(scene.visual.style);
+              }
+              if(compositions.some(x=>otherCompositions.includes(x)))fail("Bespoke scene composition reused by "+name);
+              if(styles.some(x=>otherStyles.includes(x)))fail("Bespoke background style reused by "+name);
             }
           }
           const seenAssets=new Set(),seenLayouts=new Set(),seenPalettes=new Set();
