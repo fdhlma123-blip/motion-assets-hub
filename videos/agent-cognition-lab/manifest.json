@@ -1,7 +1,7 @@
 {
   "project": "agent-cognition-lab",
   "title": "كيف يفكر الوكيل الذكي؟ من الأمر إلى التحقق",
-  "description": "الإصدار الثالث: خطاف حركي، مسارات قرار واضحة، أدوات متتابعة، تحقق 100%، وبطاقة تفاعل ختامية.",
+  "description": "إصدار صوتي مرجعي: لا قص ولا تسريع للتعليق، تمديد تلقائي للمشاهد، ترجمة متزامنة، واحتفاظ بشاشة CTA ثانيتين بعد آخر كلمة.",
   "seed": 2026121307,
   "seededComposition": true,
   "format": {
@@ -109,5 +109,5 @@
     "verificationMustReach100": true
   },
   "productionRelease": "v3-social-ready",
-  "productionBuild": "v3.3.2-audio-driven-caption-fix"
+  "productionBuild": "v3.4.0-lossless-audio-driven-timeline"
 }
