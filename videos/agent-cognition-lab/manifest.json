@@ -1,0 +1,46 @@
+{
+  "project": "agent-cognition-lab",
+  "title": "كيف يفكر الوكيل الذكي؟ من فهم الأمر إلى تنفيذ المهمة والتحقق منها",
+  "description": "فيديو موشن جرافيك أصلي بهوية بصرية مستقلة: تدفق عصبي للطلب، شجرة قرارات، أوركسترا أدوات، ومختبر تحقق.",
+  "seed": 2026121307,
+  "seededComposition": true,
+  "format": {"width":1920,"height":1080,"fps":30,"durationMs":20000},
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-signal-intake.js",
+    "scenes/02-decision-tree.js",
+    "scenes/03-tool-orchestra.js",
+    "scenes/04-proof-of-work.js"
+  ],
+  "visualEngine": {
+    "mode": "bespoke-project-director",
+    "director": "director.js",
+    "identity": "agent-neural-forge-v1",
+    "description": "Neural signal visualization, editorial decision tree, tool orchestration circuit, and verification console. Each scene uses a different composition, procedural background, motion grammar, and transition."
+  },
+  "audio": {
+    "sampleRate":48000,
+    "channels":2,
+    "masterGain":0.30,
+    "generated":{"wav":"sfx.wav","aac":"sfx.aac"},
+    "events":[
+      {"id":"signal-arrival","type":"whoosh","atMs":0,"gain":0.25},
+      {"id":"neural-lock","type":"chime","atMs":2200,"gain":0.18},
+      {"id":"decision-branch","type":"whoosh","atMs":5000,"gain":0.23},
+      {"id":"selected-path","type":"pop","atMs":7600,"gain":0.22},
+      {"id":"tool-connectors","type":"whoosh","atMs":10000,"gain":0.24},
+      {"id":"tool-snap","type":"pop","atMs":12300,"gain":0.25},
+      {"id":"verification-scan","type":"whoosh","atMs":15000,"gain":0.20},
+      {"id":"verified-result","type":"chime","atMs":18500,"gain":0.18}
+    ]
+  },
+  "validation": {
+    "bespokeDirectorRequired":true,
+    "uniqueSceneCompositions":true,
+    "noSharedSceneTemplate":true,
+    "proceduralSceneBackgrounds":true,
+    "oneProjectPerRender":true,
+    "humanQaStatus":"pending-human-qa"
+  }
+}
