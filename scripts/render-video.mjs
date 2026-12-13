@@ -45,7 +45,7 @@ const { pickNext, pickShotTreatment } = selectorModule;
 const transitions = transitionModule.transitions;
 const textMotions = textModule.textMotions;
 const easings = easingModule.easings;
-const { resolveSceneType, resolveSceneSequence, validateSceneSequence } = intelligenceModule;
+const { SCENE_TYPES, resolveSceneType, resolveSceneSequence, validateSceneSequence } = intelligenceModule;
 const sceneData = [];
 let previous = { motion: null, transition: null, background: null };
 for (let i = 0; i < manifest.scenes.length; i++) {
@@ -366,7 +366,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.save();ctx.direction="rtl";ctx.textAlign=align;ctx.textBaseline="middle";ctx.font="700 "+size+'px "Noto Sans Arabic","Noto Sans",sans-serif';ctx.fillStyle=color;ctx.fillText(txt,x,y);ctx.restore();
       };
       if(sceneType==="ui-walkthrough"){
-        const pw=width*.36,ph=height*.66,px=width*.5-pw/2,py=height*.22;
+        const pw=width*.34,ph=height*.56,px=width*.5-pw/2,py=height*.31;
         ctx.save();ctx.globalAlpha=.98;drawPanel(px,py,pw,ph,"rgba(4,13,28,.92)","rgba(255,255,255,.38)",34);
         ctx.fillStyle="#152a42";roundRect(px+12,py+12,pw-24,ph*.12,22);ctx.fill();
         drawLabel("بوابة الخدمات الرقمية",width/2,py+ph*.08,25,"#FFFFFF");
@@ -378,19 +378,45 @@ for (let si = 0; si < sceneData.length; si++) {
         if(t>.48){ctx.strokeStyle="#72E6B1";ctx.lineWidth=6;ctx.beginPath();ctx.arc(bx+bw/2,by+bh*.5,30,0,Math.PI*2*sceneEase);ctx.stroke();}
         ctx.restore();
       }else if(sceneType==="comparison-slider"){
-        const x=width*.12,y=height*.28,w=width*.76,h=height*.48,split=x+w*(.12+.76*sceneEase);
-        drawPanel(x,y,w,h,"rgba(7,17,32,.82)","rgba(255,255,255,.32)",28);
-        ctx.save();ctx.beginPath();ctx.rect(x+8,y+8,w-16,h-16);ctx.clip();
-        ctx.fillStyle="#34465D";ctx.fillRect(x+8,y+8,w-16,h-16);
-        ctx.fillStyle="#1D8B82";ctx.fillRect(x+8,y+8,split-x-8,h-16);
-        for(let i=0;i<7;i++){const xx=x+60+i*120;ctx.fillStyle=i%2?"rgba(255,255,255,.12)":"rgba(0,0,0,.12)";ctx.fillRect(xx,y+40,56,h-80);}
-        drawLabel("قبل",x+w*.22,y+h*.14,30,"#FFFFFF");drawLabel("بعد",x+w*.78,y+h*.14,30,"#FFFFFF");
-        ctx.restore();ctx.strokeStyle="#FFD166";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(split,y-12);ctx.lineTo(split,y+h+12);ctx.stroke();
-        ctx.fillStyle="#FFD166";ctx.beginPath();ctx.arc(split,y+h/2,25,0,Math.PI*2);ctx.fill();
-        drawLabel("نفس البيانات — تجربة أكثر وضوحاً",width/2,y+h+72,25,ink);
+        // A clear before/after comparison: exposed readable packets versus encrypted payload.
+        const x=width*.12,y=height*.34,w=width*.76,h=height*.46;
+        const innerX=x+12,innerY=y+12,innerW=w-24,innerH=h-24,split=x+w*(.18+.64*sceneEase);
+        drawPanel(x,y,w,h,"rgba(7,17,32,.88)","rgba(255,255,255,.42)",28);
+        ctx.save();ctx.beginPath();ctx.rect(innerX,innerY,innerW,innerH);ctx.clip();
+        ctx.fillStyle="#642F42";ctx.fillRect(innerX,innerY,innerW,innerH);
+        ctx.fillStyle="#087F78";ctx.fillRect(split,innerY,x+w-split,innerH);
+        // BEFORE: readable data fields and exposed packet rows.
+        drawLabel("قبل · بيانات مكشوفة",x+w*.25,y+h*.13,26,"#FFFFFF");
+        const rows=[["اسم المستخدم","فاطمة"],["كلمة المرور","123456"],["الموقع","صنعاء"]];
+        rows.forEach((row,i)=>{
+          const ry=y+h*(.30+i*.19),rw=w*.34,rx=x+w*.06;
+          drawPanel(rx,ry,rw,h*.13,"rgba(255,231,236,.92)","rgba(255,255,255,.42)",10);
+          drawLabel(row[0],rx+rw*.72,ry+h*.045,17,"#642F42","right");
+          drawLabel(row[1],rx+rw*.24,ry+h*.045,18,"#642F42","center");
+        });
+        // AFTER: same payload is unreadable ciphertext, protected by a lock.
+        drawLabel("بعد · بيانات مشفرة",x+w*.76,y+h*.13,26,"#FFFFFF");
+        const cipherRows=["8F A2 · 91 C0","D4 7B · 2E 19","A1 5C · 77 B3"];
+        cipherRows.forEach((row,i)=>{
+          const ry=y+h*(.31+i*.19),rw=w*.31,rx=x+w*.61;
+          drawPanel(rx,ry,rw,h*.13,"rgba(221,255,247,.16)","rgba(220,255,247,.45)",10);
+          ctx.save();ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";
+          ctx.font="700 19px monospace";ctx.fillStyle="#E7FFF8";ctx.fillText(row,rx+rw/2,ry+h*.045);ctx.restore();
+        });
+        // Lock glyph in the protected half.
+        const lx=x+w*.80,ly=y+h*.78;
+        ctx.strokeStyle="#D9FFF4";ctx.lineWidth=6;ctx.beginPath();ctx.arc(lx,ly-10,17,Math.PI,0);ctx.stroke();
+        drawPanel(lx-22,ly-8,44,34,"#D9FFF4","#FFFFFF",7);
+        ctx.fillStyle="#087F78";ctx.beginPath();ctx.arc(lx,ly+7,4,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+        // Divider remains inside the comparison viewport, including its handle.
+        const dividerX=Math.max(innerX+8,Math.min(innerX+innerW-8,split));
+        ctx.strokeStyle="#FFD166";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(dividerX,innerY);ctx.lineTo(dividerX,innerY+innerH);ctx.stroke();
+        ctx.fillStyle="#FFD166";ctx.beginPath();ctx.arc(dividerX,y+h/2,22,0,Math.PI*2);ctx.fill();
+        drawLabel("المحتوى نفسه — الحماية تغيّر ما يمكن قراءته",width/2,height*.865,22,ink);
       }else if(sceneType==="modular-reveal"){
         const labels=(s.points||[]).length?(s.points||[]).map(p=>p.label):["الطلب","المعالجة","النتيجة"];
-        const n=Math.min(5,labels.length),gap=width*.035,nodeW=Math.min(width*.19,(width*.72-gap*(n-1))/n),nodeH=height*.20,total=n*nodeW+(n-1)*gap,start=(width-total)/2,cy=height*.52;
+        const n=Math.min(5,labels.length),gap=width*.035,nodeW=Math.min(width*.19,(width*.72-gap*(n-1))/n),nodeH=height*.18,total=n*nodeW+(n-1)*gap,start=(width-total)/2,cy=height*.59;
         const centers=Array.from({length:n},(_,i)=>start+i*(nodeW+gap)+nodeW/2);
         ctx.save();ctx.lineWidth=8;ctx.strokeStyle="#72D8D0";
         for(let i=0;i<n-1;i++){const p=clamp((t-.12-i*.08)/.48,0,1);ctx.globalAlpha=p;ctx.beginPath();ctx.moveTo(centers[i]+nodeW*.42,cy);ctx.lineTo(centers[i+1]-nodeW*.42,cy);ctx.stroke();const ax=centers[i+1]-nodeW*.42;ctx.beginPath();ctx.moveTo(ax-16,cy-12);ctx.lineTo(ax,cy);ctx.lineTo(ax-16,cy+12);ctx.stroke();}
@@ -419,7 +445,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();ctx.fillStyle="rgba(255,209,102,.24)";ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.strokeStyle="#FFD166";ctx.lineWidth=7;ctx.beginPath();ctx.arc(cx,cy,r*.68,0,Math.PI*2);ctx.stroke();ctx.restore();
         ctx.strokeStyle="#FFD166";ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(cx+r*.68,cy+r*.68);ctx.lineTo(cx+r*1.35,cy+r*1.35);ctx.stroke();
         ctx.strokeStyle="#FFD166";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(targetX,targetY);ctx.lineTo(width*.78,height*.25);ctx.stroke();
-        drawPanel(width*.70,height*.16,width*.23,height*.12,"rgba(4,13,28,.88)","#FFD166",14);drawLabel("تفصيل مهم",width*.815,height*.22,20,"#FFFFFF");
+        drawPanel(width*.70,height*.38,width*.22,height*.10,"rgba(4,13,28,.88)","#FFD166",14);drawLabel("تفصيل مهم",width*.81,height*.43,20,"#FFFFFF");
       }
 
       // Scene transition is driven by the selected transition catalog entry.
