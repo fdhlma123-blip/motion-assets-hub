@@ -1,7 +1,7 @@
 {
   "project": "agent-cognition-lab",
-  "title": "كيف يفكر الوكيل الذكي قبل أن ينفذ أمرك؟",
-  "description": "نسخة إنتاجية سردية بتعليق عربي متزامن، وتصميم عمودي وأفقي، وأربع مراحل مرئية من فهم الطلب إلى التحقق.",
+  "title": "كيف يفكر الوكيل الذكي؟ من الأمر إلى التحقق",
+  "description": "الإصدار الثالث: خطاف حركي، مسارات قرار واضحة، أدوات متتابعة، تحقق 100%، وبطاقة تفاعل ختامية.",
   "seed": 2026121307,
   "seededComposition": true,
   "format": {
@@ -16,13 +16,14 @@
     "scenes/01-signal-intake.js",
     "scenes/02-decision-tree.js",
     "scenes/03-tool-orchestra.js",
-    "scenes/04-proof-of-work.js"
+    "scenes/04-proof-of-work.js",
+    "scenes/05-social-cta.js"
   ],
   "visualEngine": {
     "mode": "bespoke-project-director",
     "director": "director.js",
-    "identity": "agent-neural-forge-v2",
-    "description": "Responsive landscape and portrait art direction: neural intake, editorial decision tree, tool orchestration, and proof-of-work verification with Arabic narration captions."
+    "identity": "agent-neural-forge-v3",
+    "description": "Kinetic hook, edge-connected decision tree, sequential tool activity, 100% proof-of-work, timed Arabic captions, and 2-second social CTA."
   },
   "audio": {
     "sampleRate": 48000,
@@ -99,7 +100,13 @@
     "voiceoverRequired": true,
     "voice": "ar-SA-HamedNeural",
     "portraitLayoutRequired": true,
-    "humanQaStatus": "pending-human-qa"
+    "humanQaStatus": "pending-human-qa",
+    "timedCaptionsRequired": true,
+    "portraitCaptionFontPx": 32,
+    "audioIntegratedLufsTarget": -15,
+    "audioTruePeakDbtpTarget": -1,
+    "finalCtaDurationMs": 2000,
+    "verificationMustReach100": true
   },
   "productionRelease": "v2-narrated-responsive",
   "productionBuild": "v2.1"
