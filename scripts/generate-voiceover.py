@@ -114,6 +114,22 @@ with tempfile.TemporaryDirectory() as td:
     voice_output = ROOT/"voice-timeline.wav"
     run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(concat_list),"-c:a","pcm_s16le","-ar",str(RATE),"-ac",str(CHANNELS),str(voice_output)])
 
+# Shift existing SFX events with their owning scene when earlier narration expands.
+original_cursor = 0
+for event in manifest.get("audio", {}).get("events", []):
+    old_at = int(event["atMs"])
+    owner = None
+    for record in scene_records:
+        default_end = original_cursor + record["defaultDurationMs"]
+        if original_cursor <= old_at < default_end:
+            owner = record
+            local_offset = old_at - original_cursor
+            break
+        original_cursor = default_end
+    original_cursor = 0
+    if owner is not None:
+        event["atMs"] = owner["startMs"] + min(local_offset, max(0, owner["finalSceneDurationMs"] - 100))
+
 voice_duration = probe_duration(voice_output)
 expected_seconds = cursor_ms/1000
 if abs(voice_duration-expected_seconds) > 0.025:
