@@ -18,3 +18,18 @@ export function validateSceneSequence(scenes=[]) {
   for(let i=1;i<scenes.length;i++) if(scenes[i].sceneType===scenes[i-1].sceneType) errors.push("Adjacent scenes repeat sceneType: "+scenes[i].id+" / "+scenes[i-1].id);
   return {valid:errors.length===0,errors,sceneTypes:scenes.map(x=>x.sceneType)};
 }
+
+/** Resolve a varied sequence; explicit sceneType declarations remain authoritative. */
+export function resolveSceneSequence(scenes=[]) {
+  let previous=null;
+  return scenes.map(scene=>{
+    let selected=resolveSceneType(scene);
+    if(selected===previous && !SCENE_TYPES.includes(scene.sceneType)){
+      const text=[scene.title,scene.headline,scene.narration,scene.subtitle,scene.callToAction,...(scene.points||[]).map(x=>x.label)].filter(Boolean).join(" ");
+      const alternatives=RULES.filter(([type,pattern])=>type!==previous && pattern.test(text)).map(([type])=>type);
+      selected=alternatives[0] || SCENE_TYPES.find(type=>type!==previous) || selected;
+    }
+    previous=selected;
+    return selected;
+  });
+}

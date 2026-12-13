@@ -45,7 +45,7 @@ const { pickNext, pickShotTreatment } = selectorModule;
 const transitions = transitionModule.transitions;
 const textMotions = textModule.textMotions;
 const easings = easingModule.easings;
-const { resolveSceneType, validateSceneSequence } = intelligenceModule;
+const { resolveSceneType, resolveSceneSequence, validateSceneSequence } = intelligenceModule;
 const sceneData = [];
 let previous = { motion: null, transition: null, background: null };
 for (let i = 0; i < manifest.scenes.length; i++) {
@@ -82,6 +82,8 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   previous={motion,transition,background};
 }
 if (!sceneData.length) throw new Error("Manifest contains no scenes");
+const resolvedSceneTypes = resolveSceneSequence(sceneData.map(x=>x.scene));
+sceneData.forEach((entry,index)=>{ entry.sceneType=resolvedSceneTypes[index]; });
 const sceneTypeAudit = validateSceneSequence(sceneData.map(x=>({id:x.scene.id,sceneType:x.sceneType})));
 if (!sceneTypeAudit.valid) throw new Error(sceneTypeAudit.errors.join("; "));
 
