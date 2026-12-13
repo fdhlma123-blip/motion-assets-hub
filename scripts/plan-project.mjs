@@ -44,7 +44,7 @@ const count=sceneModules.length;if(count>layouts.length)throw new Error("Five la
 let layoutOrder,layoutSet;
 for(let attempt=0;attempt<1000;attempt++){const candidate=shuffle(layouts,seed+attempt*7919).slice(0,count);const signature=[...candidate].sort().join("|");if(!previous.layouts.includes(signature)&&candidate.every((v,i)=>i===0||v!==candidate[i-1])){layoutOrder=candidate;layoutSet=signature;break;}}
 if(!layoutOrder)throw new Error("No unused layout set available; add structural layouts.");
-const palettePool=backgrounds.filter(x=>!previous.palettes.has(x.id));
+const palettePool=backgrounds; // Palette reuse is allowed across projects; each project director owns its actual visual language.
 if(palettePool.length<count)throw new Error("Not enough globally unused background palettes.");
 const paletteOrder=shuffle(palettePool,seed^0xA53C9E1).slice(0,count).map(x=>x.id);
 let transitionOrder;
