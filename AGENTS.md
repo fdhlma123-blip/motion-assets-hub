@@ -35,3 +35,5 @@
 - Contact sheets and `visual-qa.json` must record the director identity, each scene's composition, palette, and visual style. Keep `humanQaStatus: "pending-human-qa"` until a human has inspected the rendered frames.
 - A render run targets exactly one project and one aspect ratio. A push that changes only engine code must not render old projects. A commit that changes more than one video project must fail fast; render separate projects in separate runs.
 - The selected project's manifest, director, scene modules, contact sheet, QA report, and MP4 are the only video outputs required for that run. Never regenerate unrelated previous videos automatically.
+
+- CI compatibility exception: only the existing legacy projects (`intro-demo`, `launch-promo`, `product-story`, `hook-3s`, `retention-lab`, `smart-engine-demo`) may use the old renderer. Every newly created project must declare its own bespoke director. Composition IDs and procedural background style IDs must be unique across bespoke projects, not merely within a single video.
