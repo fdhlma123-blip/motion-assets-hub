@@ -1,0 +1,2 @@
+export const scene={id:"comparison-slider",sceneType:"comparison-slider",durationMs:5000,language:"ar",title:"الفرق بين الاتصال غير المشفر والمشفر",subtitle:"التشفير يحوّل البيانات المقروءة إلى بيانات محمية أثناء النقل",narration:"في الاتصال غير المشفر يمكن قراءة البيانات أثناء انتقالها، أما مع التشفير فتتحول إلى صيغة لا يفهمها المتطفل.",points:[{label:"بيانات مكشوفة"},{label:"بيانات مشفرة"}],composition:{direction:"rtl"}};
+export default scene;

@@ -33,18 +33,19 @@ const importModule = async (file) => {
   const source = fs.readFileSync(file, "utf8");
   return import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
 };
-const [backgroundModule, selectorModule, transitionModule, textModule, easingModule] = await Promise.all([
+const [backgroundModule, selectorModule, transitionModule, textModule, easingModule, intelligenceModule] = await Promise.all([
   importModule("motion/backgrounds.js"), importModule("motion/selector.js"),
   importModule("motion/transitions.js"), importModule("motion/text-motion.js"),
-  importModule("motion/easings.js")
+  importModule("motion/easings.js"), importModule("motion/scene-intelligence.js")
 ]);
 const { backgrounds, composeBackground } = backgroundModule;
 const { getElementMotion } = await importModule("motion/element-motion.js");
-const { getLayoutGeometry } = await importModule("motion/layouts.js");
+const { getLayoutGeometry } = await importModule("motion/layouts.js","motion/scene-intelligence.js");
 const { pickNext, pickShotTreatment } = selectorModule;
 const transitions = transitionModule.transitions;
 const textMotions = textModule.textMotions;
 const easings = easingModule.easings;
+const { resolveSceneType, validateSceneSequence } = intelligenceModule;
 const sceneData = [];
 let previous = { motion: null, transition: null, background: null };
 for (let i = 0; i < manifest.scenes.length; i++) {
@@ -77,10 +78,12 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   if(!transitions.some(x=>x.id===transitionId))throw new Error(`Unknown transition: ${transitionId}`);
   if(!backgrounds.some(x=>x.id===backgroundId))throw new Error(`Unknown background: ${backgroundId}`);
   const resolvedBackground=composeBackground(backgroundId,typeof background==="object"?background:{});
-  sceneData.push({scene,motion,transition,background:resolvedBackground,plan});
+  sceneData.push({scene,sceneType:resolveSceneType(scene),motion,transition,background:resolvedBackground,plan});
   previous={motion,transition,background};
 }
 if (!sceneData.length) throw new Error("Manifest contains no scenes");
+const sceneTypeAudit = validateSceneSequence(sceneData.map(x=>({id:x.scene.id,sceneType:x.sceneType})));
+if (!sceneTypeAudit.valid) throw new Error(sceneTypeAudit.errors.join("; "));
 
 const outDir = path.join(projectRoot, ".render-frames");
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -340,6 +343,56 @@ for (let si = 0; si < sceneData.length; si++) {
         points.forEach((p,i)=>drawPoint(p,i,layout.cards[i],layout.layout==="split-rtl"));
       }
 
+      // Visual Storytelling Engine: scene-specific visual metaphors, composed from primitives.
+      const sceneType = entry.sceneType || s.sceneType || "modular-reveal";
+      const sceneEase = ease(t * 1.7);
+      const drawPanel = (x,y,w,h,fill=panelFill,stroke=panelStroke,r=24) => {
+        ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=2;roundRect(x,y,w,h,r);ctx.fill();ctx.stroke();
+      };
+      const drawLabel = (txt,x,y,size=25,color=ink,align="center") => {
+        ctx.save();ctx.direction="rtl";ctx.textAlign=align;ctx.textBaseline="middle";ctx.font="700 "+size+'px "Noto Sans Arabic","Noto Sans",sans-serif';ctx.fillStyle=color;ctx.fillText(txt,x,y);ctx.restore();
+      };
+      if(sceneType==="ui-walkthrough"){
+        const pw=width*.36,ph=height*.66,px=width*.5-pw/2,py=height*.22;
+        ctx.save();ctx.globalAlpha=.98;drawPanel(px,py,pw,ph,"rgba(4,13,28,.92)","rgba(255,255,255,.38)",34);
+        ctx.fillStyle="#152a42";roundRect(px+12,py+12,pw-24,ph*.12,22);ctx.fill();
+        drawLabel("بوابة الخدمات الرقمية",width/2,py+ph*.08,25,"#FFFFFF");
+        const fields=[["البريد الإلكتروني","user@example.com"],["رمز التحقق","••••••"]];
+        fields.forEach((f,i)=>{const fy=py+ph*.23+i*ph*.17;drawPanel(px+pw*.10,fy,pw*.80,ph*.12,"rgba(255,255,255,.07)","rgba(255,255,255,.18)",14);drawLabel(f[0],px+pw*.84,fy+ph*.035,17,"#DCE8F5","right");ctx.save();ctx.direction="ltr";ctx.textAlign="left";ctx.fillStyle="#FFFFFF";ctx.font="18px sans-serif";ctx.fillText(f[1],px+pw*.15,fy+ph*.085);ctx.restore();});
+        const bx=px+pw*.22,by=py+ph*.65,bw=pw*.56,bh=ph*.13;drawPanel(bx,by,bw,bh,"#167DCE","#75C9FF",16);drawLabel("تسجيل الدخول",bx+bw/2,by+bh/2,22,"#FFFFFF");
+        const progress=clamp((t-.18)/.58,0,1),cx=bx+bw*(.88-.64*progress),cy=by+bh*(.55+.02*Math.sin(t*9));
+        ctx.strokeStyle="#FFD166";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-42,cy-35);ctx.lineTo(cx,cy);ctx.stroke();ctx.fillStyle="#FFD166";ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fill();
+        if(t>.48){ctx.strokeStyle="#72E6B1";ctx.lineWidth=6;ctx.beginPath();ctx.arc(bx+bw/2,by+bh*.5,30,0,Math.PI*2*sceneEase);ctx.stroke();}
+        ctx.restore();
+      }else if(sceneType==="comparison-slider"){
+        const x=width*.12,y=height*.28,w=width*.76,h=height*.48,split=x+w*(.12+.76*sceneEase);
+        drawPanel(x,y,w,h,"rgba(7,17,32,.82)","rgba(255,255,255,.32)",28);
+        ctx.save();ctx.beginPath();ctx.rect(x+8,y+8,w-16,h-16);ctx.clip();
+        ctx.fillStyle="#34465D";ctx.fillRect(x+8,y+8,w-16,h-16);
+        ctx.fillStyle="#1D8B82";ctx.fillRect(x+8,y+8,split-x-8,h-16);
+        for(let i=0;i<7;i++){const xx=x+60+i*120;ctx.fillStyle=i%2?"rgba(255,255,255,.12)":"rgba(0,0,0,.12)";ctx.fillRect(xx,y+40,56,h-80);}
+        drawLabel("قبل",x+w*.22,y+h*.14,30,"#FFFFFF");drawLabel("بعد",x+w*.78,y+h*.14,30,"#FFFFFF");
+        ctx.restore();ctx.strokeStyle="#FFD166";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(split,y-12);ctx.lineTo(split,y+h+12);ctx.stroke();
+        ctx.fillStyle="#FFD166";ctx.beginPath();ctx.arc(split,y+h/2,25,0,Math.PI*2);ctx.fill();
+        drawLabel("نفس البيانات — تجربة أكثر وضوحاً",width/2,y+h+72,25,ink);
+      }else if(sceneType==="modular-reveal"){
+        const labels=(s.points||[]).length?(s.points||[]).map(p=>p.label):["الطلب","المعالجة","النتيجة"];
+        const n=Math.min(5,labels.length),gap=width*.035,nodeW=Math.min(width*.19,(width*.72-gap*(n-1))/n),nodeH=height*.20,total=n*nodeW+(n-1)*gap,start=(width-total)/2,cy=height*.52;
+        const centers=Array.from({length:n},(_,i)=>start+i*(nodeW+gap)+nodeW/2);
+        ctx.save();ctx.lineWidth=8;ctx.strokeStyle="#72D8D0";
+        for(let i=0;i<n-1;i++){const p=clamp((t-.12-i*.08)/.48,0,1);ctx.globalAlpha=p;ctx.beginPath();ctx.moveTo(centers[i]+nodeW*.42,cy);ctx.lineTo(centers[i+1]-nodeW*.42,cy);ctx.stroke();const ax=centers[i+1]-nodeW*.42;ctx.beginPath();ctx.moveTo(ax-16,cy-12);ctx.lineTo(ax,cy);ctx.lineTo(ax-16,cy+12);ctx.stroke();}
+        centers.forEach((cx,i)=>{const p=clamp((t-.08-i*.10)/.42,0,1);ctx.globalAlpha=p;ctx.save();ctx.translate(cx,cy);ctx.scale(.65+.35*ease(p),.65+.35*ease(p));drawPanel(-nodeW/2,-nodeH/2,nodeW,nodeH,"rgba(14,43,66,.92)","rgba(114,216,208,.75)",22);drawLabel(labels[i]||("وحدة "+(i+1)),0,0,Math.min(25,nodeW*.16),"#FFFFFF");ctx.restore();});
+        ctx.restore();
+      }else if(sceneType==="detail-inspection"){
+        const cx=width*.52,cy=height*.49,r=Math.min(width,height)*(.10+.035*sceneEase),targetX=width*.58,targetY=height*.48;
+        drawPanel(width*.22,height*.31,width*.56,height*.38,"rgba(10,27,45,.88)","rgba(255,255,255,.28)",26);
+        ctx.strokeStyle="#7AD9D0";ctx.lineWidth=5;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(width*.30,height*(.40+i*.07));ctx.lineTo(width*.70,height*(.40+i*.07));ctx.stroke();}
+        ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();ctx.fillStyle="rgba(255,209,102,.24)";ctx.fillRect(cx-r,cy-r,r*2,r*2);ctx.strokeStyle="#FFD166";ctx.lineWidth=7;ctx.beginPath();ctx.arc(cx,cy,r*.68,0,Math.PI*2);ctx.stroke();ctx.restore();
+        ctx.strokeStyle="#FFD166";ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(cx+r*.68,cy+r*.68);ctx.lineTo(cx+r*1.35,cy+r*1.35);ctx.stroke();
+        ctx.strokeStyle="#FFD166";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(targetX,targetY);ctx.lineTo(width*.78,height*.25);ctx.stroke();
+        drawPanel(width*.70,height*.16,width*.23,height*.12,"rgba(4,13,28,.88)","#FFD166",14);drawLabel("تفصيل مهم",width*.815,height*.22,20,"#FFFFFF");
+      }
+
       // Scene transition is driven by the selected transition catalog entry.
       const transitionDuration=Number(entry.transition?.durationMs||450);
       const transitionWindow=clamp(transitionDuration/(s.durationMs||2500),.08,.28);
@@ -412,8 +465,9 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
   projectIdentity:projectPlan.identity,
+  sceneTypeAudit,
   humanQaStatus:"pending-human-qa",
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:null,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:null,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
   note:"Machine checks do not establish visual non-overlap. Human review of contact-sheet.png is required before approval."
 },null,2)+"\n");
 await browser.close();
