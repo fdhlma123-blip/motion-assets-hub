@@ -252,7 +252,7 @@ jobs:
           console.log(`Validation passed: ${project}, ${loaded.length} scenes`);
           NODE
 
-      - name: Generate original SFX from manifest timeline
+      - name: Install Arabic voice generator\n        run: python3 -m pip install --user edge-tts\n\n      - name: Generate original SFX from manifest timeline
         env:
           PROJECT: ${{ matrix.project }}
         run: |
@@ -265,7 +265,7 @@ jobs:
             grep -q '"sample_rate": "48000"' /tmp/sfx-audio.json
           fi
 
-      - name: Render MP4 and visual QA
+      - name: Generate Arabic narration and mix with SFX\n        run: python3 scripts/generate-voiceover.py\n\n      - name: Render MP4 and visual QA
         env:
           PROJECT: ${{ matrix.project }}
           ASPECT: ${{ matrix.aspect }}
@@ -297,7 +297,7 @@ jobs:
             videos/${{ matrix.project }}/visual-qa.json
             videos/${{ matrix.project }}/project-manifest.json
             videos/${{ matrix.project }}/sfx.wav
-            videos/${{ matrix.project }}/sfx.aac
+            videos/${{ matrix.project }}/sfx.aac\n            videos/${{ matrix.project }}/final-audio.wav
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
