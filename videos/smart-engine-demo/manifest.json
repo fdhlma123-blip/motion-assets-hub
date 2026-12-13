@@ -125,5 +125,15 @@
     ],
     "entranceAndExitIndependent": true,
     "avoidAdjacentRoleCombinationRepeat": true
+  },
+  "visualEngine": {
+    "name": "visual-storytelling",
+    "version": 1,
+    "sceneTypes": [
+      "ui-walkthrough",
+      "comparison-slider",
+      "modular-reveal",
+      "detail-inspection"
+    ]
   }
 }
