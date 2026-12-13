@@ -100,7 +100,7 @@
     c.save();c.translate(rootX,rootY);c.rotate(Math.PI/4+Math.sin(t*1.4)*.08);
     rr(c,-62,-62,124,124,20,p[1],p[2]);c.restore();
     txt(c,"الأمر",rootX,rootY,26,"#FFF8E9");
-    const branches=[{y:.31,label:"تنفيذ مباشر",sub:"مخاطرة أعلى",color:"#D96A58",active:false},{y:.55,label:"تحليل الخيارات",sub:"مسار مختار",color:p[2],active:true},{y:.79,label:"طلب توضيح",sub:"معلومات ناقصة",color:"#B78B53",active:false}];
+    const branches=[{y:.29,label:"تنفيذ مباشر",sub:"مخاطرة أعلى",color:"#D96A58",active:false},{y:.51,label:"تحليل الخيارات",sub:"مسار مختار",color:p[2],active:true},{y:.72,label:"طلب توضيح",sub:"معلومات ناقصة",color:"#B78B53",active:false}];
     branches.forEach((b,i)=>{
       const x=w*.22,y=h*b.y,progress=ease(clamp((t-.12-i*.06)/.58));
       const end=[x+210,y],start=[rootX-72,rootY],cp1=[w*.69,rootY+(y-rootY)*.18],cp2=[w*.43,y];
