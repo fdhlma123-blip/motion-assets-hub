@@ -156,7 +156,7 @@
   function drawTimedCaption(c,w,h,t,scene,portrait){
     const item=(scene.captions||[]).find(x=>t>=x.start&&t<x.end);if(!item)return;
     const fs=portrait?32:28,y=h*.94,boxW=w*(portrait?.88:.84),lines=[];c.save();c.font=`700 ${fs}px "Noto Sans Arabic",sans-serif`;let row="";
-    for(const word of item.text.split(/\\s+/)){const next=row?row+" "+word:word;if(c.measureText(next).width>boxW*.88&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
+    for(const word of item.text.split(/\s+/)){const next=row?row+" "+word:word;if(c.measureText(next).width>boxW*.88&&row){lines.push(row);row=word;}else row=next;}if(row)lines.push(row);
     const lh=fs*1.35,bh=lines.length*lh+26;rr(c,(w-boxW)/2,y-bh/2,boxW,bh,18,"rgba(2,9,17,.92)","rgba(255,255,255,.22)");
     lines.forEach((v,i)=>txt(c,v,w*.5,y-(lines.length-1)*lh/2+i*lh,fs,"#FFFFFF","center",boxW*.9,700));c.restore();
   }
