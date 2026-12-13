@@ -24,6 +24,7 @@ on:
       - "motion/**"
       - "scripts/render-video.mjs"
       - "scripts/generate-sfx.py"
+      - "scripts/generate-voiceover.py"
       - "scripts/plan-project.mjs"
       - "scripts/plan-projects.mjs"
       - "videos/**"
