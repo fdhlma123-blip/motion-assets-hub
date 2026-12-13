@@ -6,7 +6,7 @@ on:
       project:
         description: "Project folder inside videos/"
         required: true
-        default: "hook-3s"
+        default: "agent-cognition-lab"
         type: string
       aspect:
         description: "Output aspect ratio"
