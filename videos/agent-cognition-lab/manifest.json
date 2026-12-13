@@ -108,6 +108,6 @@
     "finalCtaDurationMs": 2000,
     "verificationMustReach100": true
   },
-  "productionRelease": "v2-narrated-responsive",
-  "productionBuild": "v2.1"
+  "productionRelease": "v3-social-ready",
+  "productionBuild": "v3.0"
 }
