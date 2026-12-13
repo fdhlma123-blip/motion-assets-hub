@@ -1,43 +1,123 @@
 #!/usr/bin/env python3
-"""Generate Arabic narration per scene and mix it with the project's SFX."""
-import json, re, subprocess, tempfile
+"""Audio-driven Arabic narration timeline. Never trims or time-stretches spoken audio."""
+import json, math, re, subprocess, tempfile, wave, struct
 from pathlib import Path
-root = Path("videos/agent-cognition-lab")
-manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-segments = []
-for rel in manifest["scenes"]:
-    source = (root / rel).read_text(encoding="utf-8")
-    narration = re.search(r'narration:"((?:\\.|[^"])*)"', source)
-    duration = re.search(r'durationMs:(\d+)', source)
-    if not narration or not duration:
-        raise SystemExit("Missing narration or duration in " + rel)
-    segments.append((json.loads('"' + narration.group(1) + '"'), int(duration.group(1)) / 1000))
-with tempfile.TemporaryDirectory() as temp:
-    temp = Path(temp)
-    wavs = []
-    for i, (text, seconds) in enumerate(segments):
-        mp3, wav = temp / f"voice-{i}.mp3", temp / f"voice-{i}.wav"
-        subprocess.run(["edge-tts", "--voice", "ar-SA-HamedNeural", "--rate", "+3%", "--text", text, "--write-media", str(mp3)], check=True)
-        actual = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp3)], text=True).strip())
-        tempo = max(.82, min(1.22, actual / (seconds * .88)))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-filter:a", f"atempo={tempo:.5f},apad,atrim=0:{seconds:.3f},asetpts=PTS-STARTPTS", "-ar", "48000", "-ac", "2", str(wav)], check=True)
-        wavs.append(wav)
-    voice = temp / "voice.wav"
-    args = ["ffmpeg", "-y", "-v", "error"]
-    for wav in wavs:
-        args += ["-i", str(wav)]
-    graph = "".join(f"[{i}:a]" for i in range(len(wavs))) + f"concat=n={len(wavs)}:v=0:a=1[out]"
-    subprocess.run(args + ["-filter_complex", graph, "-map", "[out]", "-ar", "48000", "-ac", "2", str(voice)], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-i", str(root / "sfx.wav"), "-filter_complex", "[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-15:TP=-1.0:LRA=7:linear=true[out]", "-map", "[out]", "-ar", "48000", "-ac", "2", str(root / "final-audio.wav")], check=True)
-    analysis = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(root / "final-audio.wav"), "-af", "loudnorm=I=-15:TP=-1.0:LRA=7:print_format=json", "-f", "null", "-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
-    integrated_match = re.search(r'"input_i"\s*:\s*"([^"]+)"', analysis.stderr)
-    peak_match = re.search(r'"input_tp"\s*:\s*"([^"]+)"', analysis.stderr)
-    if not integrated_match or not peak_match:
-        raise SystemExit("Unable to parse FFmpeg loudnorm report: " + analysis.stderr[-2000:])
-    integrated = float(integrated_match.group(1))
-    peak = float(peak_match.group(1))
-    if not (-16.2 <= integrated <= -13.8):
-        raise SystemExit(f"Integrated loudness outside release target: {integrated} LUFS")
-    if peak > -0.8:
-        raise SystemExit(f"True peak exceeds release ceiling: {peak} dBTP")
-    print(json.dumps({"voice": "ar-SA-HamedNeural", "sceneCount": len(segments), "durationSeconds": sum(x[1] for x in segments), "integratedLufs": integrated, "truePeakDbtp": peak, "output": str(root / "final-audio.wav")}, ensure_ascii=False))
+
+ROOT = Path("videos/agent-cognition-lab")
+RATE, CHANNELS = 48000, 2
+BREATH_MS = 250
+CTA_HOLD_MS = 2000
+VOICE = "ar-SA-HamedNeural"
+
+def run(args):
+    return subprocess.run(args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+def probe_duration(path):
+    value = run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",str(path)]).stdout.strip()
+    return float(value)
+
+def write_silence(path, milliseconds):
+    frames = round(milliseconds * RATE / 1000)
+    with wave.open(str(path),"wb") as f:
+        f.setnchannels(CHANNELS); f.setsampwidth(2); f.setframerate(RATE)
+        silence = b"\0" * (frames * CHANNELS * 2)
+        f.writeframes(silence)
+    return frames / RATE
+
+def probe_loudness(path):
+    result = subprocess.run(["ffmpeg","-hide_banner","-i",str(path),"-af","loudnorm=I=-15:TP=-1:LRA=7:print_format=json","-f","null","-"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,check=True)
+    a = re.search(r'"input_i"\s*:\s*"([^"]+)"',result.stderr)
+    b = re.search(r'"input_tp"\s*:\s*"([^"]+)"',result.stderr)
+    if not a or not b: raise RuntimeError("Could not parse loudnorm measurement")
+    return float(a.group(1)), float(b.group(1))
+
+manifest_path = ROOT / "manifest.json"
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+scene_records = []
+with tempfile.TemporaryDirectory() as td:
+    temp = Path(td)
+    voice_parts = []
+    cursor_ms = 0
+    for index, rel in enumerate(manifest["scenes"]):
+        scene_path = ROOT / rel
+        source = scene_path.read_text(encoding="utf-8")
+        narration_match = re.search(r'narration:"((?:\\.|[^"])*)"',source)
+        duration_match = re.search(r'durationMs:(\d+)',source)
+        if not narration_match or not duration_match:
+            raise SystemExit("Missing narration/durationMs in " + str(scene_path))
+        narration = json.loads('"' + narration_match.group(1) + '"')
+        default_ms = int(duration_match.group(1))
+        mp3, wav = temp/f"voice-{index:02d}.mp3", temp/f"voice-{index:02d}.wav"
+        run(["edge-tts","--voice",VOICE,"--rate","+0%","--text",narration,"--write-media",str(mp3)])
+        original_seconds = probe_duration(mp3)
+        # No atempo, no atrim: decode/resample only. Spoken content remains intact.
+        run(["ffmpeg","-y","-v","error","-i",str(mp3),"-ar",str(RATE),"-ac",str(CHANNELS),"-c:a","pcm_s16le",str(wav)])
+        processed_seconds = probe_duration(wav)
+        speech_ms = math.ceil(processed_seconds * 1000)
+        tail_ms = CTA_HOLD_MS if index == len(manifest["scenes"])-1 else BREATH_MS
+        scene_ms = speech_ms + tail_ms
+        # Scene duration is audio-derived; captions use the speech-only portion.
+        source = re.sub(r'durationMs:\d+',f'durationMs:{scene_ms}',source,count=1)
+        captions_match = re.search(r'captions:(\[[\s\S]*?\])',source)
+        if captions_match:
+            try:
+                captions = json.loads(captions_match.group(1))
+                ratio = speech_ms / scene_ms
+                for cap in captions:
+                    cap["start"] = round(float(cap["start"]) * ratio, 6)
+                    cap["end"] = round(float(cap["end"]) * ratio, 6)
+                source = source[:captions_match.start(1)] + json.dumps(captions,ensure_ascii=False,separators=(",",":")) + source[captions_match.end(1):]
+            except Exception as exc:
+                raise SystemExit(f"Cannot retime captions in {rel}: {exc}")
+        scene_path.write_text(source,encoding="utf-8")
+        voice_parts.append(wav)
+        silence = temp/f"silence-{index:02d}.wav"
+        write_silence(silence,tail_ms)
+        voice_parts.append(silence)
+        scene_records.append({
+            "scene": Path(rel).stem, "defaultDurationMs": default_ms,
+            "sourceAudioDurationSeconds": round(original_seconds,3),
+            "processedAudioDurationSeconds": round(processed_seconds,3),
+            "speechDurationMs": speech_ms, "breathOrCtaHoldMs": tail_ms,
+            "finalSceneDurationMs": scene_ms, "startMs": cursor_ms,
+            "speechEndMs": cursor_ms+speech_ms, "endMs": cursor_ms+scene_ms,
+            "speedFactor": 1.0, "trimmed": False
+        })
+        cursor_ms += scene_ms
+
+    concat_list = temp/"voice-concat.txt"
+    concat_list.write_text("".join(f"file '{p.resolve()}'\n" for p in voice_parts),encoding="utf-8")
+    voice = temp/"voice-timeline.wav"
+    run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(concat_list),"-c:a","pcm_s16le","-ar",str(RATE),"-ac",str(CHANNELS),str(voice)])
+    voice_duration = probe_duration(voice)
+    manifest["format"]["durationMs"] = cursor_ms
+    manifest["audio"]["timeline"] = {
+        "mode":"audio-driven","breathMs":BREATH_MS,"ctaHoldAfterSpeechMs":CTA_HOLD_MS,
+        "durationMs":cursor_ms,"voiceDurationSeconds":round(voice_duration,3),
+        "timingLog":"voiceover-timing.json"
+    }
+    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (ROOT/"voiceover-timing.json").write_text(json.dumps({
+        "voice":VOICE,"sampleRate":RATE,"channels":CHANNELS,
+        "timelineDurationMs":cursor_ms,"voiceTimelineDurationSeconds":round(voice_duration,3),
+        "scenes":scene_records,"policy":{"timeStretch":False,"audioTrim":False,"preserveAllSpeech":True}
+    },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+    mixed = ROOT/"final-audio.wav"
+    run(["ffmpeg","-y","-v","error","-i",str(voice),"-i",str(ROOT/"sfx.wav"),
+         "-filter_complex","[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-15:TP=-1.0:LRA=7:linear=true[out]",
+         "-map","[out]","-ar",str(RATE),"-ac",str(CHANNELS),str(mixed)])
+    integrated, peak = probe_loudness(mixed)
+    if not (-16.0 <= integrated <= -14.0):
+        raise SystemExit(f"Integrated loudness outside required range: {integrated} LUFS")
+    if peak > -0.8 or peak < -1.3:
+        raise SystemExit(f"True peak outside -1 dBTP tolerance: {peak} dBTP")
+    final_duration = probe_duration(mixed)
+    if abs(final_duration - cursor_ms/1000) > 0.04:
+        raise SystemExit(f"Audio timeline mismatch: {final_duration}s vs {cursor_ms/1000}s")
+    print(json.dumps({
+        "voice":VOICE,"sceneCount":len(scene_records),"durationSeconds":round(final_duration,3),
+        "integratedLufs":integrated,"truePeakDbtp":peak,"output":str(mixed),
+        "timingLog":str(ROOT/"voiceover-timing.json"),"trimmed":False,
+        "scenes":scene_records
+    },ensure_ascii=False))
