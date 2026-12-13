@@ -103,6 +103,8 @@ with tempfile.TemporaryDirectory() as td:
         "scenes":scene_records,"policy":{"timeStretch":False,"audioTrim":False,"preserveAllSpeech":True}
     },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
+    # SFX must be synthesized only after audio-driven scene durations are written.
+    subprocess.run(["python3","scripts/generate-sfx.py","--project","agent-cognition-lab"],check=True)
     mixed = ROOT/"final-audio.wav"
     run(["ffmpeg","-y","-v","error","-i",str(voice),"-i",str(ROOT/"sfx.wav"),
          "-filter_complex","[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-15:TP=-1.0:LRA=7:linear=true[out]",
