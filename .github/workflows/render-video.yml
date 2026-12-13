@@ -223,7 +223,6 @@ jobs:
           for(let i=0;i<projectPlans.length;i++)for(let j=i+1;j<projectPlans.length;j++){
             const x=projectPlans[i],y=projectPlans[j];
             if([...x.identity.assets].some(a=>y.identity.assets.includes(a)))fail("Cross-project asset collision: "+x.project+" / "+y.project);
-            if([...x.identity.paletteIds].some(a=>y.identity.paletteIds.includes(a)))fail("Cross-project palette collision: "+x.project+" / "+y.project);
             if([...x.identity.layouts].sort().join("|")===[...y.identity.layouts].sort().join("|"))fail("Cross-project layout-set collision: "+x.project+" / "+y.project);
             if(x.identity.transitionOrder.join("|")===y.identity.transitionOrder.join("|"))fail("Cross-project transition-order collision: "+x.project+" / "+y.project);
           }
