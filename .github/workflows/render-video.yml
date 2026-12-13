@@ -63,7 +63,11 @@ jobs:
               SHOULD_RENDER=false
             else
               PROJECT="$(printf "%s\n" "$PROJECTS" | head -n1)"
-              MATRIX="$(jq -cn --arg p "$PROJECT" "[{project:\$p,aspect:\"16:9\",artifact_aspect:\"16-9\"}]")"
+              if [[ "$PROJECT" == "agent-cognition-lab" ]]; then
+                MATRIX='[{"project":"agent-cognition-lab","aspect":"16:9","artifact_aspect":"16-9"},{"project":"agent-cognition-lab","aspect":"9:16","artifact_aspect":"9-16"}]'
+              else
+                MATRIX="$(jq -cn --arg p "$PROJECT" "[{project:\$p,aspect:\"16:9\",artifact_aspect:\"16-9\"}]")"
+              fi
               SHOULD_RENDER=true
             fi
           else
