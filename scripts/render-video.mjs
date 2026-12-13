@@ -343,7 +343,8 @@ for (let si = 0; si < sceneData.length; si++) {
         const lines=splitLines(String(point.label||""),textW,ctx.font).slice(0,2),lineGap=fs*1.14,startY=y+h/2-(lines.length-1)*lineGap/2;
         lines.forEach((line,j)=>{ctx.lineWidth=2;ctx.strokeStyle=lightBackground?"rgba(255,255,255,.85)":"rgba(0,0,0,.55)";ctx.strokeText(line,textX,startY+j*lineGap,textW);ctx.fillText(line,textX,startY+j*lineGap,textW);});ctx.restore();
       };
-      if(!smartScene){\n      if(layout.layout==="hero-number"){
+      if(!smartScene){
+      if(layout.layout==="hero-number"){
         const f=layout.focus,hero=points.find(p=>p.value||p.number),icon=iconAssets[0]?imageMap[iconAssets[0].path]:null;
         if(hero){ctx.save();ctx.globalAlpha*=elementStates.cards[0]?.opacity??1;ctx.fillStyle=ink;ctx.font="900 "+Math.round(f.size*.82)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="ltr";ctx.fillText(String(hero.value||hero.number),f.x,f.y,f.size*2.2);ctx.restore();}
         else if(icon){ctx.save();ctx.globalAlpha*=elementStates.icons[0]?.opacity??1;ctx.filter=lightBackground?"brightness(.42)":"brightness(0) invert(1)";const ir=Math.min(f.size/icon.width,f.size/icon.height);ctx.drawImage(icon,f.x-f.size/2,f.y-f.size/2,f.size,f.size);ctx.restore();}
