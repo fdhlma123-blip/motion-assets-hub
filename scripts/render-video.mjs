@@ -130,8 +130,8 @@ for (let si = 0; si < sceneData.length; si++) {
   // Smart scenes own the complete composition: reserve a dedicated header band
   // and keep every visual metaphor below it, with a protected caption band.
   if(smartScene){
-    layoutGeometry.title={...layoutGeometry.title,x:width*.5,y:height*.105,maxLines:2,maxWidth:width*.82,align:"center"};
-    layoutGeometry.subtitle={...layoutGeometry.subtitle,x:width*.5,y:height*.215,maxLines:2,maxWidth:width*.78,align:"center"};
+    layoutGeometry.title={...layoutGeometry.title,x:width*.5,y:height*.09,maxLines:2,maxWidth:width*.82,align:"center"};
+    layoutGeometry.subtitle={...layoutGeometry.subtitle,x:width*.5,y:height*.225,maxLines:2,maxWidth:width*.78,align:"center"};
     layoutGeometry.focus={...layoutGeometry.focus,x:width*.5,y:height*.57,size:Math.min(width,height)*.16};
   }
   // Keep a deliberate vertical buffer between compact card rows and subtitle captions.
