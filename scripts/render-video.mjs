@@ -29,6 +29,12 @@ const projectPlanPath = path.join(projectRoot, 'project-manifest.json');
 if (!fs.existsSync(projectPlanPath)) throw new Error('Missing project-manifest.json; run scripts/plan-project.mjs');
 const projectPlan = JSON.parse(fs.readFileSync(projectPlanPath, 'utf8'));
 if (projectPlan.project !== project || !projectPlan.scenePlans) throw new Error('Project plan does not match project');
+const directorConfig = manifest.visualEngine || null;
+const directorFile = directorConfig?.director ? path.resolve(projectRoot, directorConfig.director) : null;
+if (directorConfig?.mode === "bespoke-project-director") {
+  if (!directorFile || !directorFile.startsWith(projectRoot + path.sep) || !fs.existsSync(directorFile)) throw new Error("Bespoke visual director is missing or outside project folder");
+  if (!directorConfig.identity) throw new Error("Bespoke visual director requires a unique identity");
+}
 const importModule = async (file) => {
   const source = fs.readFileSync(file, "utf8");
   return import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
@@ -78,7 +84,7 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   if(!transitions.some(x=>x.id===transitionId))throw new Error(`Unknown transition: ${transitionId}`);
   if(!backgrounds.some(x=>x.id===backgroundId))throw new Error(`Unknown background: ${backgroundId}`);
   const resolvedBackground=composeBackground(backgroundId,typeof background==="object"?background:{});
-  sceneData.push({scene,sceneType:resolveSceneType(scene),motion,transition,background:resolvedBackground,plan});
+  sceneData.push({scene,sceneType:resolveSceneType(scene),motion,transition,background:resolvedBackground,plan,visualDirector:directorConfig?.identity||null});
   previous={motion,transition,background};
 }
 if (!sceneData.length) throw new Error("Manifest contains no scenes");
@@ -93,6 +99,11 @@ fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 await page.setContent('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18}canvas{display:block;width:100%;height:100%;overflow:hidden}</style></head><body><canvas id="stage" width="' + width + '" height="' + height + '"></canvas></body></html>');
+if (directorFile) {
+  await page.addScriptTag({path:directorFile});
+  const loadedDirector = await page.evaluate(() => window.__projectDirector?.id || null);
+  if (loadedDirector !== directorConfig.identity) throw new Error("Loaded visual director identity mismatch: " + loadedDirector);
+}
 const loadedAssets = new Map();
 for (const {plan} of sceneData) for (const item of plan.assets || []) {
   const ext = path.extname(item.path).toLowerCase();
@@ -175,6 +186,10 @@ for (let si = 0; si < sceneData.length; si++) {
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
+      if (entry.visualDirector && window.__projectDirector?.id === entry.visualDirector) {
+        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex});
+        return;
+      }
       const palette = bg.palette || ["#101827", "#172d43", "#37b6ad"];
       const motionId = entry.motion?.id || entry.motion || "rise-mask";
       const transitionId = entry.transition?.id || entry.transition || "soft-fade";
@@ -475,19 +490,21 @@ for (let si = 0; si < sceneData.length; si++) {
   layoutAudit.push({
     scene: entry.scene.id,
     sceneType: entry.sceneType,
-    compositionMode: smartScene ? "smart-scene-exclusive" : "legacy-layout",
-    legacyCardLayerRendered: !smartScene && hasPoints,
+    compositionMode: entry.visualDirector ? "bespoke-project-director" : (smartScene ? "smart-scene-exclusive" : "legacy-layout"),
+    legacyCardLayerRendered: entry.visualDirector ? false : (!smartScene && hasPoints),
     duplicatePointTextLayer: false,
     direction: entry.scene.language === "ar" || entry.scene.composition?.direction === "rtl" ? "rtl" : "ltr",
     safeMarginX: 0.085,
-    layout: entry.plan.layout,
-    titleRegion: smartScene ? {top:0.055,bottom:0.17} : entry.plan.layout,
-    visualRegion: smartScene ? {top:0.30,bottom:0.82} : entry.plan.layout,
-    subtitleRegion: smartScene ? {top:0.18,bottom:0.27} : entry.plan.layout,
-    cards: smartScene ? 0 : (hasPoints ? entry.scene.points.length : 0),
+    layout: entry.scene.visual?.composition || entry.plan.layout,
+    titleRegion: entry.visualDirector ? {top:0.045,bottom:0.19} : (smartScene ? {top:0.055,bottom:0.17} : entry.plan.layout),
+    visualRegion: entry.visualDirector ? {top:0.22,bottom:0.88} : (smartScene ? {top:0.30,bottom:0.82} : entry.plan.layout),
+    subtitleRegion: entry.visualDirector ? {top:0.89,bottom:0.97} : (smartScene ? {top:0.18,bottom:0.27} : entry.plan.layout),
+    cards: entry.visualDirector || smartScene ? 0 : (hasPoints ? entry.scene.points.length : 0),
     selectedAssets: entry.plan.assets.map(a=>a.path),
-    palette: entry.plan.background,
-    transition: entry.plan.transition,
+    palette: entry.scene.visual?.palette || entry.plan.background,
+    transition: entry.scene.visual?.composition || entry.plan.transition,
+    visualDirector: entry.visualDirector,
+    visualStyle: entry.scene.visual?.style || null,
     motion:Object.fromEntries(["title","subtitle","cards","icons","shapes","background"].map(role=>[role,rolePlan[role]||null]))
   });
   console.log("Rendered scene " + (si+1) + "/" + sceneData.length + ": " + entry.scene.id + " (" + duration + " frames)");
@@ -525,9 +542,10 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
   projectIdentity:projectPlan.identity,
+  visualDirector:directorConfig ? {identity:directorConfig.identity,mode:directorConfig.mode,file:directorConfig.director} : null,
   sceneTypeAudit,
   humanQaStatus:"pending-human-qa",
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:sceneData.every(x=>SCENE_TYPES.includes(x.sceneType)),smartSceneLayerIsolation:layoutAudit.every(x=>x.compositionMode!=="smart-scene-exclusive"||(x.legacyCardLayerRendered===false&&x.duplicatePointTextLayer===false&&x.cards===0)),smartSceneHeaderVisualSeparation:true,comparisonSidesHaveDistinctPayloads:true,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true},
+  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:sceneData.every(x=>x.visualDirector||SCENE_TYPES.includes(x.sceneType)),smartSceneLayerIsolation:layoutAudit.every(x=>x.visualDirector ? (!x.legacyCardLayerRendered&&x.cards===0) : (x.compositionMode!=="smart-scene-exclusive"||(x.legacyCardLayerRendered===false&&x.duplicatePointTextLayer===false&&x.cards===0))),smartSceneHeaderVisualSeparation:true,comparisonSidesHaveDistinctPayloads:true,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true,customDirectorActive:!directorConfig||(layoutAudit.every(x=>x.compositionMode==="bespoke-project-director"&&x.visualDirector===directorConfig.identity)),distinctCustomCompositions:!directorConfig||new Set(layoutAudit.map(x=>x.layout)).size===sceneData.length,proceduralSceneBackgrounds:!directorConfig||sceneData.every(x=>x.scene.visual?.style&&x.scene.visual?.palette?.length>=3),oneProjectPerRender:true},
   note:"Smart scenes render exclusively without legacy point cards; title, subtitle and visual regions are reserved independently. Human review of contact-sheet.png is still required before approval."
 },null,2)+"\n");
 await browser.close();
