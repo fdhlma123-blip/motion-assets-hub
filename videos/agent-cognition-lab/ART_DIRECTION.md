@@ -12,3 +12,5 @@ This video is not rendered through the shared legacy card/layout composition. It
 Every scene owns a separate procedural background style and palette. Each has a different composition and transition grammar. The generic renderer exits before drawing its background, legacy cards, or scene-type illustration whenever this director is active.
 
 Target render: 1920×1080, 30 fps, one project only. The contact sheet and QA report remain pending human visual inspection after rendering.
+
+Validation rerun after enabling mandatory bespoke-director checks and cross-project composition/style uniqueness in CI.
