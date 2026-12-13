@@ -63,7 +63,7 @@
     txt(c,scene.visual.eyebrow||"مختبر الوكلاء الذكية",w*.5,66,20,p[2],"center",w*.8,800);
     txt(c,scene.title,w*.5,137,48,ink,"center",w*.86,800);
     line(c,[[w*.38,190],[w*.62,190]],p[2],3,.8);
-    txt(c,scene.callToAction,w*.5,1010,25,scene.visual.subInk||ink,"center",w*.84,600);
+    txt(c,scene.callToAction,w*.5,885,25,scene.visual.subInk||ink,"center",w*.84,600);
   }
   function drawSignal(c,w,h,t,scene){
     const p=scene.visual.palette,cy=h*.55,cx=w*.54,r=158;
