@@ -358,9 +358,9 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.fillStyle="#152a42";roundRect(px+12,py+12,pw-24,ph*.12,22);ctx.fill();
         drawLabel("بوابة الخدمات الرقمية",width/2,py+ph*.08,25,"#FFFFFF");
         const fields=[["البريد الإلكتروني","user@example.com"],["رمز التحقق","••••••"]];
-        fields.forEach((f,i)=>{const fy=py+ph*.23+i*ph*.17;drawPanel(px+pw*.10,fy,pw*.80,ph*.12,"rgba(255,255,255,.07)","rgba(255,255,255,.18)",14);drawLabel(f[0],px+pw*.84,fy+ph*.035,17,"#DCE8F5","right");ctx.save();ctx.direction="ltr";ctx.textAlign="left";ctx.fillStyle="#FFFFFF";ctx.font="18px sans-serif";ctx.fillText(f[1],px+pw*.15,fy+ph*.085);ctx.restore();});
+        fields.forEach((f,i)=>{const fy=py+ph*.23+i*ph*.17;drawPanel(px+pw*.10,fy,pw*.80,ph*.12,"rgba(255,255,255,.07)","rgba(255,255,255,.18)",14);drawLabel(f[0],px+pw*.84,fy+ph*.035,17,"#DCE8F5","right");ctx.save();ctx.direction="ltr";ctx.textAlign="left";ctx.fillStyle="#FFFFFF";ctx.font="18px sans-serif";const typed=i===0?f[1].slice(0,Math.max(0,Math.min(f[1].length,Math.floor(clamp((t-.31)/.18,0,1)*f[1].length)))):f[1].slice(0,Math.max(0,Math.min(f[1].length,Math.floor(clamp((t-.47)/.10,0,1)*f[1].length))));ctx.fillText(typed,px+pw*.15,fy+ph*.085);ctx.restore();});
         const bx=px+pw*.22,by=py+ph*.65,bw=pw*.56,bh=ph*.13;drawPanel(bx,by,bw,bh,"#167DCE","#75C9FF",16);drawLabel("تسجيل الدخول",bx+bw/2,by+bh/2,22,"#FFFFFF");
-        const progress=clamp((t-.18)/.58,0,1),cx=bx+bw*(.88-.64*progress),cy=by+bh*(.55+.02*Math.sin(t*9));
+        const progress=clamp((t-.22)/.46,0,1),cx=bx+bw*(.78-.28*progress),cy=py+ph*(.31+.36*progress);
         ctx.strokeStyle="#FFD166";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-42,cy-35);ctx.lineTo(cx,cy);ctx.stroke();ctx.fillStyle="#FFD166";ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fill();
         if(t>.48){ctx.strokeStyle="#72E6B1";ctx.lineWidth=6;ctx.beginPath();ctx.arc(bx+bw/2,by+bh*.5,30,0,Math.PI*2*sceneEase);ctx.stroke();}
         ctx.restore();
@@ -382,6 +382,22 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.save();ctx.lineWidth=8;ctx.strokeStyle="#72D8D0";
         for(let i=0;i<n-1;i++){const p=clamp((t-.12-i*.08)/.48,0,1);ctx.globalAlpha=p;ctx.beginPath();ctx.moveTo(centers[i]+nodeW*.42,cy);ctx.lineTo(centers[i+1]-nodeW*.42,cy);ctx.stroke();const ax=centers[i+1]-nodeW*.42;ctx.beginPath();ctx.moveTo(ax-16,cy-12);ctx.lineTo(ax,cy);ctx.lineTo(ax-16,cy+12);ctx.stroke();}
         centers.forEach((cx,i)=>{const p=clamp((t-.08-i*.10)/.42,0,1);ctx.globalAlpha=p;ctx.save();ctx.translate(cx,cy);ctx.scale(.65+.35*ease(p),.65+.35*ease(p));drawPanel(-nodeW/2,-nodeH/2,nodeW,nodeH,"rgba(14,43,66,.92)","rgba(114,216,208,.75)",22);drawLabel(labels[i]||("وحدة "+(i+1)),0,0,Math.min(25,nodeW*.16),"#FFFFFF");ctx.restore();});
+        ctx.restore();
+      }else if(sceneType==="exploded-layers"){
+        const labels=["واجهة العرض","طبقة البيانات","طبقة الحماية","طبقة الاتصال"],n=labels.length,baseX=width*.28,baseY=height*.34,layerW=width*.44,layerH=height*.11;
+        ctx.save();
+        labels.forEach((label,i)=>{
+          const spread=(1-sceneEase)*.18,offset=(i-(n-1)/2)*height*.13*sceneEase;
+          const x=baseX+(i%2)*width*.035+Math.sin(t*2+i)*8,y=baseY+i*height*.115+offset;
+          ctx.globalAlpha=clamp((t-.08-i*.08)/.35,0,1);
+          ctx.save();ctx.translate(x,y);ctx.transform(1,-.035,0,1,0,0);
+          ctx.fillStyle=i%2?"rgba(33,115,151,.88)":"rgba(30,72,111,.92)";
+          ctx.strokeStyle="rgba(255,255,255,.48)";ctx.lineWidth=2;
+          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(layerW,0);ctx.lineTo(layerW+22,layerH*.22);ctx.lineTo(22,layerH*.22);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.fillStyle="rgba(255,255,255,.16)";ctx.beginPath();ctx.moveTo(22,layerH*.22);ctx.lineTo(layerW+22,layerH*.22);ctx.lineTo(layerW+22,layerH);ctx.lineTo(22,layerH);ctx.closePath();ctx.fill();ctx.stroke();
+          drawLabel(label,layerW*.5,layerH*.62,23,"#FFFFFF");
+          ctx.restore();
+        });
         ctx.restore();
       }else if(sceneType==="detail-inspection"){
         const cx=width*.52,cy=height*.49,r=Math.min(width,height)*(.10+.035*sceneEase),targetX=width*.58,targetY=height*.48;
