@@ -109,5 +109,5 @@
     "verificationMustReach100": true
   },
   "productionRelease": "v3-social-ready",
-  "productionBuild": "v3.3.1-audio-driven-caption-fix"
+  "productionBuild": "v3.3.2-audio-driven-caption-fix"
 }
