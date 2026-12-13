@@ -60,15 +60,15 @@ with tempfile.TemporaryDirectory() as td:
         source = re.sub(r'durationMs:\d+',f'durationMs:{scene_ms}',source,count=1)
         captions_match = re.search(r'captions:(\[[\s\S]*?\])',source)
         if captions_match:
-            try:
-                captions = json.loads(captions_match.group(1))
-                ratio = speech_ms / scene_ms
-                for cap in captions:
-                    cap["start"] = round(float(cap["start"]) * ratio, 6)
-                    cap["end"] = round(float(cap["end"]) * ratio, 6)
-                source = source[:captions_match.start(1)] + json.dumps(captions,ensure_ascii=False,separators=(",",":")) + source[captions_match.end(1):]
-            except Exception as exc:
-                raise SystemExit(f"Cannot retime captions in {rel}: {exc}")
+            ratio = speech_ms / scene_ms
+            def retime_caption(match):
+                start = round(float(match.group(1)) * ratio, 6)
+                end = round(float(match.group(2)) * ratio, 6)
+                return f"start:{start:g},end:{end:g}"
+            retimed = re.sub(r'start:(\d+(?:\.\d+)?),end:(\d+(?:\.\d+)?)',retime_caption,captions_match.group(1))
+            if retimed == captions_match.group(1):
+                raise SystemExit(f"No valid caption intervals found in {rel}")
+            source = source[:captions_match.start(1)] + retimed + source[captions_match.end(1):]
         scene_path.write_text(source,encoding="utf-8")
         voice_parts.append(wav)
         silence = temp/f"silence-{index:02d}.wav"
