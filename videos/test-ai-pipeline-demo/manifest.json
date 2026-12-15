@@ -101,25 +101,25 @@
       {
         "id": "github-soft-bounce-1",
         "type": "pop",
-        "atMs": 220,
+        "atMs": 407,
         "gain": 0.16
       },
       {
         "id": "github-soft-bounce-2",
         "type": "pop",
-        "atMs": 400,
+        "atMs": 732,
         "gain": 0.16
       },
       {
         "id": "github-soft-bounce-3",
         "type": "pop",
-        "atMs": 530,
+        "atMs": 976,
         "gain": 0.16
       },
       {
         "id": "github-soft-bounce-4",
         "type": "pop",
-        "atMs": 650,
+        "atMs": 1180,
         "gain": 0.16
       }
     ],
