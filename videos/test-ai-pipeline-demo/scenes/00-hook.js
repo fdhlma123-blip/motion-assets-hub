@@ -1,0 +1,1 @@
+export default { id:"code-to-mp4-hook", title:"CODE → MP4", narration:"كَيْفَ يَتَحَوَّلُ الكُودُ إِلَى فِيدْيُو تِلْقَائِيّاً؟", durationMs:2200, captions:[{text:"CODE → MP4",start:0.08,end:0.92}], language:"ar", visual:{composition:"kinetic-code-to-mp4-hook",style:"dark-neon-technical-hook",palette:["#07111F","#10243A","#38BDF8","#F59E0B"]} };
