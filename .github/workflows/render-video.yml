@@ -411,6 +411,7 @@ jobs:
           PY
 
       - name: Generate final-MP4 contact sheet and run independent audio QA
+        if: always()
         env:
           PROJECT: ${{ matrix.project }}
           ASPECT: ${{ matrix.aspect }}
