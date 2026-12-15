@@ -17,6 +17,11 @@ on:
           - "16:9"
           - "9:16"
           - "1:1"
+      approve_style:
+        description: "Only enable after you have personally reviewed and approved the rendered video"
+        required: false
+        default: false
+        type: boolean
   push:
     branches: ["**"]
     paths:
@@ -27,6 +32,7 @@ on:
       - "scripts/generate-voiceover.py"
       - "scripts/plan-project.mjs"
       - "scripts/plan-projects.mjs"
+      - "scripts/post-render-qa.py"
       - "videos/**"
       - ".github/workflows/render-video.yml"
 
@@ -127,10 +133,28 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install FFmpeg and Arabic fonts
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache npm, Playwright browser, and pip downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+            ~/.cache/pip
+          key: ${{ runner.os }}-motion-runtime-v1-${{ hashFiles('scripts/render-video.mjs', 'scripts/post-render-qa.py') }}
+          restore-keys: |
+            ${{ runner.os }}-motion-runtime-v1-
+
+      - name: Install FFmpeg, Arabic fonts, and Python image support
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
 
       - name: Install Playwright Chromium
         run: |
@@ -338,6 +362,30 @@ jobs:
             python3 -c 'import sys; d=float(sys.argv[1]); assert 14.95 <= d <= 15.10, f"Expected ~15s, got {d}"' "$duration"
           fi
 
+      - name: Generate final-MP4 contact sheet and run independent audio QA
+        env:
+          PROJECT: ${{ matrix.project }}
+          ASPECT: ${{ matrix.aspect }}
+          APPROVE_STYLE: ${{ inputs.approve_style }}
+        run: |
+          if [[ "${APPROVE_STYLE,,}" == "true" ]]; then
+            echo "::notice::Explicit style approval requested. Confirm you have reviewed the rendered video before enabling this input."
+            python3 scripts/post-render-qa.py --project "$PROJECT" --aspect "$ASPECT" --approve-style | tee /tmp/post-render-qa.json
+          else
+            python3 scripts/post-render-qa.py --project "$PROJECT" --aspect "$ASPECT" | tee /tmp/post-render-qa.json
+          fi
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("/tmp/post-render-qa.json",encoding="utf-8"))
+          print("## Post-render QA")
+          print(f"- Project: {d['project']}")
+          print(f"- Status: {d['status']}")
+          print(f"- Scenes / contact samples: {d['scenes']} / {d['contactSamples']}")
+          print(f"- Contact sheet: `{d['contactSheet']}`")
+          print(f"- QA report: `{d['qaReport']}`")
+          print(f"- Style history updated: {d['styleHistoryUpdated']}")
+          PY
+
       - name: Verify final audio/video timeline
         if: matrix.project == 'agent-cognition-lab'
         run: |
@@ -362,6 +410,7 @@ jobs:
             videos/${{ matrix.project }}/out.mp4
             videos/${{ matrix.project }}/contact-sheet.png
             videos/${{ matrix.project }}/visual-qa.json
+            videos/${{ matrix.project }}/qa-report.json
             videos/${{ matrix.project }}/project-manifest.json
             videos/${{ matrix.project }}/sfx.wav
             videos/${{ matrix.project }}/sfx.aac
