@@ -130,15 +130,19 @@ def create_contact_sheet(video: Path, project_root: Path, scenes: list[dict]) ->
             for x in samples]
 
 
-def audio_analysis(video: Path, has_voiceover: bool, timing_data: dict | None) -> dict:
+def audio_analysis(video: Path, audio_expected: bool, has_voiceover: bool, timing_data: dict | None) -> dict:
     streams = probe_json(video, "stream=codec_type,codec_name,sample_rate,channels,duration")
     audio_streams = [s for s in streams.get("streams", []) if s.get("codec_type") == "audio"]
     if not audio_streams:
-        if has_voiceover:
-            raise RuntimeError("Voiceover timing exists but final MP4 has no audio stream")
+        if audio_expected:
+            raise RuntimeError("The project expects audio, but final MP4 has no audio stream")
         return {"present": False, "voiceoverExpected": False, "status": "not-applicable"}
 
-    audio_seconds = float(audio_streams[0].get("duration") or media_duration(video))
+    raw_audio_duration = audio_streams[0].get("duration")
+    try:
+        audio_seconds = float(raw_audio_duration) if raw_audio_duration not in (None, "N/A") else media_duration(video)
+    except (TypeError, ValueError):
+        audio_seconds = media_duration(video)
     result = {"present": True, "audioDurationSeconds": round(audio_seconds, 3),
               "voiceoverExpected": has_voiceover}
     loudness_log = run(["ffmpeg", "-hide_banner", "-i", str(video), "-map", "0:a:0",
@@ -160,6 +164,11 @@ def audio_analysis(video: Path, has_voiceover: bool, timing_data: dict | None) -
     video_seconds = media_duration(video)
     result["videoDurationSeconds"] = round(video_seconds, 3)
     result["audioVideoDeltaSeconds"] = round(video_seconds - audio_seconds, 3)
+    if has_voiceover and video_seconds + 0.08 < audio_seconds:
+        raise RuntimeError(
+            f"Encoded video ends {audio_seconds - video_seconds:.2f}s before the voiceover audio; "
+            "the narration may have been truncated."
+        )
     if has_voiceover and audio_seconds + 0.08 < video_seconds:
         # A short, declared final CTA hold is allowed; a large unaccounted gap is not.
         declared_hold = 0.0
@@ -258,7 +267,7 @@ def main() -> int:
         raise RuntimeError("Scene timing does not cover the encoded video from start to end")
 
     samples = create_contact_sheet(video, project_root, scenes)
-    audio = audio_analysis(video, has_voiceover, timing_data)
+    audio = audio_analysis(video, bool(manifest.get('audio') or has_voiceover), has_voiceover, timing_data)
     qa = {"schema": "motion-assets-hub/post-render-qa-v1", "project": args.project,
           "aspect": args.aspect, "video": str(video.relative_to(ROOT)),
           "videoDurationSeconds": round(video_seconds, 3),
