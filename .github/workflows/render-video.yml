@@ -449,7 +449,8 @@ jobs:
           print(json.dumps({"videoSeconds":v,"audioSeconds":a,"timelineSeconds":expected,"ctaHoldSeconds":(t["scenes"][-1]["endMs"]-t["scenes"][-1]["speechEndMs"])/1000}))
           PY
 
-      - name: Upload MP4 artifact
+      - name: Upload MP4, contact sheet, and QA reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.project }}-${{ matrix.artifact_aspect }}-mp4
@@ -464,6 +465,6 @@ jobs:
             videos/${{ matrix.project }}/final-audio.wav
             videos/${{ matrix.project }}/voice-timeline.wav
             videos/${{ matrix.project }}/voiceover-timing.json
-          if-no-files-found: error
+          if-no-files-found: warn
           compression-level: 0
           retention-days: 30
