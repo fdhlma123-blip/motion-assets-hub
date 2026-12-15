@@ -325,7 +325,7 @@ if __name__ == "__main__":
                             "styleHistoryUpdated": False
                         }
                         (report_dir / "qa-report.json").write_text(
-                            json.dumps(failure_report, ensure_ascii=False, indent=2) + "\\n",
+                            json.dumps(failure_report, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8"
                         )
         except Exception as report_error:
