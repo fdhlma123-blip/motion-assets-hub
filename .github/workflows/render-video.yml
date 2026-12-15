@@ -394,6 +394,22 @@ jobs:
             python3 -c 'import sys; d=float(sys.argv[1]); assert 14.95 <= d <= 15.10, f"Expected ~15s, got {d}"' "$duration"
           fi
 
+      - name: Verify final audio/video timeline
+        if: matrix.project == 'agent-cognition-lab'
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          root="videos/agent-cognition-lab"
+          t=json.load(open(root+"/voiceover-timing.json",encoding="utf-8"))
+          v=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",root+"/out.mp4"],text=True))
+          a=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",root+"/final-audio.wav"],text=True))
+          expected=t["timelineDurationMs"]/1000
+          assert abs(a-expected)<0.04, (a,expected)
+          assert abs(v-expected)<0.12, (v,expected)
+          assert t["scenes"][-1]["endMs"]-t["scenes"][-1]["speechEndMs"]>=2000
+          print(json.dumps({"videoSeconds":v,"audioSeconds":a,"timelineSeconds":expected,"ctaHoldSeconds":(t["scenes"][-1]["endMs"]-t["scenes"][-1]["speechEndMs"])/1000}))
+          PY
+
       - name: Generate final-MP4 contact sheet and run independent audio QA
         env:
           PROJECT: ${{ matrix.project }}
@@ -416,22 +432,6 @@ jobs:
           print(f"- Contact sheet: `{d['contactSheet']}`")
           print(f"- QA report: `{d['qaReport']}`")
           print(f"- Style history updated: {d['styleHistoryUpdated']}")
-          PY
-
-      - name: Verify final audio/video timeline
-        if: matrix.project == 'agent-cognition-lab'
-        run: |
-          python3 - <<'PY'
-          import json, subprocess
-          root="videos/agent-cognition-lab"
-          t=json.load(open(root+"/voiceover-timing.json",encoding="utf-8"))
-          v=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",root+"/out.mp4"],text=True))
-          a=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",root+"/final-audio.wav"],text=True))
-          expected=t["timelineDurationMs"]/1000
-          assert abs(a-expected)<0.04, (a,expected)
-          assert abs(v-expected)<0.12, (v,expected)
-          assert t["scenes"][-1]["endMs"]-t["scenes"][-1]["speechEndMs"]>=2000
-          print(json.dumps({"videoSeconds":v,"audioSeconds":a,"timelineSeconds":expected,"ctaHoldSeconds":(t["scenes"][-1]["endMs"]-t["scenes"][-1]["speechEndMs"])/1000}))
           PY
 
       - name: Commit explicitly approved style history
