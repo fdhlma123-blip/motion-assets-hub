@@ -256,7 +256,7 @@ def main() -> int:
     video = project_root / "out.mp4"
     manifest_path = project_root / "manifest.json"
     if not video.is_file() or not manifest_path.is_file():
-        raise SystemExit("Expected videos/<project>/out.mp4 and manifest.json")
+        raise RuntimeError("Expected videos/<project>/out.mp4 and manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     video_seconds = media_duration(video)
     timing_path = project_root / "voiceover-timing.json"
