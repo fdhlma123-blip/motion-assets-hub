@@ -1,18 +1,19 @@
 {
   "project": "test-ai-pipeline-demo",
-  "title": "من الكود إلى الفيديو: GitHub + Codex + FFmpeg",
-  "description": "اختبار إنتاج قصير بأسلوب مصنع التحويل الرقمي، بصوت عربي مضبوط على المدة المقاسة.",
+  "title": "من الكود إلى الفيديو تلقائياً | GitHub + Codex + FFmpeg",
+  "description": "شرح بصري سريع عمودي يوضح خط إنتاج الفيديو من المستودع إلى ملف MP4.",
   "seed": 2026121501,
   "seededComposition": true,
   "format": {
-    "width": 1920,
-    "height": 1080,
+    "width": 1080,
+    "height": 1920,
     "fps": 30,
     "durationMs": 15000
   },
   "language": "ar",
   "sceneDirectory": "scenes",
   "scenes": [
+    "scenes/00-hook.js",
     "scenes/01-github-actions.js",
     "scenes/02-codex-render.js",
     "scenes/03-ffmpeg-output.js"
@@ -48,7 +49,7 @@
   "audio": {
     "sampleRate": 48000,
     "channels": 2,
-    "masterGain": 0.24,
+    "masterGain": 0.18,
     "generated": {
       "wav": "sfx.wav",
       "aac": "sfx.aac",
@@ -56,42 +57,55 @@
     },
     "events": [
       {
-        "id": "repo-arrival",
-        "type": "click",
-        "atMs": 380,
-        "gain": 0.22
+        "id": "hook-impact",
+        "type": "whoosh",
+        "atMs": 420,
+        "gain": 0.15
       },
       {
-        "id": "actions-trigger",
+        "id": "repo-click",
+        "type": "click",
+        "atMs": 1800,
+        "gain": 0.12
+      },
+      {
+        "id": "actions-whoosh",
         "type": "whoosh",
-        "atMs": 1900,
-        "gain": 0.18
+        "atMs": 4700,
+        "gain": 0.13
       },
       {
         "id": "codex-focus",
         "type": "pop",
-        "atMs": 5400,
-        "gain": 0.18
+        "atMs": 8200,
+        "gain": 0.12
       },
       {
-        "id": "render-frames",
+        "id": "terminal-typing",
+        "type": "typing",
+        "atMs": 9900,
+        "gain": 0.1
+      },
+      {
+        "id": "render-pulse",
         "type": "whoosh",
-        "atMs": 9000,
-        "gain": 0.16
+        "atMs": 12600,
+        "gain": 0.12
       },
       {
-        "id": "ffmpeg-merge",
-        "type": "click",
-        "atMs": 12200,
-        "gain": 0.2
-      },
-      {
-        "id": "mp4-ready",
+        "id": "mp4-success",
         "type": "chime",
-        "atMs": 14200,
-        "gain": 0.18
+        "atMs": 16500,
+        "gain": 0.16
       }
-    ]
+    ],
+    "timeline": {
+      "mode": "audio-driven",
+      "fps": 30,
+      "breathFrames": 5,
+      "ctaHoldFramesAfterSpeech": 21,
+      "durationMs": 0
+    }
   },
   "validation": {
     "bespokeDirectorRequired": true,
