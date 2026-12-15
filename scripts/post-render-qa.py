@@ -195,20 +195,39 @@ def style_record(project: str, project_root: Path, manifest: dict) -> dict:
     plan_path = project_root / "project-manifest.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else {}
     palettes, layouts, cameras, transitions = set(), set(), set(), set()
-    for scene_id, shot in (plan.get("scenePlans") or {}).items():
+    for shot in (plan.get("scenePlans") or {}).values():
         if shot.get("background"):
             palettes.add(str(shot["background"]))
         if shot.get("layout"):
             layouts.add(str(shot["layout"]))
         if shot.get("transition"):
             transitions.add(str(shot["transition"]))
+
+    # Prefer renderer-produced audit data: it records the composition actually used.
+    audit_path = project_root / "visual-qa.json"
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+        for item in audit.get("layoutAudit", []):
+            palette = item.get("palette")
+            if isinstance(palette, list):
+                palettes.add(" / ".join(str(value) for value in palette))
+            elif palette:
+                palettes.add(str(palette))
+            if item.get("visualStyle"):
+                palettes.add(str(item["visualStyle"]))
+            if item.get("layout"):
+                layouts.add(str(item["layout"]))
+            if item.get("transition"):
+                transitions.add(str(item["transition"]))
+
     for rel in manifest.get("scenes", []):
         source = (project_root / rel).read_text(encoding="utf-8")
-        for key, target in (("palette", palettes), ("style", palettes), ("camera", cameras),
-                            ("transition", transitions), ("composition", layouts)):
-            match = re.search(rf"\b{key}\s*:\s*['\"]([^'\"]+)['\"]", source)
-            if match:
-                target.add(match.group(1))
+        camera = re.search(r"\\bcamera\\s*:\\s*\\{[^}]*?\\bmove\\s*:\\s*['\\"]([^'\\"]+)", source)
+        if camera:
+            cameras.add(camera.group(1))
+        camera_style = re.search(r"\\bcameraStyle\\s*:\\s*['\\"]([^'\\"]+)", source)
+        if camera_style:
+            cameras.add(camera_style.group(1))
     return {"project": project, "approvedAt": datetime.now(timezone.utc).isoformat(),
             "palettes": sorted(palettes), "layouts": sorted(layouts),
             "cameraStyles": sorted(cameras), "transitions": sorted(transitions)}
