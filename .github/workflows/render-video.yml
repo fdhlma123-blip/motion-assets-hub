@@ -230,6 +230,7 @@ jobs:
           if(!manifest.visualEngine && !legacyProjects.has(project)) fail("Every new video project must declare its own bespoke visual director");
           if (manifest.visualEngine?.mode === "bespoke-project-director") {
             if (!manifest.visualEngine.identity || !manifest.visualEngine.director) fail("Bespoke director requires identity and director file");
+            for(const rel of manifest.visualEngine.assets||[]){const assetPath=path.resolve(root,rel);if(!assetPath.startsWith(path.resolve(root)+path.sep)||!fs.existsSync(assetPath)||!assetPath.toLowerCase().endsWith(".svg"))fail("Missing/unsafe bespoke SVG asset: "+rel);const svg=fs.readFileSync(assetPath,"utf8");if(!svg.includes("<svg")||svg.includes("<script")||svg.includes("onload=")||svg.includes("href="))fail("Unsafe or invalid SVG asset: "+rel);}
             const directorPath=path.join(root,manifest.visualEngine.director);
             if (!fs.existsSync(directorPath)) fail("Project-specific director file is missing: "+directorPath);
             const source=fs.readFileSync(directorPath,"utf8");
@@ -373,7 +374,7 @@ jobs:
           assert -16.0 <= vals["input_i"] <= -12.0, vals
           assert vals["input_tp"] <= -1.0, vals
           d=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p],text=True))
-          t=json.load(open("videos/agent-cognition-lab/voiceover-timing.json",encoding="utf-8"))
+          t=json.load(open("videos/"+os.environ["PROJECT"]+"/voiceover-timing.json",encoding="utf-8"))
           assert abs(d-t["timelineDurationMs"]/1000)<0.03,(d,t["timelineDurationMs"])
           print(json.dumps({"integratedLufs":vals["input_i"],"truePeakDbtp":vals["input_tp"],"durationSeconds":d}))
           PY
