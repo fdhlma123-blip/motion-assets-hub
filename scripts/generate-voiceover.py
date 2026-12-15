@@ -4,10 +4,15 @@
 Spoken audio is never time-stretched or trimmed. Scene durations are rounded up to
 whole video frames; silence is appended after each complete utterance.
 """
-import json, math, re, subprocess, tempfile, wave
+import argparse, json, math, re, subprocess, tempfile, wave
 from pathlib import Path
 
-ROOT = Path("videos/agent-cognition-lab")
+parser = argparse.ArgumentParser()
+parser.add_argument("--project", default="agent-cognition-lab")
+ARGS = parser.parse_args()
+if not re.fullmatch(r"[A-Za-z0-9._-]+", ARGS.project):
+    raise SystemExit("Invalid project name")
+ROOT = Path("videos") / ARGS.project
 RATE, CHANNELS, FPS = 48000, 2, 30
 BREATH_FRAMES = 8                 # 266.7 ms between spoken scenes
 CTA_HOLD_FRAMES = 60              # exactly 2 seconds after the final spoken word

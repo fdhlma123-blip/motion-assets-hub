@@ -1,0 +1,109 @@
+{
+  "project": "test-ai-pipeline-demo",
+  "title": "من الكود إلى الفيديو: GitHub + Codex + FFmpeg",
+  "description": "اختبار إنتاج قصير بأسلوب مصنع التحويل الرقمي، بصوت عربي مضبوط على المدة المقاسة.",
+  "seed": 2026121501,
+  "seededComposition": true,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationMs": 15000
+  },
+  "language": "ar",
+  "sceneDirectory": "scenes",
+  "scenes": [
+    "scenes/01-github-actions.js",
+    "scenes/02-codex-render.js",
+    "scenes/03-ffmpeg-output.js"
+  ],
+  "visualEngine": {
+    "mode": "bespoke-project-director",
+    "director": "director.js",
+    "identity": "digital-factory-workflow-v1",
+    "assets": [
+      "assets/brands/github.svg",
+      "assets/brands/codex.svg",
+      "assets/brands/ffmpeg.svg"
+    ],
+    "description": "Editorial engineering factory: repository intake, Codex code workbench, frame rendering, and FFmpeg media assembly.",
+    "assetSources": [
+      {
+        "asset": "github.svg",
+        "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/github.svg",
+        "license": "CC0-1.0 (Simple Icons); GitHub trademark"
+      },
+      {
+        "asset": "ffmpeg.svg",
+        "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/ffmpeg.svg",
+        "license": "CC0-1.0 (Simple Icons); FFmpeg trademark"
+      },
+      {
+        "asset": "codex.svg",
+        "source": "https://github.com/openai/codex/blob/74d685f14c11ba00b6e2b53e727348cf23be168d/codex-rs/tui/src/empty_state_animation/paths.rs",
+        "license": "Official Codex source mark; subject to OpenAI brand guidelines"
+      }
+    ]
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.24,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac",
+      "mixWav": "final-audio.wav"
+    },
+    "events": [
+      {
+        "id": "repo-arrival",
+        "type": "click",
+        "atMs": 380,
+        "gain": 0.22
+      },
+      {
+        "id": "actions-trigger",
+        "type": "whoosh",
+        "atMs": 1900,
+        "gain": 0.18
+      },
+      {
+        "id": "codex-focus",
+        "type": "pop",
+        "atMs": 5400,
+        "gain": 0.18
+      },
+      {
+        "id": "render-frames",
+        "type": "whoosh",
+        "atMs": 9000,
+        "gain": 0.16
+      },
+      {
+        "id": "ffmpeg-merge",
+        "type": "click",
+        "atMs": 12200,
+        "gain": 0.2
+      },
+      {
+        "id": "mp4-ready",
+        "type": "chime",
+        "atMs": 14200,
+        "gain": 0.18
+      }
+    ]
+  },
+  "validation": {
+    "bespokeDirectorRequired": true,
+    "uniqueSceneCompositions": true,
+    "noSharedSceneTemplate": true,
+    "proceduralSceneBackgrounds": true,
+    "oneProjectPerRender": true,
+    "voiceoverRequired": true,
+    "voice": "ar-SA-HamedNeural",
+    "humanQaStatus": "pending-human-qa",
+    "preserveAllSpeech": true,
+    "audioTrim": false,
+    "timeStretch": false
+  }
+}
