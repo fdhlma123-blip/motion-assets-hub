@@ -68,7 +68,7 @@ jobs:
           for name in required:
               p = Path(name)
               assert p.is_file() and p.stat().st_size > 500, f"Missing or incomplete skill: {name}"
-              assert p.read_text(encoding="utf-8").startswith("---\\nname: "), f"Invalid skill frontmatter: {name}"
+              assert p.read_text(encoding="utf-8").startswith("---\nname: "), f"Invalid skill frontmatter: {name}"
           print("Production skills, Python QA syntax, and recent_styles.json validated.")
           PY
 
