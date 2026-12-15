@@ -37,7 +37,7 @@ on:
       - ".github/workflows/render-video.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   choose-projects:
@@ -385,6 +385,21 @@ jobs:
           print(f"- QA report: `{d['qaReport']}`")
           print(f"- Style history updated: {d['styleHistoryUpdated']}")
           PY
+
+      - name: Commit explicitly approved style history
+        if: github.event_name == 'workflow_dispatch' && inputs.approve_style == true
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- recent_styles.json; then
+            echo "No approved style history changes to commit."
+          else
+            git add recent_styles.json
+            git commit -m "Record human-approved visual style for $PROJECT"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
 
       - name: Verify final audio/video timeline
         if: matrix.project == 'agent-cognition-lab'
