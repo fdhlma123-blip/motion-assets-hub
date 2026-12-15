@@ -309,5 +309,26 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (RuntimeError, subprocess.CalledProcessError, ValueError, KeyError, json.JSONDecodeError) as error:
+        # Preserve a machine-readable failure report so Actions can upload it for diagnosis.
+        try:
+            if "--project" in sys.argv:
+                project_arg = sys.argv[sys.argv.index("--project") + 1]
+                if re.fullmatch(r"[A-Za-z0-9._-]+", project_arg):
+                    report_dir = ROOT / "videos" / project_arg
+                    if report_dir.is_dir():
+                        failure_report = {
+                            "schema": "motion-assets-hub/post-render-qa-v1",
+                            "project": project_arg,
+                            "status": "failed",
+                            "error": str(error),
+                            "humanQaStatus": "pending-human-qa",
+                            "styleHistoryUpdated": False
+                        }
+                        (report_dir / "qa-report.json").write_text(
+                            json.dumps(failure_report, ensure_ascii=False, indent=2) + "\\n",
+                            encoding="utf-8"
+                        )
+        except Exception as report_error:
+            print(f"Could not write failure QA report: {report_error}", file=sys.stderr)
         print(f"POST-RENDER QA FAILED: {error}", file=sys.stderr)
         raise SystemExit(1)
