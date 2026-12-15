@@ -285,7 +285,7 @@ def main() -> int:
             visual_qa = json.loads(visual_qa_path.read_text(encoding="utf-8"))
             visual_qa["humanQaStatus"] = "human-approved"
             visual_qa["humanApprovalRecordedAt"] = datetime.now(timezone.utc).isoformat()
-            visual_qa_path.write_text(json.dumps(visual_qa, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            visual_qa_path.write_text(json.dumps(visual_qa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report_path.write_text(json.dumps(qa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"project": args.project, "status": qa["status"],
                       "scenes": len(scenes), "contactSamples": len(samples),
