@@ -14,8 +14,8 @@ if not re.fullmatch(r"[A-Za-z0-9._-]+", ARGS.project):
     raise SystemExit("Invalid project name")
 ROOT = Path("videos") / ARGS.project
 RATE, CHANNELS, FPS = 48000, 2, 30
-BREATH_FRAMES = 8                 # 266.7 ms between spoken scenes
-CTA_HOLD_FRAMES = 60              # exactly 2 seconds after the final spoken word
+BREATH_FRAMES = 5                 # 166.7 ms between spoken scenes
+CTA_HOLD_FRAMES = 21              # 700 ms after the final spoken word
 VOICE = "ar-SA-HamedNeural"
 
 def run(args):
@@ -156,7 +156,7 @@ manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",e
     "voice":VOICE,"sampleRate":RATE,"channels":CHANNELS,"fps":FPS,
     "timelineDurationMs":cursor_ms,"voiceTimelineDurationSeconds":round(voice_duration,6),
     "scenes":scene_records,
-    "policy":{"timeStretch":False,"audioTrim":False,"preserveAllSpeech":True,"sceneDurationSource":"decoded speech duration","ctaHoldAfterLastSpeechMs":2000}
+    "policy":{"timeStretch":False,"audioTrim":False,"preserveAllSpeech":True,"sceneDurationSource":"decoded speech duration","ctaHoldAfterLastSpeechMs":700}
 },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({"sceneCount":len(scene_records),"durationSeconds":round(voice_duration,3),
                   "voiceOutput":str(voice_output),"timingLog":str(ROOT/"voiceover-timing.json"),
