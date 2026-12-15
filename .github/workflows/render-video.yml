@@ -370,7 +370,7 @@ jobs:
           import json,re,subprocess,os
           p="videos/"+os.environ["PROJECT"]+"/final-audio.wav"
           log=open("/tmp/loudness.json").read()
-          vals={k:float(v) for k,v in re.findall(r'"(input_i|input_tp)":\s*"(-?[0-9.]+)"',log)}
+          vals={k:float(v) for k,v in re.findall(r'"(input_i|input_tp)"\s*:\s*"(-?[0-9.]+)"',log)}
           assert "input_i" in vals and "input_tp" in vals, log
           assert -16.0 <= vals["input_i"] <= -12.0, vals
           assert vals["input_tp"] <= -1.0, vals
