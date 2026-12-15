@@ -21,13 +21,13 @@
   "visualEngine": {
     "mode": "bespoke-project-director",
     "director": "director.js",
-    "identity": "digital-factory-workflow-v1",
+    "identity": "digital-factory-workflow-v2",
     "assets": [
       "assets/brands/github.svg",
       "assets/brands/codex.svg",
       "assets/brands/ffmpeg.svg"
     ],
-    "description": "Editorial engineering factory: repository intake, Codex code workbench, frame rendering, and FFmpeg media assembly.",
+    "description": "Arabic-first vertical mobile storytelling with fixed-width sequential terminal typing, contained gravity bounce, clean transitions, and audio-envelope-reactive encoding scene.",
     "assetSources": [
       {
         "asset": "github.svg",
