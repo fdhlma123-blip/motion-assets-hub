@@ -121,6 +121,30 @@
         "type": "pop",
         "atMs": 1180,
         "gain": 0.16
+      },
+      {
+        "id": "github-soft-bounce-scene1-1",
+        "type": "pop",
+        "atMs": 4597,
+        "gain": 0.14
+      },
+      {
+        "id": "github-soft-bounce-scene1-2",
+        "type": "pop",
+        "atMs": 5021,
+        "gain": 0.14
+      },
+      {
+        "id": "github-soft-bounce-scene1-3",
+        "type": "pop",
+        "atMs": 5339,
+        "gain": 0.14
+      },
+      {
+        "id": "github-soft-bounce-scene1-4",
+        "type": "pop",
+        "atMs": 5604,
+        "gain": 0.14
       }
     ],
     "timeline": {
