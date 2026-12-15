@@ -73,7 +73,8 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   }
   const selected = pickShotTreatment({motions:textMotions,transitions,backgrounds},previous,i*3);
   const motion = selected.motion;
-  const transition = {id:plan.transition,durationMs:480};
+  const socialTransitions = ["shape-wipe","iris-zoom","parallax-push"];
+  const transition = {id:project==="test-ai-pipeline-demo" && i>0 ? socialTransitions[i-1] : plan.transition,durationMs:project==="test-ai-pipeline-demo"?400:480};
   const background = {id:plan.background};
   for (const [key, value] of Object.entries({motion, transition, background})) {
     const id = value?.id || value;
@@ -187,7 +188,7 @@ for (let si = 0; si < sceneData.length; si++) {
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
       if (entry.visualDirector && window.__projectDirector?.id === entry.visualDirector) {
-        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition});
+        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition,elementStates});
         return;
       }
       const palette = bg.palette || ["#101827", "#172d43", "#37b6ad"];
