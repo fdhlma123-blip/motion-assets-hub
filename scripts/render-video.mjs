@@ -23,6 +23,28 @@ const [width, height] = dimensions;
 const fps = 30;
 const projectRoot = path.join(root, "videos", project);
 const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "manifest.json"), "utf8"));
+const audioEnvelopePath = path.join(projectRoot, "final-audio.wav");
+const audioEnvelope = (() => {
+  if (!fs.existsSync(audioEnvelopePath)) return [];
+  const wav = fs.readFileSync(audioEnvelopePath);
+  if (wav.toString("ascii",0,4)!=="RIFF" || wav.toString("ascii",8,12)!=="WAVE") return [];
+  let offset=12, dataOffset=-1, dataSize=0, channels=2, bits=16, sampleRate=48000;
+  while(offset+8<=wav.length){
+    const id=wav.toString("ascii",offset,offset+4),size=wav.readUInt32LE(offset+4),start=offset+8;
+    if(id==="fmt "){channels=wav.readUInt16LE(start+2);sampleRate=wav.readUInt32LE(start+4);bits=wav.readUInt16LE(start+14);}
+    if(id==="data"){dataOffset=start;dataSize=size;break;}
+    offset=start+size+(size%2);
+  }
+  if(dataOffset<0 || bits!==16 || channels<1) return [];
+  const bytesPerSample=bits/8, samplesPerFrame=Math.max(1,Math.floor(sampleRate/fps)), frameBytes=samplesPerFrame*channels*bytesPerSample;
+  const levels=[];
+  for(let pos=dataOffset;pos<dataOffset+dataSize;pos+=frameBytes){
+    const end=Math.min(dataOffset+dataSize,pos+frameBytes);let sum=0,count=0;
+    for(let p=pos;p+1<end;p+=2){const v=wav.readInt16LE(p)/32768;sum+=v*v;count++;}
+    levels.push(Math.min(1,Math.sqrt(sum/Math.max(1,count))*3.2));
+  }
+  return levels;
+})();
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "catalog.json"), "utf8"));
 const catalogSet = new Set(catalog.files);
 const projectPlanPath = path.join(projectRoot, 'project-manifest.json');
@@ -188,7 +210,7 @@ for (let si = 0; si < sceneData.length; si++) {
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
       if (entry.visualDirector && window.__projectDirector?.id === entry.visualDirector) {
-        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition,elementStates});
+        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition,elementStates,audioLevel:audioEnvelope[frame]||0});
         return;
       }
       const palette = bg.palette || ["#101827", "#172d43", "#37b6ad"];
