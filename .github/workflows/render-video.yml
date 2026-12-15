@@ -33,6 +33,8 @@ on:
       - "scripts/plan-project.mjs"
       - "scripts/plan-projects.mjs"
       - "scripts/post-render-qa.py"
+      - ".agents/skills/**"
+      - "recent_styles.json"
       - "videos/**"
       - ".github/workflows/render-video.yml"
 
@@ -40,6 +42,36 @@ permissions:
   contents: write
 
 jobs:
+  validate-production-tooling:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate QA script syntax and style ledger
+        run: |
+          python -m py_compile scripts/post-render-qa.py
+          python -m json.tool recent_styles.json > /dev/null
+          python - <<'PY'
+          from pathlib import Path
+          required = [
+              ".agents/skills/motion-production-director/SKILL.md",
+              ".agents/skills/scene-craft/SKILL.md",
+              ".agents/skills/visual-qa/SKILL.md",
+              ".agents/skills/tech-assets-and-diagrams/SKILL.md",
+          ]
+          for name in required:
+              p = Path(name)
+              assert p.is_file() and p.stat().st_size > 500, f"Missing or incomplete skill: {name}"
+              assert p.read_text(encoding="utf-8").startswith("---\\nname: "), f"Invalid skill frontmatter: {name}"
+          print("Production skills, Python QA syntax, and recent_styles.json validated.")
+          PY
+
   choose-projects:
     runs-on: ubuntu-latest
     outputs:
