@@ -205,7 +205,7 @@ for (let si = 0; si < sceneData.length; si++) {
       icons:(entry.scene.points||[]).map((_,i)=>state("icons",i)),
       assets:sceneAssets.map((item,i)=>state(item.type==="icon"?"icons":"shapes",i))
     };
-    await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates,layoutGeometry,smartScene})=>{
+    await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates,layoutGeometry,smartScene,audioLevel})=>{
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
@@ -504,7 +504,7 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.restore();
       }
       ctx.restore();
-    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates,layoutGeometry,smartScene});
+    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates,layoutGeometry,smartScene,audioLevel:audioEnvelope[frame]||0});
     const png = await page.screenshot({ type: "png" });
     fs.writeFileSync(path.join(outDir, "frame-" + String(frame).padStart(6,"0") + ".png"), png);
     if (sampleLocals.includes(local)) contactSamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,file:path.join(outDir,"frame-"+String(frame).padStart(6,"0")+".png")});
