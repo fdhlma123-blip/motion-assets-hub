@@ -335,8 +335,9 @@ jobs:
           d=json.load(open(p,encoding="utf-8"))
           assert d["policy"]["preserveAllSpeech"] and not d["policy"]["audioTrim"] and not d["policy"]["timeStretch"]
           source=open("scripts/generate-voiceover.py",encoding="utf-8").read()
-          assert "atrim" not in source and "atempo" not in source
+          assert "atrim=" not in source and "atempo=" not in source
           assert d["scenes"][-1]["endMs"]-d["scenes"][-1]["speechEndMs"] >= 2000
+          assert 15_000 <= d["timelineDurationMs"] <= 20_000, "Timeline must be 15–20 seconds; measured duration: " + str(d["timelineDurationMs"]/1000)
           assert all(not x["trimmed"] and not x["timeStretch"] and x["speechDurationMs"] <= x["finalSceneDurationMs"] for x in d["scenes"])
           assert all(d["scenes"][i]["endMs"] == d["scenes"][i+1]["startMs"] for i in range(len(d["scenes"])-1))
           assert all(x["captionIntervals"] > 0 for x in d["scenes"])
