@@ -97,6 +97,30 @@
         "type": "chime",
         "atMs": 16500,
         "gain": 0.16
+      },
+      {
+        "id": "github-soft-bounce-1",
+        "type": "pop",
+        "atMs": 220,
+        "gain": 0.16
+      },
+      {
+        "id": "github-soft-bounce-2",
+        "type": "pop",
+        "atMs": 400,
+        "gain": 0.16
+      },
+      {
+        "id": "github-soft-bounce-3",
+        "type": "pop",
+        "atMs": 530,
+        "gain": 0.16
+      },
+      {
+        "id": "github-soft-bounce-4",
+        "type": "pop",
+        "atMs": 650,
+        "gain": 0.16
       }
     ],
     "timeline": {
@@ -104,7 +128,10 @@
       "fps": 30,
       "breathFrames": 5,
       "ctaHoldFramesAfterSpeech": 21,
-      "durationMs": 0
+      "durationMs": 0,
+      "transitionDurationMs": 400,
+      "finalMixTargetLUFS": -14,
+      "preserveNarration": true
     }
   },
   "validation": {
