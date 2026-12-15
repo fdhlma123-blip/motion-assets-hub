@@ -1,7 +1,7 @@
 {
   "project": "test-ai-pipeline-demo",
   "title": "من الكود إلى الفيديو تلقائياً | GitHub + Codex + FFmpeg",
-  "description": "شرح بصري سريع عمودي يوضح خط إنتاج الفيديو من المستودع إلى ملف MP4.",
+  "description": "نسخة عمودية 9:16 للسوشيال ميديا: افتتاحية CODE → MP4، تعليق عربي مشكّل، انتقالات حركية ومؤثرات متزامنة.",
   "seed": 2026121501,
   "seededComposition": true,
   "format": {
