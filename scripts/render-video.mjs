@@ -210,7 +210,7 @@ for (let si = 0; si < sceneData.length; si++) {
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
       if (entry.visualDirector && window.__projectDirector?.id === entry.visualDirector) {
-        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition,elementStates,audioLevel:audioEnvelope[frame]||0});
+        window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition,elementStates,audioLevel:audioLevel||0});
         return;
       }
       const palette = bg.palette || ["#101827", "#172d43", "#37b6ad"];
