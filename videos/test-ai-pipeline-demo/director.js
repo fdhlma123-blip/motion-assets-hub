@@ -6,7 +6,7 @@
  const ease=v=>{v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3);};
 
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-  function typeLine(c,text,x,y,size,color,align="left",progress=1){const n=Math.floor(text.length*clamp(progress)),shown=text.slice(0,n);tx(c,shown,x,y,size,color,align,"600",Math.max(200,text.length*size*.68+30));if(progress<1&&Math.floor(performance.now()/420)%2===0)tx(c,"█",x+(align==="center"?0:n*size*.61),y,size*.82,color,"left","700");}
+  function typeLine(c,text,x,y,size,color,align="left",progress=1){const n=Math.floor(text.length*clamp(progress)),shown=text.slice(0,n);tx(c,shown,x,y,size,color,align,"600",Math.max(200,text.length*size*.68+30));if(progress<1&&Math.floor(progress*18)%2===0){c.save();c.font='600 '+size+'px "Inter","Noto Sans Arabic",sans-serif';const width=c.measureText(shown).width;c.restore();tx(c,"█",x+(align==="center"?width/2:width+5),y,size*.82,color,"left","700");}}
   function bouncePose(t){if(t<.10)return {y:-360*(1-Math.pow(1-clamp(t/.10),2)),sx:1,sy:1};const u=t-.10,beats=[{a:0,d:.08,h:75},{a:.08,d:.06,h:35},{a:.14,d:.05,h:14}];for(const b of beats){if(u>=b.a&&u<b.a+b.d){const q=(u-b.a)/b.d,hit=Math.exp(-Math.pow((q-.5)/.12,2));return {y:-b.h*Math.sin(Math.PI*q),sx:1+.075*hit,sy:1-.10*hit};}}return {y:0,sx:1,sy:1};}
   function bouncingLogo(c,k,x,y,z,t,color,motion={}){const b=bouncePose(t);c.save();c.translate(x+(motion.x||0),y+b.y+(motion.y||0));c.scale(b.sx*(motion.scale||1),b.sy*(motion.scale||1));logo(c,k,0,0,z*(1+Math.sin(t*8)*.018),color);c.restore();}
   function camera(c,w,h,t,amount=.018){const z=1+amount*(.25+.75*clamp(t));c.translate(w/2+Math.sin(t*Math.PI*2)*w*.006,h/2+Math.cos(t*Math.PI*2)*h*.004);c.scale(z,z);c.translate(-w/2,-h/2);}
