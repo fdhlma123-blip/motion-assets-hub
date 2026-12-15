@@ -222,10 +222,10 @@ def style_record(project: str, project_root: Path, manifest: dict) -> dict:
 
     for rel in manifest.get("scenes", []):
         source = (project_root / rel).read_text(encoding="utf-8")
-        camera = re.search(r"\\bcamera\\s*:\\s*\\{[^}]*?\\bmove\\s*:\\s*['\\"]([^'\\"]+)", source)
+        camera = re.search(r"""camera\s*:\s*\{[^}]*?\bmove\s*:\s*["']([^"']+)""", source)
         if camera:
             cameras.add(camera.group(1))
-        camera_style = re.search(r"\\bcameraStyle\\s*:\\s*['\\"]([^'\\"]+)", source)
+        camera_style = re.search(r"""\bcameraStyle\s*:\s*["']([^"']+)""", source)
         if camera_style:
             cameras.add(camera_style.group(1))
     return {"project": project, "approvedAt": datetime.now(timezone.utc).isoformat(),
