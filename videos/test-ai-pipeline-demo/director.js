@@ -24,7 +24,7 @@
   if(progress<1){cursor(c,(align==="center"?x-width/2:x)+shownWidth,y,size,color);}
  }
  function bounce(t){
-  if(t<.34){const q=clamp(t/.34);return {y:-720*(1-q)*(1-q),sx:1,sy:1};}
+  if(t<.34){const q=clamp(t/.34);return {y:-720+720*q*q,sx:1,sy:1};}
   const u=t-.34,beats=[{start:0,d:.22,h:75},{start:.22,d:.19,h:35},{start:.41,d:.16,h:14}];
   for(const b of beats)if(u>=b.start&&u<b.start+b.d){const q=(u-b.start)/b.d,hit=Math.exp(-Math.pow((q-.5)/.12,2));return {y:-b.h*Math.sin(Math.PI*q),sx:1+.055*hit,sy:1-.075*hit};}
   return {y:0,sx:1,sy:1};
@@ -39,6 +39,6 @@
   rr(c,170,950,w-340,340,28,"#07111E","#4B7898",3);logo(c,"ffmpeg",w/2,1050,125,"#F5F7FA");text(c,"FFmpeg",w/2,1155,46,"#F5F7FA","center","ltr");code(c,"ffmpeg -i frames -i voice.wav out.mp4",w/2,1230,27,"#F7C27A","center");
   for(let i=0;i<6;i++){const q=(t*1.8+i/6)%1,x=250+q*(w-500),y=1390+Math.sin(i*2+t*6)*18;c.save();c.globalAlpha=.35+.65*(1-q);rr(c,x-12,y-12,24,24,5,"#55C8F2");c.restore();}
   rr(c,w/2-150,1530,300,150,22,"#EAF2F7","#76A4C4",2);text(c,"MP4",w/2,1605,56,"#E7792B","center","ltr");}
- function render({ctx,width,height,t,scene,sceneIndex=0,audioLevel=0}){ctx.save();ctx.beginPath();ctx.rect(0,0,width,height);ctx.clip();if(width>=height){ctx.fillStyle="#091321";ctx.fillRect(0,0,width,height);text(ctx,scene.title||"مشهد",width/2,height/2,48);}else if(scene.id==="code-to-mp4-hook")hook(ctx,width,height,t);else if(scene.id==="github-actions-intake")github(ctx,width,height,t);else if(scene.id==="codex-render-workbench")codex(ctx,width,height,t);else if(scene.id==="ffmpeg-media-press")ffmpeg(ctx,width,height,t,audioLevel);else throw Error("Unknown scene "+scene.id);ctx.restore();}
+ function render({ctx,width,height,t,scene,sceneIndex=0,audioLevel=0}){ctx.save();ctx.beginPath();ctx.rect(0,0,width,height);ctx.clip();if(width>=height){ctx.fillStyle="#091321";ctx.fillRect(0,0,width,height);text(ctx,scene.title||"مشهد",width/2,height/2,48);}else if(scene.id==="code-to-mp4-hook")hook(ctx,width,height,t);else if(scene.id==="github-actions-intake")github(ctx,width,height,t);else if(scene.id==="codex-render-workbench")codex(ctx,width,height,t);else if(scene.id==="ffmpeg-media-press")ffmpeg(ctx,width,height,t,audioLevel);else throw Error("Unknown scene "+scene.id);if(sceneIndex>0&&t<.4){const p=ease(t/.4);ctx.save();ctx.globalAlpha=.22*(1-p);ctx.fillStyle="#69BFE8";ctx.fillRect(width*(.88-.88*p),0,width*.025,height);ctx.restore();}ctx.restore();}
  window.__projectDirector={id:ID,render};
 })();
