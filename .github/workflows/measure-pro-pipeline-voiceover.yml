@@ -1,0 +1,66 @@
+name: Measure Pro Pipeline Reel Voiceover
+
+on:
+  push:
+    branches: ["feat/visual-storytelling-engine"]
+    paths:
+      - "audio-scripts/pro-pipeline-reel.json"
+      - ".github/workflows/measure-pro-pipeline-voiceover.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  synthesize-and-measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Arabic TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Synthesize complete narration and measure real duration
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          source = json.loads(Path("audio-scripts/pro-pipeline-reel.json").read_text(encoding="utf-8"))
+          out = Path("pro-pipeline-reel-voiceover.mp3")
+          subprocess.run([
+              "edge-tts", "--voice", source["voice"], "--rate", source["rate"],
+              "--text", source["text"], "--write-media", str(out)
+          ], check=True)
+          probe = subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries", "format=duration",
+              "-of", "default=nw=1:nk=1", str(out)
+          ], text=True).strip()
+          seconds = float(probe)
+          if not 20 <= seconds <= 40:
+              raise SystemExit(f"Measured narration outside expected 20–40s window: {seconds:.3f}s")
+          report = {
+              "project": source["project"],
+              "voice": source["voice"],
+              "rate": source["rate"],
+              "measuredDurationSeconds": round(seconds, 3),
+              "measurement": "ffprobe on synthesized complete narration",
+              "audioTrim": False,
+              "timeStretch": False,
+              "source": "audio-scripts/pro-pipeline-reel.json"
+          }
+          Path("pro-pipeline-reel-voiceover-measurement.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(report, ensure_ascii=False))
+          PY
+      - name: Upload measured narration
+        uses: actions/upload-artifact@v4
+        with:
+          name: pro-pipeline-reel-voiceover-measured
+          path: |
+            pro-pipeline-reel-voiceover.mp3
+            pro-pipeline-reel-voiceover-measurement.json
+          if-no-files-found: error
+          retention-days: 14
