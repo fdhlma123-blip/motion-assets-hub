@@ -56,6 +56,8 @@ jobs:
       - name: Validate QA script syntax and style ledger
         run: |
           python -m py_compile scripts/post-render-qa.py
+          node --check scripts/plan-project.mjs
+          node --check scripts/render-video.mjs
           python -m json.tool recent_styles.json > /dev/null
           python - <<'PY'
           from pathlib import Path
@@ -64,12 +66,31 @@ jobs:
               ".agents/skills/scene-craft/SKILL.md",
               ".agents/skills/visual-qa/SKILL.md",
               ".agents/skills/tech-assets-and-diagrams/SKILL.md",
+              ".agents/skills/motion-production-director/references/creative-direction.md",
+              ".agents/skills/motion-production-director/references/visual-art-direction.md",
+              ".agents/skills/motion-production-director/references/interface-simulation.md",
+              ".agents/skills/motion-production-director/references/motion-choreography.md",
+              ".agents/skills/motion-production-director/references/audio-captioning-sfx.md",
+              ".agents/skills/motion-production-director/references/post-render-qa.md",
+              ".agents/skills/motion-production-director/references/asset-licensing.md",
           ]
           for name in required:
               p = Path(name)
               assert p.is_file() and p.stat().st_size > 500, f"Missing or incomplete skill: {name}"
               assert p.read_text(encoding="utf-8").startswith("---\nname: "), f"Invalid skill frontmatter: {name}"
-          print("Production skills, Python QA syntax, and recent_styles.json validated.")
+          ledger = __import__("json").loads(Path("recent_styles.json").read_text(encoding="utf-8"))
+          assert ledger["schema"] == "motion-assets-hub/recent-styles-v2"
+          assert ledger["policy"]["onlyHumanApproved"] is True
+          assert ledger["policy"]["maxApprovedVideos"] == 3
+          assert len(ledger["recent"]) <= 3
+          assert all(x.get("humanQaStatus") == "human-approved" for x in ledger["recent"])
+          assert all(all(x.get("fingerprints", {}).get(k) for k in ("palettes", "layouts", "cameraStyles", "transitions")) for x in ledger["recent"])
+          qa_source = Path("scripts/post-render-qa.py").read_text(encoding="utf-8")
+          renderer = Path("scripts/render-video.mjs").read_text(encoding="utf-8")
+          assert "def geometry_qa" in qa_source and "legacy-renderer-output-no-geometry-hook" in qa_source
+          assert "typeof window.__projectDirector.getQaGeometry === \"function\"" in renderer
+          assert "styleHistoryUpdated" in qa_source and "explicit-workflow-approval" in qa_source
+          print("Production skills, JS/Python syntax, approval-gated style ledger, and optional geometry compatibility validated.")
           PY
 
   choose-projects:
