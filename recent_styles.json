@@ -1,15 +1,17 @@
 {
-  "schema": "motion-assets-hub/recent-styles-v1",
+  "schema": "motion-assets-hub/recent-styles-v2",
   "policy": {
     "maxApprovedVideos": 3,
     "onlyHumanApproved": true,
     "updatedAutomaticallyAfterRender": false,
+    "approvalFlag": "--approve-style",
     "dimensions": [
       "palettes",
       "layouts",
       "cameraStyles",
       "transitions"
-    ]
+    ],
+    "fingerprintAlgorithm": "sha256(canonical-json-v1)"
   },
   "recent": []
 }
