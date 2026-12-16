@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Independent post-render media and source-contract QA. Never edits media or approves style."""
+"""Independent post-render media and source-contract QA. Never edits media or approves style.
+
+Optional measured geometry is backward-compatible with legacy project directors.
+"""
 from __future__ import annotations
 import argparse, hashlib, json, math, re, subprocess, sys
 from datetime import datetime, timezone
