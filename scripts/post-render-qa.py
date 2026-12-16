@@ -167,7 +167,7 @@ def main():
     manifest=json.loads(mp.read_text(encoding="utf-8"));seconds=duration(video);timingp=root/"voiceover-timing.json";timing=json.loads(timingp.read_text(encoding="utf-8")) if timingp.exists() else None
     scenes=scene_times(root,manifest,seconds)
     if abs(scenes[0]["start"])>.05 or abs(scenes[-1]["end"]-seconds)>max(.5,len(scenes)*.08):raise RuntimeError("Scene timing does not cover final MP4")
-    samples=make_sheet(video,root,scenes);visual=source_visual_audit(root,manifest,a.aspect);geometry=geometry_qa(root,a.aspect);audio=audio_qa(video,bool(timing or manifest.get("audio")),timing);style_metadata,style_fingerprints=project_style_metadata(root,manifest)
+    samples=make_sheet(video,root,scenes);visual=source_visual_audit(root,manifest,a.aspect);geometry=geometry_qa(root,a.aspect);audio=audio_qa(video,bool(timing),timing);style_metadata,style_fingerprints=project_style_metadata(root,manifest)
     report={"schema":"motion-assets-hub/post-render-qa-v2","project":a.project,"aspect":a.aspect,"video":str(video.relative_to(ROOT)),"videoDurationSeconds":round(seconds,3),"sceneCount":len(scenes),"sampleCount":len(samples),"samplesPerScene":3,"scenes":[{"id":x["id"],"startSeconds":round(x["start"],3),"endSeconds":round(x["end"],3)} for x in scenes],"visual":visual,"geometry":geometry,"audio":audio,"styleMetadata":style_metadata,"styleFingerprints":style_fingerprints,"humanQaStatus":"pending-human-qa","styleHistoryUpdated":False,"status":"passed","notes":["Source-contract checks passed; inspect final contact sheet and boundary frames manually before approval."]}
     if a.approve_style:
         # Style history is mutated only after every automated QA gate has passed and approval was explicitly requested.

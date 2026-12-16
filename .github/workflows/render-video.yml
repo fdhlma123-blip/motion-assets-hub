@@ -31,6 +31,7 @@ on:
       - "scripts/render-video.mjs"
       - "scripts/generate-sfx.py"
       - "scripts/generate-voiceover.py"
+      - "scripts/prepare-external-voiceover.py"
       - "scripts/plan-project.mjs"
       - "scripts/plan-projects.mjs"
       - "scripts/style-ledger.mjs"
@@ -58,7 +59,7 @@ jobs:
 
       - name: Validate QA script syntax and style ledger
         run: |
-          python -m py_compile scripts/post-render-qa.py
+          python -m py_compile scripts/post-render-qa.py scripts/prepare-external-voiceover.py
           node --check scripts/plan-project.mjs
           node --check scripts/plan-projects.mjs
           node --check scripts/style-ledger.mjs
@@ -138,7 +139,9 @@ jobs:
               SHOULD_RENDER=false
             else
               PROJECT="$(printf "%s\n" "$PROJECTS" | head -n1)"
-              if [[ "$PROJECT" == "test-ai-pipeline-demo" ]]; then
+              if [[ "$PROJECT" == "agent-skills-explainer" ]]; then
+                MATRIX='[{"project":"agent-skills-explainer","aspect":"9:16","artifact_aspect":"9-16"}]'
+              elif [[ "$PROJECT" == "test-ai-pipeline-demo" ]]; then
                 MATRIX='[{"project":"test-ai-pipeline-demo","aspect":"9:16","artifact_aspect":"9-16"}]'
               elif [[ "$PROJECT" == "agent-cognition-lab" ]]; then
                 MATRIX='[{"project":"agent-cognition-lab","aspect":"16:9","artifact_aspect":"16-9"},{"project":"agent-cognition-lab","aspect":"9:16","artifact_aspect":"9-16"}]'
@@ -383,6 +386,18 @@ jobs:
           print("Audio-driven timeline verified:", d["timelineDurationMs"], "ms; all speech segments retained")
           PY
 
+      - name: Prepare optional user-supplied voiceover (no TTS)
+        if: matrix.project == 'agent-skills-explainer'
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: |
+          python3 scripts/prepare-external-voiceover.py --project "$PROJECT"
+          if [[ -f "videos/$PROJECT/voice-timeline.wav" ]]; then
+            echo "External narration detected and measured; all speech samples preserved."
+          else
+            echo "No narration uploaded yet; continue with the visual + SFX-only preview."
+          fi
+
       - name: Generate original SFX from audio-driven manifest timeline
         env:
           PROJECT: ${{ matrix.project }}
@@ -397,10 +412,14 @@ jobs:
           fi
 
       - name: Mix complete narration with generated SFX and validate loudness
-        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo'
+        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo' || matrix.project == 'agent-skills-explainer'
         env:
           PROJECT: ${{ matrix.project }}
         run: |
+          if [[ "$PROJECT" == "agent-skills-explainer" && ! -f "videos/$PROJECT/voice-timeline.wav" ]]; then
+            echo "SFX-only preview: no external narration to mix."
+            exit 0
+          fi
           ffmpeg -y -v error -i "videos/$PROJECT/voice-timeline.wav" -i "videos/$PROJECT/sfx.wav" \
             -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-2.0:LRA=7:linear=false[out]" \
             -map "[out]" -ar 48000 -ac 2 "videos/$PROJECT/final-audio.wav"
@@ -442,10 +461,14 @@ jobs:
           fi
 
       - name: Verify final audio/video timeline
-        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo'
+        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo' || matrix.project == 'agent-skills-explainer'
         env:
           PROJECT: ${{ matrix.project }}
         run: |
+          if [[ "$PROJECT" == "agent-skills-explainer" && ! -f "videos/$PROJECT/voiceover-timing.json" ]]; then
+            echo "No external voiceover timing yet; SFX-only preview has no speech-sync gate."
+            exit 0
+          fi
           python3 - <<'PY'
           import json, subprocess
           import os

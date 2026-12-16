@@ -23,7 +23,8 @@ const [width, height] = dimensions;
 const fps = 30;
 const projectRoot = path.join(root, "videos", project);
 const manifest = JSON.parse(fs.readFileSync(path.join(projectRoot, "manifest.json"), "utf8"));
-const audioEnvelopePath = path.join(projectRoot, "final-audio.wav");
+const finalAudioPath = path.join(projectRoot, "final-audio.wav");
+const audioEnvelopePath = fs.existsSync(finalAudioPath) ? finalAudioPath : path.join(projectRoot, manifest.audio?.generated?.wav || "sfx.wav");
 const audioEnvelope = (() => {
   if (!fs.existsSync(audioEnvelopePath)) return [];
   const wav = fs.readFileSync(audioEnvelopePath);
@@ -584,8 +585,9 @@ const output = path.join(projectRoot, "out.mp4");
 const { spawnSync } = await import("node:child_process");
 const ffArgs=["-y","-framerate",String(fps),"-i",path.join(outDir,"frame-%06d.png")];
 if(manifest.audio){
-  const sfxPath=path.join(projectRoot,manifest.audio.generated?.mixWav||manifest.audio.generated?.wav||"sfx.wav");
-  if(!fs.existsSync(sfxPath))throw new Error("Generated SFX WAV is missing: "+sfxPath);
+  const mixCandidate=path.join(projectRoot,manifest.audio.generated?.mixWav||"final-audio.wav");
+  const sfxPath=fs.existsSync(mixCandidate)?mixCandidate:path.join(projectRoot,manifest.audio.generated?.wav||"sfx.wav");
+  if(!fs.existsSync(sfxPath))throw new Error("Generated SFX or mixed audio WAV is missing: "+sfxPath);
   ffArgs.push("-i",sfxPath,"-map","0:v:0","-map","1:a:0");
 }
 ffArgs.push("-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart","-r",String(fps));

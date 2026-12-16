@@ -1,0 +1,42 @@
+{
+  "project":"agent-skills-explainer",
+  "title":"من البرومبت إلى نظام إنتاج متكامل",
+  "description":"محاكاة عمودية لوكيل يقرأ SKILL.md ويستعين بالمراجع والسكريبتات ويجتاز بوابات الفحص. لا يتم توليد TTS؛ يمكن إضافة ملف صوت خارجي لاحقاً.",
+  "seed":2026121603,
+  "format":{"width":1080,"height":1920,"fps":30,"durationMs":30000},
+  "language":"ar",
+  "sceneDirectory":"scenes",
+  "scenes":["scenes/00-prompt-problem.js","scenes/01-skill-read.js","scenes/02-reference-tools.js","scenes/03-quality-gates.js","scenes/04-consistent-output.js"],
+  "cameraStyle":"continuous-workspace-dolly-and-focus-rack-v1",
+  "transitionStyle":"interface-state-match-cut-and-focus-pull-280ms-v1",
+  "visualEngine":{
+    "mode":"bespoke-project-director",
+    "director":"director.js",
+    "identity":"live-agent-control-room-vertical-v1",
+    "cameraStyle":"continuous-workspace-dolly-and-focus-rack-v1",
+    "transitionStyle":"interface-state-match-cut-and-focus-pull-280ms-v1",
+    "description":"Live agent workspace simulation with three depth layers, numbered process rail, one cursor, Arabic RTL typography and measured QA geometry.",
+    "assetSources":[],
+    "textPolicy":{"language":"Arabic RTL","titlePx":60,"subtitlePx":34,"codeAndPathLanguage":"English only","noInventedLogos":true}
+  },
+  "audio":{
+    "sampleRate":48000,"channels":2,"masterGain":0.28,
+    "generated":{"wav":"sfx.wav","aac":"sfx.aac","mixWav":"final-audio.wav","voiceWav":"voice-timeline.wav"},
+    "externalVoiceover":{"enabled":true,"acceptedFiles":["voiceover.wav","voice.wav","voiceover.mp3","voice.mp3","voiceover.m4a","voiceover.aac"],"preparedFile":"voice-timeline.wav","timingSource":"external-audio-duration-with-script-word-weighted-scene-boundaries","preserveAllSpeech":true,"timeStretch":false,"trim":false},
+    "events":[
+      {"id":"prompt-ambiguity","type":"whoosh","atMs":380,"gain":0.16},
+      {"id":"result-variation","type":"pop","atMs":1700,"gain":0.13},
+      {"id":"skill-file-open","type":"click","atMs":6350,"gain":0.14},
+      {"id":"skill-read","type":"typing","atMs":7900,"gain":0.11},
+      {"id":"references-load","type":"whoosh","atMs":12300,"gain":0.13},
+      {"id":"scripts-load","type":"click","atMs":14500,"gain":0.12},
+      {"id":"gate-one-check","type":"pop","atMs":18150,"gain":0.15},
+      {"id":"gate-two-spark","type":"chime","atMs":19900,"gain":0.13},
+      {"id":"gate-three-check","type":"pop","atMs":22200,"gain":0.15},
+      {"id":"delivery-whoosh","type":"whoosh","atMs":25400,"gain":0.12},
+      {"id":"delivery-success","type":"chime","atMs":28200,"gain":0.16}
+    ],
+    "timeline":{"mode":"provisional-sfx-preview-awaiting-external-voiceover","fps":30,"durationMs":30000,"ctaHoldFramesAfterSpeech":21,"finalMixTargetLUFS":-14,"preserveNarration":true}
+  },
+  "validation":{"bespokeDirectorRequired":true,"uniqueSceneCompositions":true,"oneProjectPerRender":true,"voiceoverRequiredForFinalApproval":true,"voiceoverGeneration":false,"preserveAllSpeech":true,"audioTrim":false,"timeStretch":false,"humanQaStatus":"pending-human-qa","approve_style":false}
+}
