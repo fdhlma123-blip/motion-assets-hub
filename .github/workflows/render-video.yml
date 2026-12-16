@@ -1,3 +1,4 @@
+# Engine-only commits run static validation; video render matrix remains empty without videos/** changes.
 name: Render Motion Video
 
 on:
