@@ -151,6 +151,7 @@ const totalFrames = sceneData.reduce((sum, x) => sum + Math.max(1, Math.round((x
 let frame = 0;
 const contactSamples = [];
 const layoutAudit = [];
+const geometrySamples = [];
 for (let si = 0; si < sceneData.length; si++) {
   const entry = sceneData[si];
   const duration = Math.max(1, Math.round((entry.scene.durationMs || 2500) / 1000 * fps));
@@ -206,13 +207,15 @@ for (let si = 0; si < sceneData.length; si++) {
       assets:sceneAssets.map((item,i)=>state(item.type==="icon"?"icons":"shapes",i))
     };
     const audioLevel = Number(audioEnvelope[frame] ?? 0);
-    await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates,layoutGeometry,smartScene,audioLevel})=>{
+    const frameQa = await page.evaluate(({entry,assets,t,width,height,frame,totalFrames,sceneIndex,elementStates,layoutGeometry,smartScene,audioLevel,collectGeometry})=>{
       const canvas = document.querySelector("#stage");
       const ctx = canvas.getContext("2d");
       const s = entry.scene, bg = entry.background || {};
       if (entry.visualDirector && window.__projectDirector?.id === entry.visualDirector) {
         window.__projectDirector.render({ctx,width,height,t,scene:s,frame,totalFrames,sceneIndex,transition:entry.transition,elementStates,audioLevel:audioLevel||0});
-        return;
+        const geometry = collectGeometry && typeof window.__projectDirector.getQaGeometry === "function"
+          ? window.__projectDirector.getQaGeometry({width,height,t,frame,scene:s,sceneIndex}) : null;
+        return {geometry:Array.isArray(geometry)?geometry:null};
       }
       const palette = bg.palette || ["#101827", "#172d43", "#37b6ad"];
       const motionId = entry.motion?.id || entry.motion || "rise-mask";
@@ -505,7 +508,8 @@ for (let si = 0; si < sceneData.length; si++) {
         ctx.restore();
       }
       ctx.restore();
-    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates,layoutGeometry,smartScene,audioLevel});
+    }, {entry,assets:sceneAssets,t,width,height,frame,totalFrames,sceneIndex:si,elementStates,layoutGeometry,smartScene,audioLevel,collectGeometry:sampleLocals.includes(local)});
+    if(Array.isArray(frameQa?.geometry))geometrySamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,rectangles:frameQa.geometry});
     const png = await page.screenshot({ type: "png" });
     fs.writeFileSync(path.join(outDir, "frame-" + String(frame).padStart(6,"0") + ".png"), png);
     if (sampleLocals.includes(local)) contactSamples.push({scene:entry.scene.id,localFrame:local,globalFrame:frame,file:path.join(outDir,"frame-"+String(frame).padStart(6,"0")+".png")});
@@ -526,7 +530,8 @@ for (let si = 0; si < sceneData.length; si++) {
     cards: entry.visualDirector || smartScene ? 0 : (hasPoints ? entry.scene.points.length : 0),
     selectedAssets: entry.plan.assets.map(a=>a.path),
     palette: entry.scene.visual?.palette || entry.plan.background,
-    transition: entry.scene.visual?.composition || entry.plan.transition,
+    transition: entry.scene.visual?.transitionStyle || entry.scene.transition?.id || entry.scene.transition || entry.plan.transition,
+    cameraStyle: entry.scene.visual?.cameraStyle || entry.scene.visual?.camera || entry.scene.camera || manifest.visualEngine?.cameraStyle || manifest.cameraStyle || (entry.visualDirector ? {directorIdentity:entry.visualDirector} : "not-declared"),
     visualDirector: entry.visualDirector,
     visualStyle: entry.scene.visual?.style || null,
     motion:Object.fromEntries(["title","subtitle","cards","icons","shapes","background"].map(role=>[role,rolePlan[role]||null]))
@@ -566,10 +571,11 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   samples:contactSamples.map(({scene,localFrame,globalFrame})=>({scene,localFrame,globalFrame})),
   layoutAudit,
   projectIdentity:projectPlan.identity,
+  geometryAudit:{available:geometrySamples.length>0,sampleCount:geometrySamples.length,samples:geometrySamples},
   visualDirector:directorConfig ? {identity:directorConfig.identity,mode:directorConfig.mode,file:directorConfig.director} : null,
   sceneTypeAudit,
   humanQaStatus:"pending-human-qa",
-  checks:{rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:sceneData.every(x=>x.visualDirector||SCENE_TYPES.includes(x.sceneType)),smartSceneLayerIsolation:layoutAudit.every(x=>x.visualDirector ? (!x.legacyCardLayerRendered&&x.cards===0) : (x.compositionMode!=="smart-scene-exclusive"||(x.legacyCardLayerRendered===false&&x.duplicatePointTextLayer===false&&x.cards===0))),smartSceneHeaderVisualSeparation:true,comparisonSidesHaveDistinctPayloads:true,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true,customDirectorActive:!directorConfig||(layoutAudit.every(x=>x.compositionMode==="bespoke-project-director"&&x.visualDirector===directorConfig.identity)),distinctCustomCompositions:!directorConfig||new Set(layoutAudit.map(x=>x.layout)).size===sceneData.length,proceduralSceneBackgrounds:!directorConfig||sceneData.every(x=>x.scene.visual?.style&&x.scene.visual?.palette?.length>=3),oneProjectPerRender:true},
+  checks:{geometryAvailable:geometrySamples.length>0,rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:sceneData.every(x=>x.visualDirector||SCENE_TYPES.includes(x.sceneType)),smartSceneLayerIsolation:layoutAudit.every(x=>x.visualDirector ? (!x.legacyCardLayerRendered&&x.cards===0) : (x.compositionMode!=="smart-scene-exclusive"||(x.legacyCardLayerRendered===false&&x.duplicatePointTextLayer===false&&x.cards===0))),smartSceneHeaderVisualSeparation:true,comparisonSidesHaveDistinctPayloads:true,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true,customDirectorActive:!directorConfig||(layoutAudit.every(x=>x.compositionMode==="bespoke-project-director"&&x.visualDirector===directorConfig.identity)),distinctCustomCompositions:!directorConfig||new Set(layoutAudit.map(x=>x.layout)).size===sceneData.length,proceduralSceneBackgrounds:!directorConfig||sceneData.every(x=>x.scene.visual?.style&&x.scene.visual?.palette?.length>=3),oneProjectPerRender:true},
   note:"Smart scenes render exclusively without legacy point cards; title, subtitle and visual regions are reserved independently. Human review of contact-sheet.png is still required before approval."
 },null,2)+"\n");
 await browser.close();
