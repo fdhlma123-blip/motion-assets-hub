@@ -58,7 +58,7 @@ jobs:
           )
           for name in skills:
               text=Path(name).read_text(encoding="utf-8")
-              assert text.startswith("---\\nname: ") and len(text)>500, name
+              assert text.splitlines()[:2][0] == "---" and text.splitlines()[:2][1].startswith("name: ") and len(text)>500, name
           refs=(
               "creative-direction.md","visual-art-direction.md","interface-simulation.md",
               "motion-choreography.md","audio-captioning-sfx.md","post-render-qa.md","asset-licensing.md"
