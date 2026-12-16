@@ -106,7 +106,7 @@ const styleMetadata=sceneModules.map((scene,index)=>{
  return {scene:scene.id,palette:Array.isArray(palette)?palette.map(x=>String(x).toLowerCase()):palette,layout:scene.visual?.composition||scene.composition?.layout||plan.layout,cameraStyle:camera,transition};
 });
 const styleFingerprints={
- palettes:styleMetadata.map(x=>fingerprint(x.palette)),
+ palettes:styleMetadata.map(x=>fingerprint(Array.isArray(x.palette)?[...new Set(x.palette)].sort():x.palette)),
  layouts:styleMetadata.map(x=>fingerprint(x.layout)),
  cameraStyles:styleMetadata.map(x=>fingerprint(x.cameraStyle)),
  transitions:styleMetadata.map(x=>fingerprint(x.transition))
