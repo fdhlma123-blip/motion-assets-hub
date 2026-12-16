@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent post-render media and source-contract QA. Never edits media or approves style."""
 from __future__ import annotations
-import argparse, json, math, re, subprocess, sys
+import argparse, hashlib, json, math, re, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 try:
@@ -71,6 +71,66 @@ def source_visual_audit(root,manifest,aspect):
     if not bounds:raise RuntimeError("Director must declare textBoundsSafe after reserving measured text bounds")
     if not language:raise RuntimeError("Director must declare screen language policy marker")
     return {"textBoundsNoCrop":"source-contract-pass","singleActiveCursor":True,"transitionResidue":"source-contract-pass","screenLanguage":"Arabic explanations; English tools/code only","typewriterCallSites":type_calls,"humanFrameInspectionRequired":True}
+def stable_fingerprint(value):
+    payload=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+def project_style_metadata(root,manifest):
+    plan_path=root/"project-manifest.json"
+    plan=json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.exists() else {}
+    if isinstance(plan.get("styleMetadata"),list) and plan["styleMetadata"]:
+        metadata=plan["styleMetadata"]
+        fingerprints=plan.get("identity",{}).get("styleFingerprints") or {}
+        if not fingerprints:
+            fingerprints={key:[stable_fingerprint(item.get(field)) for item in metadata] for key,field in (("palettes","palette"),("layouts","layout"),("cameraStyles","cameraStyle"),("transitions","transition"))}
+        return metadata,fingerprints
+    visual_path=root/"visual-qa.json"
+    visual=json.loads(visual_path.read_text(encoding="utf-8")) if visual_path.exists() else {}
+    audit=visual.get("layoutAudit",[])
+    director=manifest.get("visualEngine",{}).get("identity")
+    director_file=root/manifest.get("visualEngine",{}).get("director","")
+    director_hash=hashlib.sha256(director_file.read_bytes()).hexdigest() if director_file.is_file() else director
+    metadata=[]
+    for i,item in enumerate(audit):
+        metadata.append({
+            "scene":item.get("scene",f"scene-{i+1}"),
+            "palette":item.get("palette",[]),
+            "layout":item.get("layout","not-declared"),
+            "cameraStyle":item.get("cameraStyle",manifest.get("visualEngine",{}).get("cameraStyle",manifest.get("cameraStyle",{"directorSourceSha256":director_hash}))),
+            "transition":item.get("transition","not-declared")
+        })
+    if not metadata:
+        metadata=[{"scene":"project","palette":manifest.get("visualEngine",{}).get("palette",[]),"layout":"not-declared","cameraStyle":manifest.get("visualEngine",{}).get("cameraStyle",{"directorSourceSha256":director_hash}),"transition":manifest.get("visualEngine",{}).get("transitionStyle","not-declared")}]
+    fingerprints={key:[stable_fingerprint(item.get(field)) for item in metadata] for key,field in (("palettes","palette"),("layouts","layout"),("cameraStyles","cameraStyle"),("transitions","transition"))}
+    return metadata,fingerprints
+def geometry_qa(root,aspect):
+    visual_path=root/"visual-qa.json"
+    if not visual_path.exists():
+        return {"available":False,"compatibility":"legacy-project-without-geometry-metadata","checkedRectangles":0,"overlaps":[]}
+    visual=json.loads(visual_path.read_text(encoding="utf-8"))
+    audit=visual.get("geometryAudit") or {}
+    samples=audit.get("samples") or []
+    if not audit.get("available") or not samples:
+        return {"available":False,"compatibility":"legacy-renderer-output-no-geometry-hook","checkedRectangles":0,"overlaps":[]}
+    width,height=(1080,1920) if aspect=="9:16" else (1080,1080) if aspect=="1:1" else (1920,1080)
+    checked=0;overlaps=[]
+    for sample in samples:
+        rects=sample.get("rectangles") or []
+        texts=[]
+        for rect in rects:
+            x=float(rect.get("x",0));y=float(rect.get("y",0));w=float(rect.get("width",0));h=float(rect.get("height",0))
+            if w<=0 or h<=0: raise RuntimeError("Invalid geometry rectangle: "+str(rect.get("id","unnamed")))
+            if x < -0.5 or y < -0.5 or x+w > width+0.5 or y+h > height+0.5:
+                raise RuntimeError("Measured geometry extends outside render frame: "+str(rect.get("id","unnamed")))
+            checked+=1
+            if rect.get("kind")=="text": texts.append((rect,x,y,w,h))
+        for i,left in enumerate(texts):
+            for right in texts[i+1:]:
+                _,x1,y1,w1,h1=left;_,x2,y2,w2,h2=right
+                iw=min(x1+w1,x2+w2)-max(x1,x2);ih=min(y1+h1,y2+h2)-max(y1,y2)
+                if iw>1 and ih>1:
+                    overlaps.append({"scene":sample.get("scene"),"frame":sample.get("globalFrame"),"a":left[0].get("id"),"b":right[0].get("id")})
+    if overlaps: raise RuntimeError("Measured text geometry overlaps: "+json.dumps(overlaps[:8],ensure_ascii=False))
+    return {"available":True,"samples":len(samples),"checkedRectangles":checked,"overlaps":overlaps}
 def audio_qa(video,has_voice,timing):
     streams=probe(video,"stream=codec_type,codec_name,sample_rate,channels,duration").get("streams",[])
     aud=[x for x in streams if x.get("codec_type")=="audio"]
@@ -100,16 +160,27 @@ def main():
     manifest=json.loads(mp.read_text(encoding="utf-8"));seconds=duration(video);timingp=root/"voiceover-timing.json";timing=json.loads(timingp.read_text(encoding="utf-8")) if timingp.exists() else None
     scenes=scene_times(root,manifest,seconds)
     if abs(scenes[0]["start"])>.05 or abs(scenes[-1]["end"]-seconds)>max(.5,len(scenes)*.08):raise RuntimeError("Scene timing does not cover final MP4")
-    samples=make_sheet(video,root,scenes);visual=source_visual_audit(root,manifest,a.aspect);audio=audio_qa(video,bool(timing or manifest.get("audio")),timing)
-    report={"schema":"motion-assets-hub/post-render-qa-v2","project":a.project,"aspect":a.aspect,"video":str(video.relative_to(ROOT)),"videoDurationSeconds":round(seconds,3),"sceneCount":len(scenes),"sampleCount":len(samples),"samplesPerScene":3,"scenes":[{"id":x["id"],"startSeconds":round(x["start"],3),"endSeconds":round(x["end"],3)} for x in scenes],"visual":visual,"audio":audio,"humanQaStatus":"pending-human-qa","styleHistoryUpdated":False,"status":"passed","notes":["Source-contract checks passed; inspect final contact sheet and boundary frames manually before approval."]}
+    samples=make_sheet(video,root,scenes);visual=source_visual_audit(root,manifest,a.aspect);geometry=geometry_qa(root,a.aspect);audio=audio_qa(video,bool(timing or manifest.get("audio")),timing);style_metadata,style_fingerprints=project_style_metadata(root,manifest)
+    report={"schema":"motion-assets-hub/post-render-qa-v2","project":a.project,"aspect":a.aspect,"video":str(video.relative_to(ROOT)),"videoDurationSeconds":round(seconds,3),"sceneCount":len(scenes),"sampleCount":len(samples),"samplesPerScene":3,"scenes":[{"id":x["id"],"startSeconds":round(x["start"],3),"endSeconds":round(x["end"],3)} for x in scenes],"visual":visual,"geometry":geometry,"audio":audio,"styleMetadata":style_metadata,"styleFingerprints":style_fingerprints,"humanQaStatus":"pending-human-qa","styleHistoryUpdated":False,"status":"passed","notes":["Source-contract checks passed; inspect final contact sheet and boundary frames manually before approval."]}
     if a.approve_style:
-        # Explicit opt-in only. The requested run keeps this false.
-        hist=ROOT/"recent_styles.json";data=json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else {"schema":"motion-assets-hub/recent-styles-v1","policy":{"maxApprovedVideos":3},"recent":[]}
-        data.setdefault("recent",[]).append({"project":a.project,"approvedAt":datetime.now(timezone.utc).isoformat(),"source":"explicit --approve-style"})
-        data["recent"]=data["recent"][-3:];hist.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        # Style history is mutated only after every automated QA gate has passed and approval was explicitly requested.
+        if report.get("status")!="passed": raise RuntimeError("Cannot approve a style when post-render QA has not passed")
+        hist=ROOT/"recent_styles.json"
+        data=json.loads(hist.read_text(encoding="utf-8")) if hist.exists() else {"schema":"motion-assets-hub/recent-styles-v2","policy":{"maxApprovedVideos":3,"onlyHumanApproved":True,"dimensions":["palettes","layouts","cameraStyles","transitions"]},"recent":[]}
+        recent=data.setdefault("recent",[])
+        approved=[x for x in recent if x.get("humanQaStatus")=="human-approved" or x.get("approvedBy")=="explicit-workflow-approval" or x.get("source")=="explicit --approve-style"]
+        for dimension,values in style_fingerprints.items():
+            prior={v for record in approved for v in record.get("fingerprints",{}).get(dimension,[])}
+            if any(value in prior for value in values):
+                raise RuntimeError("Refusing approval: recently approved "+dimension+" fingerprint would repeat")
+        recent.append({"project":a.project,"approvedAt":datetime.now(timezone.utc).isoformat(),"approvedBy":"explicit-workflow-approval","humanQaStatus":"human-approved","styleMetadata":style_metadata,"fingerprints":style_fingerprints})
+        data["schema"]="motion-assets-hub/recent-styles-v2"
+        data.setdefault("policy",{}).update({"maxApprovedVideos":3,"onlyHumanApproved":True,"updatedAutomaticallyAfterRender":False,"dimensions":["palettes","layouts","cameraStyles","transitions"]})
+        data["recent"]=[x for x in recent if x.get("humanQaStatus")=="human-approved" or x.get("approvedBy")=="explicit-workflow-approval" or x.get("source")=="explicit --approve-style"][-3:]
+        hist.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         report["styleHistoryUpdated"]=True;report["humanQaStatus"]="human-approved"
     (root/"qa-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"project":a.project,"status":"passed","scenes":len(scenes),"contactSamples":len(samples),"contactSheet":str(root/"contact-sheet.png"),"qaReport":str(root/"qa-report.json"),"visual":visual,"audio":audio,"styleHistoryUpdated":report["styleHistoryUpdated"]},ensure_ascii=False,indent=2))
+    print(json.dumps({"project":a.project,"status":"passed","scenes":len(scenes),"contactSamples":len(samples),"contactSheet":str(root/"contact-sheet.png"),"qaReport":str(root/"qa-report.json"),"visual":visual,"audio":audio,"styleHistoryUpdated":report["styleHistoryUpdated"],"geometry":geometry,"styleFingerprints":style_fingerprints},ensure_ascii=False,indent=2))
 if __name__=="__main__":
     try:raise SystemExit(main())
     except (RuntimeError,subprocess.CalledProcessError,ValueError,KeyError,json.JSONDecodeError) as e:
