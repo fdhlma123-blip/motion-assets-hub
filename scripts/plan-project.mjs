@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Style planning contract: only the latest three human-approved fingerprints are reserved.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
