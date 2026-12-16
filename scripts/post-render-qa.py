@@ -115,6 +115,9 @@ def geometry_qa(root,aspect):
     if not audit.get("available") or not samples:
         return {"available":False,"compatibility":"legacy-renderer-output-no-geometry-hook","checkedRectangles":0,"overlaps":[]}
     width,height=(1080,1920) if aspect=="9:16" else (1080,1080) if aspect=="1:1" else (1920,1080)
+    expected_samples=len(visual.get("layoutAudit",[]))*3
+    if expected_samples and len(samples)!=expected_samples:
+        raise RuntimeError("Measured geometry hook returned incomplete scene/contact-sheet coverage")
     checked=0;overlaps=[]
     for sample in samples:
         rects=sample.get("rectangles") or []
@@ -132,8 +135,9 @@ def geometry_qa(root,aspect):
                 iw=min(x1+w1,x2+w2)-max(x1,x2);ih=min(y1+h1,y2+h2)-max(y1,y2)
                 if iw>1 and ih>1:
                     overlaps.append({"scene":sample.get("scene"),"frame":sample.get("globalFrame"),"a":left[0].get("id"),"b":right[0].get("id")})
+    if checked==0: raise RuntimeError("Geometry hook returned no measurable rectangles")
     if overlaps: raise RuntimeError("Measured text geometry overlaps: "+json.dumps(overlaps[:8],ensure_ascii=False))
-    return {"available":True,"samples":len(samples),"checkedRectangles":checked,"overlaps":overlaps}
+    return {"available":True,"samples":len(samples),"expectedSamples":expected_samples,"checkedRectangles":checked,"overlaps":overlaps}
 def audio_qa(video,has_voice,timing):
     streams=probe(video,"stream=codec_type,codec_name,sample_rate,channels,duration").get("streams",[])
     aud=[x for x in streams if x.get("codec_type")=="audio"]
