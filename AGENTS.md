@@ -37,3 +37,11 @@
 - The selected project's manifest, director, scene modules, contact sheet, QA report, and MP4 are the only video outputs required for that run. Never regenerate unrelated previous videos automatically.
 
 - CI compatibility exception: only the existing legacy projects (`intro-demo`, `launch-promo`, `product-story`, `hook-3s`, `retention-lab`, `smart-engine-demo`) may use the old renderer. Every newly created project must declare its own bespoke director. Composition IDs and procedural background style IDs must be unique across bespoke projects, not merely within a single video.
+
+
+## Human-approved style memory and geometry compatibility
+- Treat root `recent_styles.json` as the sole rolling style ledger. Only records explicitly marked `humanQaStatus: "human-approved"` / `approvedBy: "explicit-workflow-approval"` count; retain only the latest three.
+- Compare canonical SHA-256 fingerprints for every scene palette, layout/composition, camera style, and transition during planning. Reject a repeated fingerprint from any of the latest three approved projects. Do not treat an unapproved render or a failed QA run as style history.
+- `scripts/post-render-qa.py` may update the ledger only when invoked with explicit `--approve-style` after all automated QA gates pass. A normal render/QA run must leave the ledger unchanged.
+- The renderer's `getQaGeometry` hook is optional. Older directors without it must continue rendering and pass the legacy-compatible QA path; report geometry evidence as unavailable rather than inventing measurements or failing only because the hook is absent.
+- Changes to renderer and QA contracts must preserve legacy manifest/director compatibility. Engine-only commits must not trigger old video renders; validate syntax/contracts without rendering historical projects.
