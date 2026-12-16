@@ -34,7 +34,6 @@ on:
       - "scripts/plan-projects.mjs"
       - "scripts/style-ledger.mjs"
       - "scripts/test-style-ledger.mjs"
-      - "scripts/plan-projects.mjs"
       - "scripts/post-render-qa.py"
       - ".agents/skills/**"
       - "recent_styles.json"
