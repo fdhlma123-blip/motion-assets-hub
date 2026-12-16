@@ -81,7 +81,7 @@ def project_style_metadata(root,manifest):
         metadata=plan["styleMetadata"]
         fingerprints=plan.get("identity",{}).get("styleFingerprints") or {}
         if not fingerprints:
-            fingerprints={key:[stable_fingerprint(item.get(field)) for item in metadata] for key,field in (("palettes","palette"),("layouts","layout"),("cameraStyles","cameraStyle"),("transitions","transition"))}
+            fingerprints={key:[stable_fingerprint(sorted(set(item.get(field) or [])) if key=="palettes" and isinstance(item.get(field),list) else item.get(field)) for item in metadata] for key,field in (("palettes","palette"),("layouts","layout"),("cameraStyles","cameraStyle"),("transitions","transition"))}
         return metadata,fingerprints
     visual_path=root/"visual-qa.json"
     visual=json.loads(visual_path.read_text(encoding="utf-8")) if visual_path.exists() else {}
