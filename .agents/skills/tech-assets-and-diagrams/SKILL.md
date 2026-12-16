@@ -82,3 +82,7 @@ Invoke this skill for technical subjects, software tools, AI workflows, APIs, de
 - Never fabricate command output, success indicators, metrics, filenames, or product capabilities.
 - Verify asset paths, licensing/source records, SVG safety, interface legibility, cursor count, Playhead progression, waveform source, connector endpoints, and Before/After alignment in the final contact sheet.
 - Automated QA cannot establish that an interface simulation is factually faithful; flag uncertain details for human review.
+
+
+## Integrated director reference
+For new projects, also apply `.agents/skills/motion-production-director/references/interface-simulation.md` and `references/asset-licensing.md`. Simulations must model meaningful state changes and use one stable cursor; logo and asset provenance must be recorded. This skill remains an implementation reference and does not replace the production concept-selection gate.
