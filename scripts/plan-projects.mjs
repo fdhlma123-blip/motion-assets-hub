@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Preserve approved style identities; only plan projects that are not in the approval ledger.
 import fs from "node:fs";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
