@@ -7,6 +7,8 @@ on:
     paths:
       - "scripts/plan-project.mjs"
       - "scripts/plan-projects.mjs"
+      - "scripts/style-ledger.mjs"
+      - "scripts/test-style-ledger.mjs"
       - "scripts/render-video.mjs"
       - "scripts/post-render-qa.py"
       - "recent_styles.json"
@@ -33,6 +35,9 @@ jobs:
         run: |
           node --check scripts/plan-project.mjs
           node --check scripts/plan-projects.mjs
+          node --check scripts/style-ledger.mjs
+          node --check scripts/test-style-ledger.mjs
+          node scripts/test-style-ledger.mjs
           node --check scripts/render-video.mjs
           python -m py_compile scripts/post-render-qa.py
       - name: Validate style ledger and production skill contract
@@ -70,7 +75,9 @@ jobs:
           qa=Path("scripts/post-render-qa.py").read_text(encoding="utf-8")
           renderer=Path("scripts/render-video.mjs").read_text(encoding="utf-8")
           batch=Path("scripts/plan-projects.mjs").read_text(encoding="utf-8")
-          assert "styleFingerprints" in planner and "recentFingerprints" in planner
+          helper=Path("scripts/style-ledger.mjs").read_text(encoding="utf-8")
+          assert "styleFingerprints" in planner and "getRecentApprovedFingerprints" in planner
+          assert "assertNoRecentStyleRepeats" in helper
           assert "explicit-workflow-approval" in qa and "if a.approve_style" in qa
           assert "getQaGeometry" in renderer and "geometryAudit" in renderer
           assert "legacy-renderer-output-no-geometry-hook" in qa
