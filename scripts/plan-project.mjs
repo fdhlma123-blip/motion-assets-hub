@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import {styleFingerprint,getRecentApprovedFingerprints,assertNoRecentStyleRepeats} from "./style-ledger.mjs";
 const root=process.cwd(), project=process.argv[process.argv.indexOf("--project")+1];
 if(!project||!/^[a-zA-Z0-9._-]+$/.test(project))throw new Error("Pass --project <name>");
 const dir=path.join(root,"videos",project), manifest=JSON.parse(fs.readFileSync(path.join(dir,"manifest.json"),"utf8"));
@@ -23,10 +24,7 @@ const sceneModules=[];
 for(const rel of manifest.scenes){const mod=await module(path.join(dir,rel));sceneModules.push(mod.default||mod.scene);}
 const styleLedgerPath=path.join(root,"recent_styles.json");
 const styleLedger=fs.existsSync(styleLedgerPath)?JSON.parse(fs.readFileSync(styleLedgerPath,"utf8")):{schema:"motion-assets-hub/recent-styles-v2",policy:{maxApprovedVideos:3,onlyHumanApproved:true},recent:[]};
-const approvedStyles=(styleLedger.recent||[]).filter(x=>x.humanQaStatus==="human-approved"||x.approvedBy==="explicit-workflow-approval"||x.source==="explicit --approve-style");
-const stable=value=>JSON.stringify(value,(key,val)=>val&&typeof val==="object"&&!Array.isArray(val)?Object.fromEntries(Object.keys(val).sort().map(k=>[k,val[k]])):val);
-const fingerprint=value=>crypto.createHash("sha256").update(stable(value)).digest("hex");
-const recentFingerprints=Object.fromEntries(["palettes","layouts","cameraStyles","transitions"].map(k=>[k,new Set(approvedStyles.flatMap(x=>x.fingerprints?.[k]||[]))]));
+const recentFingerprints=getRecentApprovedFingerprints(styleLedger);
 const previous={assets:new Set(),layouts:[],palettes:new Set(),transitionOrders:[]};
 for(const other of fs.readdirSync("videos",{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).filter(x=>x!==project)){
  const base=path.join("videos",other), pm=path.join(base,"project-manifest.json");
@@ -107,15 +105,12 @@ const styleMetadata=sceneModules.map((scene,index)=>{
  return {scene:scene.id,palette:Array.isArray(palette)?palette.map(x=>String(x).toLowerCase()):palette,layout:scene.visual?.composition||scene.composition?.layout||plan.layout,cameraStyle:camera,transition};
 });
 const styleFingerprints={
- palettes:styleMetadata.map(x=>fingerprint(Array.isArray(x.palette)?[...new Set(x.palette)].sort():x.palette)),
- layouts:styleMetadata.map(x=>fingerprint(x.layout)),
- cameraStyles:styleMetadata.map(x=>fingerprint(x.cameraStyle)),
- transitions:styleMetadata.map(x=>fingerprint(x.transition))
+ palettes:styleMetadata.map(x=>styleFingerprint(Array.isArray(x.palette)?[...new Set(x.palette)].sort():x.palette)),
+ layouts:styleMetadata.map(x=>styleFingerprint(x.layout)),
+ cameraStyles:styleMetadata.map(x=>styleFingerprint(x.cameraStyle)),
+ transitions:styleMetadata.map(x=>styleFingerprint(x.transition))
 };
-for(const dimension of Object.keys(styleFingerprints)){
- const collisions=styleFingerprints[dimension].filter(x=>recentFingerprints[dimension].has(x));
- if(collisions.length)throw new Error("Recently human-approved style repeated in "+dimension+"; choose a different palette/layout/camera/transition before rendering.");
-}
+assertNoRecentStyleRepeats(styleFingerprints,recentFingerprints);
 const identity={layouts:layoutOrder,paletteIds:paletteOrder,assets:[...used],transitionOrder,layoutSet,assetSeed:seed,styleFingerprints};
 const output={schema:"motion-project-plan/v2",project,seed,identity,styleMetadata,scenePlans,iconSelection:{strategy:"catalog-path-keyword-filter",keywordGroups:Object.keys(iconKeywordGroups),fallback:"semantic-general-icons"}};
 fs.writeFileSync(path.join(dir,"project-manifest.json"),JSON.stringify(output,null,2)+"\n");
