@@ -31,3 +31,7 @@ A successful encoder exit is not proof of an acceptable video. Run the independe
 - Keep \`humanQaStatus: "pending-human-qa"\` until a human reviews the rendered video.
 - Upload MP4, contact sheet, visual-qa.json, qa-report.json, and timing evidence.
 - Never update \`recent_styles.json\` unless the user explicitly approves. \`approve_style: false\` must leave it unchanged.
+
+
+## Optional measured-geometry contract
+New directors may expose `window.__projectDirector.getQaGeometry({width,height,t,frame,scene,sceneIndex})` and return measured `{id,kind,x,y,width,height}` rectangles in output-pixel coordinates. The renderer samples this optional hook at the three contact-sheet moments per scene. The independent QA checks positive dimensions, frame containment, and text-to-text intersections. Existing directors without the hook remain compatible: report geometry unavailable and retain the existing source-contract and human-review checks; do not fail them solely for missing geometry metadata. See `../motion-production-director/references/post-render-qa.md`.
