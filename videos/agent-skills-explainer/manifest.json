@@ -23,6 +23,7 @@
   },
   "audio":{
     "sampleRate":48000,"channels":2,"masterGain":0.28,
+    "previewTargetLUFS":-24,
     "generated":{"wav":"sfx.wav","aac":"sfx.aac","mixWav":"final-audio.wav","voiceWav":"voice-timeline.wav"},
     "externalVoiceover":{"enabled":true,"acceptedFiles":["voiceover.wav","voice.wav","voiceover.mp3","voice.mp3","voiceover.m4a","voiceover.aac"],"preparedFile":"voice-timeline.wav","timingSource":"external-audio-duration-with-script-word-weighted-scene-boundaries","preserveAllSpeech":true,"timeStretch":false,"trim":false},
     "events":[
