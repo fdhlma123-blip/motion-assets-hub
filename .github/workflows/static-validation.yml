@@ -1,0 +1,79 @@
+name: Motion Production Static Validation
+
+on:
+  push:
+    branches:
+      - feat/visual-storytelling-engine
+    paths:
+      - "scripts/plan-project.mjs"
+      - "scripts/plan-projects.mjs"
+      - "scripts/render-video.mjs"
+      - "scripts/post-render-qa.py"
+      - "recent_styles.json"
+      - ".agents/skills/**"
+      - "AGENTS.md"
+      - ".github/workflows/static-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check JavaScript and Python syntax
+        run: |
+          node --check scripts/plan-project.mjs
+          node --check scripts/plan-projects.mjs
+          node --check scripts/render-video.mjs
+          python -m py_compile scripts/post-render-qa.py
+      - name: Validate style ledger and production skill contract
+        run: |
+          python -m json.tool recent_styles.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          ledger=json.loads(Path("recent_styles.json").read_text(encoding="utf-8"))
+          assert ledger["schema"] == "motion-assets-hub/recent-styles-v2"
+          assert ledger["policy"]["onlyHumanApproved"] is True
+          assert ledger["policy"]["maxApprovedVideos"] == 3
+          assert len(ledger["recent"]) <= 3
+          dimensions=("palettes","layouts","cameraStyles","transitions")
+          for record in ledger["recent"]:
+              assert record["humanQaStatus"] == "human-approved"
+              assert all(record["fingerprints"].get(key) for key in dimensions)
+          skills=(
+              ".agents/skills/motion-production-director/SKILL.md",
+              ".agents/skills/scene-craft/SKILL.md",
+              ".agents/skills/visual-qa/SKILL.md",
+              ".agents/skills/tech-assets-and-diagrams/SKILL.md",
+          )
+          for name in skills:
+              text=Path(name).read_text(encoding="utf-8")
+              assert text.startswith("---\\nname: ") and len(text)>500, name
+          refs=(
+              "creative-direction.md","visual-art-direction.md","interface-simulation.md",
+              "motion-choreography.md","audio-captioning-sfx.md","post-render-qa.md","asset-licensing.md"
+          )
+          root=Path(".agents/skills/motion-production-director/references")
+          for name in refs:
+              assert (root/name).is_file() and (root/name).stat().st_size>300, name
+          planner=Path("scripts/plan-project.mjs").read_text(encoding="utf-8")
+          qa=Path("scripts/post-render-qa.py").read_text(encoding="utf-8")
+          renderer=Path("scripts/render-video.mjs").read_text(encoding="utf-8")
+          batch=Path("scripts/plan-projects.mjs").read_text(encoding="utf-8")
+          assert "styleFingerprints" in planner and "recentFingerprints" in planner
+          assert "explicit-workflow-approval" in qa and "if a.approve_style" in qa
+          assert "getQaGeometry" in renderer and "geometryAudit" in renderer
+          assert "legacy-renderer-output-no-geometry-hook" in qa
+          assert "Preserving human-approved project identity" in batch
+          print("Static production contract validated; no video render was run.")
+          PY
