@@ -69,3 +69,28 @@ After explicit selection:
 - No full external skill-repository imports.
 - No unverified logo, icon, asset, license, or performance claims.
 - Preserve existing assets and renderer behavior.
+
+
+## Integrated production references
+
+Read these references at the corresponding gate; do not flatten them into a fixed visual template:
+- Before concept proposals: `references/creative-direction.md`.
+- Before selected-scene implementation: `references/visual-art-direction.md`, `references/motion-choreography.md`, and, for technical subjects, `references/interface-simulation.md`.
+- For voice, subtitles, and sound: `references/audio-captioning-sfx.md`.
+- Before asset intake: `references/asset-licensing.md`.
+- Before and after rendering: `references/post-render-qa.md`.
+- Use `templates/concept-selection.md`, `templates/storyboard.json`, and `templates/style-record.json` as data structures, not as fixed visual compositions.
+
+## Approved-style fingerprint contract
+
+The root `recent_styles.json` is a rolling ledger of the latest three human-approved projects only. The planning script reads its approved fingerprints before selecting a project identity. Every planned scene contributes canonical SHA-256 fingerprints for:
+- its actual palette (scene palette or selected background palette),
+- composition/layout identity,
+- camera style (declared camera treatment, or the project director source fingerprint when no explicit camera metadata exists),
+- transition identity.
+
+The planner rejects a project plan when any dimension would repeat a fingerprint from the last three approved projects. `scripts/post-render-qa.py` records the metadata and fingerprints only when the explicit `--approve-style` flag is present and automated QA has passed. A normal render or QA run must not modify the ledger. Keep the ledger limited to three approved records.
+
+## Backward-compatible geometry evidence
+
+The renderer may collect measured rectangles from the optional `window.__projectDirector.getQaGeometry(...)` hook. Existing project directors are not required to implement it. When absent, the renderer and QA report geometry as unavailable for legacy output rather than failing solely because the hook is missing. When present, QA rejects out-of-frame or overlapping text rectangles.
