@@ -1,6 +1,7 @@
 (() => {
   const ID = "live-agent-control-room-vertical-v1";
   const singleActiveCursor = true;
+  // SCREEN_LANGUAGE_ARABIC_ENGLISH_TOOLS_ONLY; textBoundsSafe: measured text and element rectangles are returned by getQaGeometry.
   const TRANSITION_SECONDS = 0.28;
   const COLORS = { ink:"#0B1420", paper:"#F3F6F8", muted:"#AFC0CF", cyan:"#63D7D0", amber:"#F2B866", green:"#69D9A8", panel:"rgba(17,32,48,.94)" };
   const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
