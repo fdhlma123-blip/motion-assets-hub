@@ -1,3 +1,4 @@
+# This workflow intentionally validates contracts without invoking Chromium or FFmpeg rendering.
 name: Motion Production Static Validation
 
 on:
