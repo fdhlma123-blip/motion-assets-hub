@@ -1,0 +1,40 @@
+{
+  "schema": "motion-assets-hub/storyboard-v1",
+  "project": "replace-with-project-id",
+  "conceptId": "selected-concept-id",
+  "approval": {
+    "conceptSelectedByUser": false,
+    "selectedAt": null
+  },
+  "format": {
+    "aspect": "9:16",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "audio": {
+    "source": null,
+    "measuredDurationMs": null,
+    "timingFile": null,
+    "preserveAllSpeech": true
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "startMs": 0,
+      "endMs": null,
+      "spokenNarration": "",
+      "onScreenText": "",
+      "captions": [],
+      "visualMetaphor": "",
+      "composition": "",
+      "palette": [],
+      "cameraStyle": "",
+      "transition": "",
+      "motionEvents": [],
+      "interfaceEvents": [],
+      "sfxEvents": [],
+      "assets": []
+    }
+  ]
+}
