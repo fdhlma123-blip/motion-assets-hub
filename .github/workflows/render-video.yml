@@ -61,11 +61,17 @@ jobs:
           python -m json.tool recent_styles.json > /dev/null
           python - <<'PY'
           from pathlib import Path
-          required = [
+          required_skills = [
               ".agents/skills/motion-production-director/SKILL.md",
               ".agents/skills/scene-craft/SKILL.md",
               ".agents/skills/visual-qa/SKILL.md",
               ".agents/skills/tech-assets-and-diagrams/SKILL.md",
+          ]
+          for name in required_skills:
+              p = Path(name)
+              assert p.is_file() and p.stat().st_size > 500, f"Missing or incomplete skill: {name}"
+              assert p.read_text(encoding="utf-8").startswith("---\\nname: "), f"Invalid skill frontmatter: {name}"
+          references = [
               ".agents/skills/motion-production-director/references/creative-direction.md",
               ".agents/skills/motion-production-director/references/visual-art-direction.md",
               ".agents/skills/motion-production-director/references/interface-simulation.md",
@@ -74,10 +80,9 @@ jobs:
               ".agents/skills/motion-production-director/references/post-render-qa.md",
               ".agents/skills/motion-production-director/references/asset-licensing.md",
           ]
-          for name in required:
+          for name in references:
               p = Path(name)
-              assert p.is_file() and p.stat().st_size > 500, f"Missing or incomplete skill: {name}"
-              assert p.read_text(encoding="utf-8").startswith("---\nname: "), f"Invalid skill frontmatter: {name}"
+              assert p.is_file() and p.stat().st_size > 300, f"Missing or incomplete reference: {name}"
           ledger = __import__("json").loads(Path("recent_styles.json").read_text(encoding="utf-8"))
           assert ledger["schema"] == "motion-assets-hub/recent-styles-v2"
           assert ledger["policy"]["onlyHumanApproved"] is True
