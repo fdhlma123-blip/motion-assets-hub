@@ -95,10 +95,14 @@ for(let i=0;i<count;i++){
  }
  scenePlans[scene.id]={layout:layoutOrder[i],background:paletteOrder[i],transition:transitionOrder[i],assets:[...assetIcons.map(path=>({type:"icon",path})),{type:"shape",path:assetShape}],elementMotion};
 }
+const directorPath=manifest.visualEngine?.director?path.join(dir,manifest.visualEngine.director):null;
+const directorSource=directorPath&&fs.existsSync(directorPath)?fs.readFileSync(directorPath,"utf8"):"";
+const directorSourceSha256=directorSource?crypto.createHash("sha256").update(directorSource).digest("hex"):null;
+const directorPalette=[...new Set(directorSource.match(/#[0-9a-fA-F]{6}\\b/g)||[])].map(x=>x.toLowerCase()).sort();
 const styleMetadata=sceneModules.map((scene,index)=>{
- const plan=scenePlans[scene.id],palette=scene.visual?.palette||backgrounds.find(x=>x.id===plan.background)?.palette||[];
- const camera=scene.visual?.cameraStyle||scene.visual?.camera||scene.camera||manifest.visualEngine?.cameraStyle||manifest.cameraStyle||(manifest.visualEngine?.director&&fs.existsSync(path.join(dir,manifest.visualEngine.director))?{directorSourceSha256:crypto.createHash("sha256").update(fs.readFileSync(path.join(dir,manifest.visualEngine.director))).digest("hex")}:"not-declared");
- const transition=scene.visual?.transitionStyle||scene.transition?.id||scene.transition||manifest.visualEngine?.transitionStyle||plan.transition;
+ const plan=scenePlans[scene.id],palette=scene.visual?.palette||manifest.visualEngine?.palette||(directorPalette.length?directorPalette:backgrounds.find(x=>x.id===plan.background)?.palette||[]);
+ const camera=scene.visual?.cameraStyle||scene.visual?.camera||scene.camera||manifest.visualEngine?.cameraStyle||manifest.cameraStyle||(directorSourceSha256?{directorSourceSha256}:"not-declared");
+ const transition=scene.visual?.transitionStyle||scene.transition?.id||scene.transition||manifest.visualEngine?.transitionStyle||(directorSourceSha256?{directorTransitionSourceSha256:directorSourceSha256}:plan.transition);
  return {scene:scene.id,palette:Array.isArray(palette)?palette.map(x=>String(x).toLowerCase()):palette,layout:scene.visual?.composition||scene.composition?.layout||plan.layout,cameraStyle:camera,transition};
 });
 const styleFingerprints={
