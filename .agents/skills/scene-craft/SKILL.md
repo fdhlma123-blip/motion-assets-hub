@@ -65,3 +65,7 @@ These are craft standards, not a visual template. Every project owns its identit
 
 Before delivery, inspect representative frames and the full contact sheet for mobile-safe bounds, hierarchy, Arabic RTL and mixed-direction text integrity, depth separation, caption synchronization and highlighted-word count, cursor uniqueness and target accuracy, transition duration/blur/SFX synchronization, complete cleanup, clipping, jitter, and repeated scene grammar.
 - Distinguish automated checks from human inspection. Keep human QA pending until a person reviews the rendered frames.
+
+
+## Motion Production Director integration
+For new work, follow `.agents/skills/motion-production-director/SKILL.md` as the orchestration entry point. Apply `references/visual-art-direction.md` and `references/motion-choreography.md` from that skill. The selected concept must define scene-specific composition, measured typography bounds, camera language, and transition cleanup; do not create a reusable visual template.
