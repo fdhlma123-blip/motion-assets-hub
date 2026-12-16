@@ -90,7 +90,10 @@ jobs:
           assert "def geometry_qa" in qa_source and "legacy-renderer-output-no-geometry-hook" in qa_source
           assert "typeof window.__projectDirector.getQaGeometry === \"function\"" in renderer
           assert "styleHistoryUpdated" in qa_source and "explicit-workflow-approval" in qa_source
-          print("Production skills, JS/Python syntax, approval-gated style ledger, and optional geometry compatibility validated.")
+          workflow = Path(".github/workflows/render-video.yml").read_text(encoding="utf-8")
+          assert 'COUNT" -eq 0' in workflow and 'SHOULD_RENDER=false' in workflow
+          assert "needs.choose-projects.outputs.should_render == 'true'" in workflow
+          print("Production skills, JS/Python syntax, approval-gated style ledger, optional geometry compatibility, and no-render engine-only routing validated.")
           PY
 
   choose-projects:
