@@ -72,7 +72,7 @@ jobs:
           for name in required_skills:
               p = Path(name)
               assert p.is_file() and p.stat().st_size > 500, f"Missing or incomplete skill: {name}"
-              assert p.read_text(encoding="utf-8").startswith("---\\nname: "), f"Invalid skill frontmatter: {name}"
+              assert p.read_text(encoding="utf-8").splitlines()[:2][0] == "---" and p.read_text(encoding="utf-8").splitlines()[:2][1].startswith("name: "), f"Invalid skill frontmatter: {name}"
           references = [
               ".agents/skills/motion-production-director/references/creative-direction.md",
               ".agents/skills/motion-production-director/references/visual-art-direction.md",
