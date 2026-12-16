@@ -32,6 +32,8 @@ on:
       - "scripts/generate-voiceover.py"
       - "scripts/plan-project.mjs"
       - "scripts/plan-projects.mjs"
+      - "scripts/style-ledger.mjs"
+      - "scripts/test-style-ledger.mjs"
       - "scripts/plan-projects.mjs"
       - "scripts/post-render-qa.py"
       - ".agents/skills/**"
@@ -59,6 +61,9 @@ jobs:
           python -m py_compile scripts/post-render-qa.py
           node --check scripts/plan-project.mjs
           node --check scripts/plan-projects.mjs
+          node --check scripts/style-ledger.mjs
+          node --check scripts/test-style-ledger.mjs
+          node scripts/test-style-ledger.mjs
           node --check scripts/render-video.mjs
           python -m json.tool recent_styles.json > /dev/null
           python - <<'PY'
