@@ -1,0 +1,14 @@
+{
+  "schema": "motion-assets-hub/style-record-v1",
+  "project": "replace-with-project-id",
+  "approvedAt": null,
+  "approvedBy": "explicit-workflow-approval",
+  "humanQaStatus": "human-approved",
+  "styleMetadata": [],
+  "fingerprints": {
+    "palettes": [],
+    "layouts": [],
+    "cameraStyles": [],
+    "transitions": []
+  }
+}
