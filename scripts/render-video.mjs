@@ -86,7 +86,7 @@ for (let i = 0; i < manifest.scenes.length; i++) {
   if (!scene?.id) throw new Error(`Invalid scene module: ${file}`);
   const plan = projectPlan.scenePlans[scene.id];
   if (!plan) throw new Error("Project plan is missing scene " + scene.id);
-  if (!["split-rtl","hero-number","side-card","comparison-strip","minimal-center"].includes(plan.layout)) throw new Error("Unknown layout: " + plan.layout);
+  if (!["split-rtl","hero-number","side-card","comparison-strip","minimal-center"].includes(plan.layout) && directorConfig?.mode !== "bespoke-project-director") throw new Error("Unknown layout: " + plan.layout);
   const rolePlan = plan.elementMotion || {};
   for (const role of ["title","subtitle","cards","icons","shapes","background"]) {
     if (!rolePlan[role]?.enter || !rolePlan[role]?.exit) throw new Error("Missing independent " + role + " motion for " + scene.id);
@@ -162,7 +162,7 @@ for (let si = 0; si < sceneData.length; si++) {
   const rolePlan=entry.plan.elementMotion||{};
   const sceneType=entry.sceneType || entry.scene.sceneType || "modular-reveal";
   const smartScene=SCENE_TYPES.includes(sceneType);
-  const layoutGeometry=getLayoutGeometry(entry.plan.layout,width,height,smartScene?0:(entry.scene.points||[]).length);
+  const layoutGeometry=getLayoutGeometry(entry.visualDirector?"minimal-center":entry.plan.layout,width,height,smartScene?0:(entry.scene.points||[]).length);
   // Smart scenes own the complete composition: reserve a dedicated header band
   // and keep every visual metaphor below it, with a protected caption band.
   if(smartScene){

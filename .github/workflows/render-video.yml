@@ -298,7 +298,7 @@ jobs:
             if((scene.points||[]).some(p=>p.icon))fail("Point-level frozen asset path in "+scene.id);
             const shot=plan.scenePlans[scene.id];
             if(!shot)fail("Project plan missing "+scene.id);
-            if(!layouts.includes(shot.layout))fail("Unsupported layout "+shot.layout);
+            if(!layouts.includes(shot.layout) && manifest.visualEngine?.mode!=="bespoke-project-director")fail("Unsupported layout "+shot.layout);
             for(const role of roles)if(!shot.elementMotion?.[role]?.enter?.type || !shot.elementMotion?.[role]?.exit?.type)fail("Missing independent "+role+" choreography in "+scene.id);
             for(const asset of shot.assets||[])if(!catalogFiles.has(asset.path)||!fs.existsSync(asset.path))fail("Planned asset missing/unindexed: "+asset.path);
             loaded.push({scene,shot});

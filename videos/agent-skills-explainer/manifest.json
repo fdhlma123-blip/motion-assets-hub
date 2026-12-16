@@ -4,6 +4,7 @@
   "description":"محاكاة عمودية لوكيل يقرأ SKILL.md ويستعين بالمراجع والسكريبتات ويجتاز بوابات الفحص. لا يتم توليد TTS؛ يمكن إضافة ملف صوت خارجي لاحقاً.",
   "seed":2026121603,
   "seededComposition":true,
+  "layoutPlanning":"bespoke-scene-composition-identities",
   "format":{"width":1080,"height":1920,"fps":30,"durationMs":30000},
   "language":"ar",
   "sceneDirectory":"scenes",
