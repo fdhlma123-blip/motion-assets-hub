@@ -148,9 +148,14 @@ def audio_qa(video,has_voice,timing):
     result={"present":True}
     if m:
         v=json.loads(m.group(0));lufs=float(v["input_i"]);peak=float(v["input_tp"])
-        result.update({"integratedLufs":lufs,"truePeakDbtp":peak,"loudnessWithinTarget":-16<=lufs<=-12,"truePeakWithinTarget":peak<=-1})
-        if has_voice and not result["loudnessWithinTarget"]:raise RuntimeError("Narration loudness outside -16..-12 LUFS")
-        if has_voice and not result["truePeakWithinTarget"]:raise RuntimeError("True peak exceeds -1 dBTP")
+        target_low,target_high=(-16,-12) if has_voice else (-27,-21)
+        result.update({"integratedLufs":lufs,"truePeakDbtp":peak,"loudnessWithinTarget":target_low<=lufs<=target_high,
+                       "targetLufs":[target_low,target_high],"audioMode":"narration" if has_voice else "sfx-only",
+                       "truePeakWithinTarget":peak<=-1})
+        if not result["loudnessWithinTarget"]:
+            label="Narration" if has_voice else "SFX-only preview"
+            raise RuntimeError(label+" loudness outside "+str(target_low)+".."+str(target_high)+" LUFS")
+        if not result["truePeakWithinTarget"]:raise RuntimeError("True peak exceeds -1 dBTP")
     vd=duration(video);ad=float(aud[0].get("duration") or vd);result.update({"videoDurationSeconds":round(vd,3),"audioDurationSeconds":round(ad,3),"audioVideoDeltaSeconds":round(vd-ad,3)})
     if has_voice and vd+.08<ad:raise RuntimeError("Video ends before full voiceover")
     if has_voice and ad+.08<vd:

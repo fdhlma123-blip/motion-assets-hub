@@ -417,11 +417,18 @@ jobs:
           PROJECT: ${{ matrix.project }}
         run: |
           if [[ "$PROJECT" == "agent-skills-explainer" && ! -f "videos/$PROJECT/voice-timeline.wav" ]]; then
-            echo "SFX-only preview: no external narration to mix."
+            ffmpeg -y -v error -i "videos/$PROJECT/sfx.wav" -af "loudnorm=I=-24:TP=-2:LRA=7:linear=false" -ar 48000 -ac 2 -c:a pcm_s16le "videos/$PROJECT/final-audio.wav"
             exit 0
           fi
-          ffmpeg -y -v error -i "videos/$PROJECT/voice-timeline.wav" -i "videos/$PROJECT/sfx.wav" \
-            -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.16[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-2.0:LRA=7:linear=false[out]" \
+          SFX_INPUT="videos/$PROJECT/sfx.wav"
+          SFX_GAIN="0.16"
+          if [[ "$PROJECT" == "agent-skills-explainer" ]]; then
+            ffmpeg -y -v error -i "videos/$PROJECT/sfx.wav" -af "loudnorm=I=-24:TP=-2:LRA=7:linear=false" -ar 48000 -ac 2 -c:a pcm_s16le "videos/$PROJECT/sfx-normalized.wav"
+            SFX_INPUT="videos/$PROJECT/sfx-normalized.wav"
+            SFX_GAIN="0.45"
+          fi
+          ffmpeg -y -v error -i "videos/$PROJECT/voice-timeline.wav" -i "$SFX_INPUT" \
+            -filter_complex "[0:a]volume=1.0[v];[1:a]volume=$SFX_GAIN[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-2.0:LRA=7:linear=false[out]" \
             -map "[out]" -ar 48000 -ac 2 "videos/$PROJECT/final-audio.wav"
           ffmpeg -hide_banner -i "videos/$PROJECT/final-audio.wav" -af loudnorm=I=-14:TP=-2.0:LRA=7:print_format=json -f null - 2> /tmp/loudness.json
           python3 - <<'PY'
