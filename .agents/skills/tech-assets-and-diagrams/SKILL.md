@@ -1,57 +1,84 @@
 ---
 name: tech-assets-and-diagrams
-description: Real technical logos, product/interface visuals, terminal/code reveals, and animated data-flow diagrams for software, AI, API, and open-source explainer videos.
+description: Authentic, animated software-interface simulations, product marks, technical diagrams, and evidence-led visual explanations for developer tools and digital workflows.
 ---
 
 # Tech Assets and Diagrams
 
-The motion-production-director invokes this skill automatically for technical subjects, including AI tools, open-source projects, APIs, developer tools, and software workflows. Build for the repository's actual Node.js + Playwright renderer, `motion/element-motion.js`, and `catalog.json`. Do not use Python/Pillow as the scene-rendering engine.
+Invoke this skill for technical subjects, software tools, AI workflows, APIs, developer products, and engineering explainers. Build with the repository's actual Node.js + Playwright renderer, project-specific director, motion modules, and catalog. Do not introduce another rendering engine.
 
-## 1. Real icons and logos
+## 1. Verified product identity and asset handling
 
-1. Search `catalog.json` first. Inspect indexed icon, shape, and illustration paths (including the existing illustration collection) and select semantically relevant assets. Confirm each selected path exists.
-2. If an official logo is missing, fetch only the individual official asset needed for this project:
-   - Prefer the project's official brand assets or official GitHub organization/repository avatar.
-   - Simple Icons and Devicon may be used when the exact brand mark is available and their license/brand terms are respected.
-   - Prefer official SVG sources; raster image is acceptable when no usable SVG exists.
-3. Save the asset inside the project's own assets directory, e.g. `videos/<project>/assets/brands/<slug>.svg`, and reference it locally from the project director. Keep a source record containing upstream URL, retrieval date, license/terms status, and attribution in the repository's `SOURCES.md` or project asset notes.
-4. Validate downloaded SVG as well-formed, local, and safe to render. Reject scripts, event-handler attributes, external references, embedded active content, and untrusted data URLs. Preserve original proportions and viewBox.
-5. Never invent a logo, use a generic colored square as a logo stand-in, or substitute emoji for a real product mark. If no trustworthy asset is available, use a clearly labeled text wordmark or a neutral diagram node—not a fake logo—and disclose the limitation.
+1. Inspect catalog.json first. Confirm every selected asset exists and is semantically relevant.
+2. Prefer official product/brand assets and verified source repositories. Preserve source URL, retrieval date, license/terms status, and attribution in SOURCES.md or project asset notes.
+3. Validate SVGs before rendering: reject scripts, event handlers, external references, embedded active content, and unsafe data URLs. Preserve viewBox and proportions.
+4. Never invent logos or imply that an illustrative interface is an actual screenshot. If an official mark cannot be verified, use a clearly identified text wordmark or neutral diagram node and disclose the limitation.
+5. Preserve all existing catalog assets. New assets are additive; never replace or delete existing files.
 
-## 2. Playwright-native technical components
+## 2. No icon-in-a-card tool presentations
 
-Build reusable DOM/SVG components in the project-specific director using the existing Playwright page and renderer lifecycle. Keep components composable and data-driven; do not introduce another renderer.
+- Do not present a software tool as merely a logo placed inside a static card, tile, or icon grid. The tool must be explained through a miniature live simulation of its relevant working interface.
+- A logo may appear as a small identity marker within the simulated environment, but it must not be the main visual content.
+- Choose the interface simulation that matches the tool's actual function. Do not force every tool into the same window frame or layout.
+- Label simulations as illustrative when necessary. Do not fabricate real execution results, repository states, terminal output, screenshots, or performance metrics.
 
-### Tool Cards
-- Use a recognizable product identity, official logo, concise tool name, and one differentiating capability.
-- Distinguish active and inactive tools through hierarchy, not just color: scale/position/contrast/outline and a clear active-state indicator.
-- Keep labels short and legible at the final output dimensions. Avoid a wall of repeated cards.
+## 3. Required interface simulation patterns
 
-### Terminal and Code Reveal
-- Render terminal chrome only when the concept benefits from it. Use realistic monospace typography, controlled line lengths, syntax hierarchy, and staged line/character reveals.
-- Show only meaningful commands, API request/response fragments, configuration keys, or evidence. Never display fabricated terminal output as a real execution result.
-- Use cursor/highlight motion to direct attention. Keep code complementary to narration rather than transcribing it word-for-word.
-- Respect RTL for surrounding Arabic UI while keeping code and paths LTR.
+### Code, Git, and repository workflows
+- Show a compact but recognizable repository explorer/file tree with meaningful folders and filenames.
+- Pair it with a live diff/editor pane: additions and removals should be visually distinct, line numbers stable, and the change should reveal progressively.
+- Use one stable animated cursor only. It may select a file, move to a line, highlight a change, or trigger a commit/push action; never show multiple competing pointers.
+- Depict Git actions as a causal sequence (edit → diff/stage → commit → push), with branches/remotes represented accurately. A push is not the same as a successful workflow run.
+- Keep code/path content LTR and surrounding Arabic explanation RTL. Use realistic short snippets, not walls of tiny code.
 
-### Animated SVG Data-Flow Connectors
-- Draw connectors as SVG paths between real component nodes.
-- Animate path reveal with `stroke-dasharray` / `stroke-dashoffset`, then move a small pulse/marker along the path when it clarifies direction.
-- Show directionality, labels, request/response distinctions, and state changes. Avoid crossing connectors and ambiguous arrowheads.
-- Keep connector animation synchronized with the node activation and narration timeline.
+### Video editing and rendering tools
+- Show a genuine timeline metaphor with tracks, clips, frame thumbnails, time ruler, and a visible Playhead moving across the sequence.
+- The Playhead must advance continuously in sync with narration/event being explained. Highlight the active clip or render stage as it is reached.
+- Depict render progress and output creation as separate states. Do not imply an MP4 exists before the render/output stage completes.
+- When useful, show a preview monitor with the current frame and a compact export/status region. Keep the timeline readable at final mobile dimensions.
 
-## 3. Entrance, focus, and exit choreography
+### Design and image tools
+- Use a visible transparency grid where relevant, a selected-object bounding frame with corner/edge handles, and clear transform or layer feedback.
+- Demonstrate an actual edit operation (select, resize, move, mask, or adjust) rather than showing a static logo.
+- Use a Before/After comparison with a controlled wipe or slider reveal. Preserve identical framing so the change is attributable to the operation.
+- Distinguish transparency from a white background; do not use a checkerboard as decoration when transparency is not relevant.
 
-- Use the existing `motion/element-motion.js` API (`getElementMotion`) and the renderer's established role/elapsed-time conventions. Inspect the current signature before use; do not reimplement it.
-- Sequence tool entrances with staggered position/scale/opacity/blur or mask properties. Do not reveal all tools simultaneously with flat fades.
-- During narration about one tool, focus the camera/framing on that active tool or node. Increase its visual prominence and reduce inactive tools' opacity/contrast (keep them discernible, not invisible).
-- Use a controlled focus transition (pan/zoom/crop or layout reflow) that does not clip labels or connectors. Restore the full system view when explaining relationships.
-- Exit supporting tools faster than their entrance sequence when the narrative moves on, clearing the composition for the next idea.
-- Vary the camera and layout according to the concept; do not impose the same tool-card grid on every technical video.
+### Audio and voice tools
+- Show a microphone or recording input with live waveform/level-meter motion driven by actual measured audio energy.
+- Waveform amplitude and meter response must be derived from the real narration/mix RMS envelope when available, not an arbitrary oscillator.
+- Show recording, processing, and final waveform as distinct states. Keep speech intelligible and do not imply that a synthetic visualization is a measured waveform.
 
-## 4. Evidence and quality controls
+### Browser automation and Playwright
+- Simulate a browser viewport with a recognizable page structure, focused target, cursor movement, and explicit interaction states.
+- Show navigation, locator/target selection, click/fill, and resulting page state in causal order.
+- Use realistic interface controls and concise visible content. Do not invent successful automation outcomes unless explicitly presented as an illustrative scenario.
 
-- Use actual official product names and marks. Distinguish an illustrative UI mockup from a real screenshot or executed result.
-- Validate all local asset paths and source records before rendering.
-- Verify SVG and code text contrast, safe margins, readable code size, and connector endpoints in the final Contact Sheet.
-- Keep technical diagrams semantically accurate: request/response, authentication, tool invocation, data direction, and control flow must not be visually reversed.
-- Do not claim a logo is official or a license is permissive unless verified from its source.
+### FFmpeg and media pipeline
+- Show an actual command-line/export context with a concise FFmpeg command, input/output relationship, progress or frame-processing visualization, and a resulting MP4 file only after completion.
+- Distinguish source frames, audio input, encoding, and final container output. Use accurate labels and directionality.
+
+## 4. Connected tool constellation for the opening
+
+- For an opening that introduces multiple tools, gather their verified marks into a single dynamic, connected constellation rather than a row of static icon cards.
+- Animate marks into the scene with distinct but coordinated trajectories, then settle them into a meaningful network, orbital, or grid arrangement connected by luminous paths.
+- Give each node a clear role label (for example: repository, orchestration, browser automation, encoding) and make data/control relationships and direction unambiguous.
+- Keep role labels large enough for mobile viewing. Use no more nodes than the story can explain in the opening.
+- Glow is a material/lighting choice, not a fixed neon palette requirement. Match paths, nodes, and background treatment to the selected project's identity.
+- Avoid connector crossings, decorative network noise, and arbitrary arrangements that imply relationships that do not exist.
+
+## 5. DOM/SVG implementation and motion
+
+- Build components in the project-specific director using the existing Playwright page lifecycle. Keep components composable and data-driven.
+- Inspect current renderer and motion/element-motion.js signatures before use. Use getElementMotion and established role/elapsed-time conventions where applicable; do not invent a parallel motion runtime.
+- Use SVG paths for connectors. Animate path reveal with stroke-dasharray / stroke-dashoffset; move a small pulse marker along the path only when it clarifies direction.
+- Sequence interface actions to narration: focus → cursor approach → hover/press → state change → confirmation. Use restrained micro-feedback.
+- Keep the active tool/interface prominent while the rest of the system remains discernible. Restore the full workflow view when explaining relationships.
+- Respect clipping, z-order, safe margins, RTL/LTR isolation, and text contrast. Do not place critical labels over moving particles or blurred forms.
+
+## 6. Technical truth and quality controls
+
+- Ensure data flow, request/response, branch/remote behavior, automation state, timeline progression, audio energy, and encoding stages are semantically accurate.
+- Distinguish mock UI from real screenshots and illustrative sequences from actual execution evidence.
+- Never fabricate command output, success indicators, metrics, filenames, or product capabilities.
+- Verify asset paths, licensing/source records, SVG safety, interface legibility, cursor count, Playhead progression, waveform source, connector endpoints, and Before/After alignment in the final contact sheet.
+- Automated QA cannot establish that an interface simulation is factually faithful; flag uncertain details for human review.
