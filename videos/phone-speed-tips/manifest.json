@@ -1,0 +1,38 @@
+{
+  "project": "phone-speed-tips",
+  "title": "ثلاثة أخطاء تجعل هاتفك بطيئاً",
+  "description": "فيديو عمودي قصير يشرح ثلاثة أسباب شائعة لبطء الهاتف وحلولها.",
+  "seed": 20261227,
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "language": "ar",
+  "typography": {"fontFamily":"IBM Plex Sans Arabic","direction":"rtl","lineHeight":1.45,"letterSpacing":0},
+  "scenes": ["scenes/01-hook.js","scenes/02-storage.js","scenes/03-background-apps.js","scenes/04-updates.js","scenes/05-outro.js"],
+  "visualEngine": {
+    "mode": "bespoke-project-director",
+    "director": "director.js",
+    "identity": "phone-speed-signal-lab-v1",
+    "cameraStyle": "parallax-instrument-camera-v1",
+    "transitionStyle": "cobalt-metal-micro-sweep-v1",
+    "assets": []
+  },
+  "audio": {
+    "sampleRate":48000,"channels":2,"masterGain":0.72,
+    "generated":{"wav":"sfx.wav","aac":"sfx.aac","mixWav":"final-audio.wav","voiceWav":"voice-timeline.wav"},
+    "events":[
+      {"id":"hook-sweep","atMs":280,"type":"whoosh","gain":0.46},
+      {"id":"speed-pop","atMs":1450,"type":"pop","gain":0.42},
+      {"id":"storage-click","atMs":5350,"type":"click","gain":0.44},
+      {"id":"storage-sweep","atMs":7000,"type":"whoosh","gain":0.34},
+      {"id":"apps-click-1","atMs":10100,"type":"click","gain":0.42},
+      {"id":"apps-click-2","atMs":11200,"type":"click","gain":0.42},
+      {"id":"apps-click-3","atMs":12300,"type":"pop","gain":0.38},
+      {"id":"update-sweep","atMs":15100,"type":"whoosh","gain":0.36},
+      {"id":"update-check","atMs":17300,"type":"chime","gain":0.30},
+      {"id":"outro-impact","atMs":20200,"type":"pop","gain":0.40},
+      {"id":"outro-sheen","atMs":21800,"type":"whoosh","gain":0.28}
+    ],
+    "timeline":{"mode":"generated-voice-driven","fps":30,"preserveNarration":true,"breathFrames":9,"ctaHoldFramesAfterSpeech":21}
+  },
+  "validation":{"approve_style":false,"humanQaStatus":"pending-human-qa","voiceoverGeneration":true},
+  "seededComposition":true
+}

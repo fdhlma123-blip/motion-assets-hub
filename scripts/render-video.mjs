@@ -123,6 +123,17 @@ fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 await page.setContent('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18}canvas{display:block;width:100%;height:100%;overflow:hidden}</style></head><body><canvas id="stage" width="' + width + '" height="' + height + '"></canvas></body></html>');
+let typographyAudit = null;
+if (manifest.typography?.fontFamily) {
+  const family = String(manifest.typography.fontFamily);
+  typographyAudit = await page.evaluate(async (fontFamily) => {
+    const descriptor = '700 64px "' + fontFamily + '"';
+    await document.fonts.load(descriptor);
+    await document.fonts.ready;
+    return {fontFamily, ready:document.fonts.status === "loaded", available:document.fonts.check(descriptor)};
+  }, family);
+  if (!typographyAudit.available) throw new Error("Requested typography font did not load: " + family);
+}
 if (directorFile) {
   await page.addScriptTag({path:directorFile});
   const loadedDirector = await page.evaluate(() => window.__projectDirector?.id || null);
@@ -574,6 +585,7 @@ fs.writeFileSync(path.join(projectRoot,"visual-qa.json"),JSON.stringify({
   projectIdentity:projectPlan.identity,
   geometryAudit:{available:geometrySamples.length>0,sampleCount:geometrySamples.length,samples:geometrySamples},
   visualDirector:directorConfig ? {identity:directorConfig.identity,mode:directorConfig.mode,file:directorConfig.director} : null,
+  typographyAudit,
   sceneTypeAudit,
   humanQaStatus:"pending-human-qa",
   checks:{geometryAvailable:geometrySamples.length>0,rtlApplied:true,globalFrameClip:true,horizontalSafeMargin:0.075,safeMargins:true,noOverlap:sceneData.every(x=>x.visualDirector||SCENE_TYPES.includes(x.sceneType)),smartSceneLayerIsolation:layoutAudit.every(x=>x.visualDirector ? (!x.legacyCardLayerRendered&&x.cards===0) : (x.compositionMode!=="smart-scene-exclusive"||(x.legacyCardLayerRendered===false&&x.duplicatePointTextLayer===false&&x.cards===0))),smartSceneHeaderVisualSeparation:true,comparisonSidesHaveDistinctPayloads:true,humanVisualInspectionRequired:true,titleMaxLines:3,subtitleMaxLines:3,edgeStripeRemoved:true,contrastAdaptive:true,adaptiveSubtitleContrast:true,contactSheetGenerated:true,sceneScopedMotion:true,independentElementMotion:true,independentEntranceExit:true,perElementMotionVariants:true,smartSceneTypes:true,adjacentShotVariety:true,distinctStructuralLayouts:new Set(layoutAudit.map(x=>x.layout)).size===layoutAudit.length,projectIdentityUnique:true,customDirectorActive:!directorConfig||(layoutAudit.every(x=>x.compositionMode==="bespoke-project-director"&&x.visualDirector===directorConfig.identity)),distinctCustomCompositions:!directorConfig||new Set(layoutAudit.map(x=>x.layout)).size===sceneData.length,proceduralSceneBackgrounds:!directorConfig||sceneData.every(x=>x.scene.visual?.style&&x.scene.visual?.palette?.length>=3),oneProjectPerRender:true},

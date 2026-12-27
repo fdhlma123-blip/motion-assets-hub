@@ -27,3 +27,6 @@ repository's own LICENSE, NOTICE, and attribution files are retained when presen
 - Product-story SFX are synthesized at render time by `scripts/generate-sfx.py` using Python's standard-library waveform generation and FFmpeg AAC encoding.
 - No third-party recordings, samples, or bundled audio packs are used; the whoosh, pop, and closing chime are original mathematical syntheses.
 - Output: stereo PCM WAV at 48 kHz plus an AAC preview/master; the final MP4 audio stream is AAC at 48 kHz.
+
+## Project-specific typography
+- Arabic typeface: [IBM Plex](https://github.com/IBM/plex) — SIL Open Font License 1.1; installed in GitHub Actions from the Ubuntu `fonts-ibm-plex` package and loaded by Chromium before frame rendering. Preserve the upstream OFL license and copyright notices when redistributing font files.

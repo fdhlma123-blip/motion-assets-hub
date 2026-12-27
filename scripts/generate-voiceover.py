@@ -14,8 +14,8 @@ if not re.fullmatch(r"[A-Za-z0-9._-]+", ARGS.project):
     raise SystemExit("Invalid project name")
 ROOT = Path("videos") / ARGS.project
 RATE, CHANNELS, FPS = 48000, 2, 30
-BREATH_FRAMES = 5                 # 166.7 ms between spoken scenes
-CTA_HOLD_FRAMES = 21              # 700 ms after the final spoken word
+BREATH_FRAMES = None
+CTA_HOLD_FRAMES = None
 VOICE = "ar-SA-HamedNeural"
 
 def run(args):
@@ -54,6 +54,10 @@ def replace_caption_times(source, speech_seconds, scene_seconds, rel):
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+BREATH_FRAMES = int(manifest.get("audio", {}).get("timeline", {}).get("breathFrames", 5))
+CTA_HOLD_FRAMES = int(manifest.get("audio", {}).get("timeline", {}).get("ctaHoldFramesAfterSpeech", 21))
+if not 1 <= BREATH_FRAMES <= 24 or not 12 <= CTA_HOLD_FRAMES <= 36:
+    raise SystemExit("Breath/CTA frame settings are outside safe limits")
 scene_records, voice_parts = [], []
 cursor_ms = 0
 
@@ -98,6 +102,7 @@ with tempfile.TemporaryDirectory() as td:
         start_ms = cursor_ms
         scene_records.append({
             "scene":Path(rel).stem,
+            "narration":narration,
             "defaultDurationMs":default_ms,
             "sourceAudioDurationSeconds":round(source_seconds,6),
             "speechAudioDurationSeconds":round(speech_seconds,6),
@@ -156,7 +161,7 @@ manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",e
     "voice":VOICE,"sampleRate":RATE,"channels":CHANNELS,"fps":FPS,
     "timelineDurationMs":cursor_ms,"voiceTimelineDurationSeconds":round(voice_duration,6),
     "scenes":scene_records,
-    "policy":{"timeStretch":False,"audioTrim":False,"preserveAllSpeech":True,"sceneDurationSource":"decoded speech duration","ctaHoldAfterLastSpeechMs":700}
+    "policy":{"timeStretch":False,"audioTrim":False,"preserveAllSpeech":True,"sceneDurationSource":"decoded speech duration","breathFrames":BREATH_FRAMES,"breathMs":round(BREATH_FRAMES/FPS*1000),"ctaHoldAfterLastSpeechMs":round(CTA_HOLD_FRAMES/FPS*1000)}
 },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({"sceneCount":len(scene_records),"durationSeconds":round(voice_duration,3),
                   "voiceOutput":str(voice_output),"timingLog":str(ROOT/"voiceover-timing.json"),
