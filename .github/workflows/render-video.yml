@@ -139,7 +139,9 @@ jobs:
               SHOULD_RENDER=false
             else
               PROJECT="$(printf "%s\n" "$PROJECTS" | head -n1)"
-              if [[ "$PROJECT" == "agent-skills-explainer" ]]; then
+              if [[ "$PROJECT" == "idea-factory-promo" ]]; then
+                MATRIX='[{"project":"idea-factory-promo","aspect":"9:16","artifact_aspect":"9-16"}]'
+              elif [[ "$PROJECT" == "agent-skills-explainer" ]]; then
                 MATRIX='[{"project":"agent-skills-explainer","aspect":"9:16","artifact_aspect":"9-16"}]'
               elif [[ "$PROJECT" == "test-ai-pipeline-demo" ]]; then
                 MATRIX='[{"project":"test-ai-pipeline-demo","aspect":"9:16","artifact_aspect":"9-16"}]'
