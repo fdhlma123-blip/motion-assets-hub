@@ -429,7 +429,7 @@ jobs:
           SFX_GAIN="0.16"
           TARGET_LUFS="-14"
           MASTER_GAIN="1.0"
-          if [[ "$PROJECT" == "phone-speed-tips" ]]; then SFX_GAIN="0.20"; TARGET_LUFS="-14.2"; MASTER_GAIN="1.09"; fi
+          if [[ "$PROJECT" == "phone-speed-tips" ]]; then SFX_GAIN="0.20"; TARGET_LUFS="-14.2"; MASTER_GAIN="1.075"; fi
           if [[ "$PROJECT" == "agent-skills-explainer" ]]; then
             ffmpeg -y -v error -i "videos/$PROJECT/sfx.wav" -af "loudnorm=I=-24:TP=-2:LRA=7:linear=false" -ar 48000 -ac 2 -c:a pcm_s16le "videos/$PROJECT/sfx-normalized.wav"
             SFX_INPUT="videos/$PROJECT/sfx-normalized.wav"
