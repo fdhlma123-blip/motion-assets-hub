@@ -1,0 +1,20 @@
+{
+  "name": "motion-assets-hub-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion renderer for the Idea Factory Arabic promo",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "render:idea-factory": "remotion render src/index.ts IdeaFactoryPromo out/idea-factory-promo.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.7.0"
+  }
+}
