@@ -34,7 +34,38 @@
       "mixWav": "final-audio.wav",
       "voiceWav": "voice-timeline.wav"
     },
-    "events": [],
+    "events": [
+      {
+        "id": "spark",
+        "atMs": 300,
+        "type": "chime",
+        "gain": 0.65
+      },
+      {
+        "id": "script",
+        "atMs": 4200,
+        "type": "whoosh",
+        "gain": 0.55
+      },
+      {
+        "id": "design",
+        "atMs": 8200,
+        "type": "pop",
+        "gain": 0.5
+      },
+      {
+        "id": "edit",
+        "atMs": 12200,
+        "type": "whoosh",
+        "gain": 0.55
+      },
+      {
+        "id": "brand",
+        "atMs": 16200,
+        "type": "chime",
+        "gain": 0.6
+      }
+    ],
     "timeline": {
       "mode": "generated-voice-driven",
       "fps": 30,
