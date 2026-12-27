@@ -1,7 +1,7 @@
 {
   "project": "idea-factory-promo",
   "title": "مصنع الأفكار المتحرك",
-  "seed": 20261230,
+  "seed": 20261231,
   "format": {
     "width": 1080,
     "height": 1920,
@@ -79,5 +79,3 @@
   },
   "seededComposition": true
 }
-
-
