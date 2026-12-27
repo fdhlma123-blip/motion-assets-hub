@@ -358,13 +358,13 @@ jobs:
           NODE
 
       - name: Install Arabic voice generator
-        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo'
+        if: matrix.project == 'idea-factory-promo' || matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo'
         run: |
           python3 -m pip install --user --break-system-packages edge-tts
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Generate Arabic narration and audio-driven scene timeline
-        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo'
+        if: matrix.project == 'idea-factory-promo' || matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo'
         env:
           PROJECT: ${{ matrix.project }}
         run: |
@@ -414,7 +414,7 @@ jobs:
           fi
 
       - name: Mix complete narration with generated SFX and validate loudness
-        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo' || matrix.project == 'agent-skills-explainer'
+        if: matrix.project == 'idea-factory-promo' || matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo' || matrix.project == 'agent-skills-explainer'
         env:
           PROJECT: ${{ matrix.project }}
         run: |
@@ -470,7 +470,7 @@ jobs:
           fi
 
       - name: Verify final audio/video timeline
-        if: matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo' || matrix.project == 'agent-skills-explainer'
+        if: matrix.project == 'idea-factory-promo' || matrix.project == 'agent-cognition-lab' || matrix.project == 'test-ai-pipeline-demo' || matrix.project == 'agent-skills-explainer'
         env:
           PROJECT: ${{ matrix.project }}
         run: |
