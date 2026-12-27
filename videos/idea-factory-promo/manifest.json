@@ -19,8 +19,8 @@
   "visualEngine": {
     "mode": "bespoke-project-director",
     "director": "director.js",
-    "identity": "copper-idea-factory-v1",
-    "cameraStyle": "orbit-to-assembly-v1",
+    "identity": "copper-idea-factory-v2",
+    "cameraStyle": "panel-assembly-v2",
     "transitionStyle": "copper-shape-match-v1",
     "assets": []
   },
