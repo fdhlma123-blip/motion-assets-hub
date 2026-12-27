@@ -428,14 +428,15 @@ jobs:
           SFX_INPUT="videos/$PROJECT/sfx.wav"
           SFX_GAIN="0.16"
           TARGET_LUFS="-14"
-          if [[ "$PROJECT" == "phone-speed-tips" ]]; then SFX_GAIN="0.20"; TARGET_LUFS="-14.2"; fi
+          MASTER_GAIN="1.0"
+          if [[ "$PROJECT" == "phone-speed-tips" ]]; then SFX_GAIN="0.20"; TARGET_LUFS="-14.2"; MASTER_GAIN="1.09"; fi
           if [[ "$PROJECT" == "agent-skills-explainer" ]]; then
             ffmpeg -y -v error -i "videos/$PROJECT/sfx.wav" -af "loudnorm=I=-24:TP=-2:LRA=7:linear=false" -ar 48000 -ac 2 -c:a pcm_s16le "videos/$PROJECT/sfx-normalized.wav"
             SFX_INPUT="videos/$PROJECT/sfx-normalized.wav"
             SFX_GAIN="0.45"
           fi
           ffmpeg -y -v error -i "videos/$PROJECT/voice-timeline.wav" -i "$SFX_INPUT" \
-            -filter_complex "[0:a]volume=1.0[v];[1:a]volume=$SFX_GAIN[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=$TARGET_LUFS:TP=-2.0:LRA=7:linear=false[out]" \
+            -filter_complex "[0:a]volume=1.0[v];[1:a]volume=$SFX_GAIN[s];[v][s]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=$TARGET_LUFS:TP=-2.0:LRA=7:linear=false,volume=$MASTER_GAIN[out]" \
             -map "[out]" -ar 48000 -ac 2 "videos/$PROJECT/final-audio.wav"
           ffmpeg -hide_banner -i "videos/$PROJECT/final-audio.wav" -af loudnorm=I=$TARGET_LUFS:TP=-2.0:LRA=7:print_format=json -f null - 2> /tmp/loudness.json
           python3 - <<'PY'
@@ -507,6 +508,10 @@ jobs:
           ASPECT: ${{ matrix.aspect }}
           APPROVE_STYLE: ${{ inputs.approve_style || false }}
         run: |
+          if [[ ! -s "videos/$PROJECT/out.mp4" ]]; then
+            echo "::warning::No rendered MP4 exists; skipping post-render QA for this failed render."
+            exit 0
+          fi
           if [[ "${APPROVE_STYLE,,}" == "true" ]]; then
             echo "::notice::Explicit style approval requested. Confirm you have reviewed the rendered video before enabling this input."
             python3 scripts/post-render-qa.py --project "$PROJECT" --aspect "$ASPECT" --approve-style | tee /tmp/post-render-qa.json

@@ -6,5 +6,5 @@ export default {
   durationMs:4700,
   captions:[{text:"أولاً: ترك التخزين ممتلئاً فوق 90% يخنق سرعة النظام.",start:0.04,end:0.96}],
   language:"ar",
-  visual:{composition:"storage-capacity-drain",style:"titanium-storage-meter",palette:["#0E1520","#F5B74F","#388BFF"]}
+  visual:{composition:"storage-capacity-drain",style:"titanium-storage-meter",palette:["#0E1520","#F5B74F","#6E7785"]}
 };

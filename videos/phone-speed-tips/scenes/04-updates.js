@@ -6,5 +6,5 @@ export default {
   durationMs:4500,
   captions:[{text:"وثالثاً: تأجيل التحديثات يحرمك من إصلاحات الأداء والأمان.",start:0.04,end:0.96}],
   language:"ar",
-  visual:{composition:"rtl-update-orbit-check",style:"rotating-system-update",palette:["#0E1520","#388BFF","#F5B74F"]}
+  visual:{composition:"rtl-update-orbit-check",style:"rotating-system-update",palette:["#0E1520","#388BFF","#94A3B8"]}
 };
