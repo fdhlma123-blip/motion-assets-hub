@@ -65,18 +65,26 @@
     rounded(c,x+inset+innerW-fillW,y+inset,fillW,bh-inset*2,23,grad);
     for(let i=0;i<18;i++){const q=(i/18+t*.28)%1,px=x+bw*.5+Math.sin(q*9+i)*bw*.43,py=y-55-Math.abs(Math.sin(q*Math.PI))*110;c.globalAlpha=(1-q)*.48;circle(c,px,py,2+(i%3),C.gold);c.globalAlpha=1;}
     const edge=x+inset+innerW-fillW;line(c,edge,y-18,edge,y+bh+18,C.white,4,.55);
+    // A soft scanning beacon keeps the storage interface alive after the capacity change completes.
+    const scanX=x+inset+((t*165)%(innerW-30));
+    c.save();
+    c.globalAlpha=.62;
+    line(c,scanX,y+inset+8,scanX,y+bh-inset-8,C.white,8,.38);
+    circle(c,scanX,y+bh/2,22,"rgba(56,139,255,.16)",C.blue,3);
+    c.restore();
   }
   function appCard(c,y,index,t){
-    const x=150,w=780,h=158,top=y-h/2,off=Easing.cubic(clamp((t-index*.62)/.62)),isOn=1-off;
+    const yy=y+Math.sin(t*1.7+index*1.2)*9;
+    const x=150,w=780,h=158,top=yy-h/2,off=Easing.cubic(clamp((t-index*.62)/.62)),isOn=1-off;
     rounded(c,x,top,w,h,28,"rgba(22,35,53,.86)","rgba(110,119,133,.72)",3);
-    c.save();c.translate(x+115,y);
+    c.save();c.translate(x+115,yy);
     if(index===0){circle(c,0,0,34,null,C.blue,7);line(c,-18,0,18,0,C.blue,7);line(c,0,-18,0,18,C.blue,7);}
     else if(index===1){rounded(c,-33,-33,66,66,17,"rgba(245,183,79,.15)",C.gold,5);line(c,-19,10,0,-13,C.gold,6);line(c,0,-13,20,10,C.gold,6);}
     else{circle(c,0,0,34,"rgba(56,139,255,.18)",C.blue,5);circle(c,0,0,13,C.blue);}
     c.restore();
-    const tx=x+w-210,ty=y-34,tw=122,th=68;rounded(c,tx,ty,tw,th,34,isOn>.5?C.blue:C.titanium);
+    const tx=x+w-210,ty=yy-34,tw=122,th=68;rounded(c,tx,ty,tw,th,34,isOn>.5?C.blue:C.titanium);
     circle(c,lerp(tx+34,tx+tw-34,isOn),ty+th/2,25,C.white);
-    c.globalAlpha=.22+.18*Math.sin(t*3+index);circle(c,x+w/2,y,18,C.blue);c.globalAlpha=1;
+    c.globalAlpha=.22+.18*Math.sin(t*3+index);circle(c,x+w/2,yy,18,C.blue);c.globalAlpha=1;
   }
   function appSwitchboard(c,t){appCard(c,820,0,t);appCard(c,1050,1,t);appCard(c,1280,2,t);}
   function updateVisual(c,t){

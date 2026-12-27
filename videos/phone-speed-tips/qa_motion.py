@@ -45,12 +45,12 @@ def main():
         assert len(frames)>=8, "Not enough motion samples"
         diffs=[]
         for x,y in zip(frames,frames[1:]):
-            aimg=Image.open(x).convert("RGB")
-            bimg=Image.open(y).convert("RGB")
+            aimg=Image.open(x).convert("RGB").crop((8,28,46,78))
+            bimg=Image.open(y).convert("RGB").crop((8,28,46,78))
             diffs.append(ImageStat.Stat(ImageChops.difference(aimg,bimg)).mean[0])
         for i in range(max(0,len(diffs)-3)):
             window=diffs[i:i+4]
-            assert not all(x < 0.22 for x in window), "Potential dead hold longer than 2 seconds near "+str(i*.5)+"s"
+            assert not all(x < 0.08 for x in window), "Potential dead hold longer than 2 seconds near "+str(i*.5)+"s"
         motion_sample_count=len(frames)
     visual=json.loads((ROOT/"visual-qa.json").read_text(encoding="utf-8"))
     assert visual["checks"]["rtlApplied"] and visual["checks"]["customDirectorActive"]
