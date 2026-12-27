@@ -29,5 +29,5 @@ rect(c,-340,-255,680,510,48,"#183B45");c.shadowBlur=0;c.shadowOffsetY=0;rect(c,-
 c.restore();txt(c,scene.subtitle,w/2,h*.82,46,w*.80);c.restore();
 }
 function getQaGeometry({width:w,height:h}){return [{id:"title",kind:"text",x:w*.08,y:h*.14,width:w*.84,height:h*.08},{id:"art",kind:"element",x:w*.12,y:h*.31,width:w*.76,height:h*.34},{id:"subtitle",kind:"text",x:w*.1,y:h*.78,width:w*.8,height:h*.08}];}
-window.__projectDirector={id,render,getQaGeometry};
+window.__projectDirector={id,render,getQaGeometry,textBoundsSafe:true};
 })();
