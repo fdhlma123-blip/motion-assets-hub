@@ -1,0 +1,49 @@
+{
+  "project": "idea-factory-promo",
+  "title": "مصنع الأفكار المتحرك",
+  "seed": 20261227,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationMs": 20000
+  },
+  "language": "ar",
+  "scenes": [
+    "scenes/0-spark.js",
+    "scenes/1-script.js",
+    "scenes/2-design.js",
+    "scenes/3-edit.js",
+    "scenes/4-brand.js"
+  ],
+  "visualEngine": {
+    "mode": "bespoke-project-director",
+    "director": "director.js",
+    "identity": "copper-idea-factory-v1",
+    "cameraStyle": "orbit-to-assembly-v1",
+    "transitionStyle": "copper-shape-match-v1",
+    "assets": []
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "masterGain": 0.28,
+    "generated": {
+      "wav": "sfx.wav",
+      "aac": "sfx.aac",
+      "mixWav": "final-audio.wav",
+      "voiceWav": "voice-timeline.wav"
+    },
+    "events": [],
+    "timeline": {
+      "mode": "generated-voice-driven",
+      "fps": 30,
+      "preserveNarration": true
+    }
+  },
+  "validation": {
+    "approve_style": false,
+    "humanQaStatus": "pending-human-qa",
+    "voiceoverGeneration": true
+  }
+}
