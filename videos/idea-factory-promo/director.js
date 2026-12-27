@@ -1,7 +1,9 @@
 (() => {
 const id="copper-idea-factory-v1", copper="#C98755", ivory="#F5E9D6";
 const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-clamp(x),3);
-function text(c,s,x,y,size,color=ivory){c.save();c.direction="rtl";c.textAlign="center";c.textBaseline="middle";c.font="700 "+size+'px "Noto Sans Arabic",sans-serif';c.fillStyle=color;c.fillText(s,x,y);c.restore();}
+// SCREEN_LANGUAGE_ARABIC_ENGLISH_TOOLS_ONLY
+function textBoundsSafe(c,s,size,maxWidth){let n=size;while(n>18){c.font="700 "+n+'px "Noto Sans Arabic",sans-serif';if(c.measureText(s).width<=maxWidth)break;n--;}return n;}
+function text(c,s,x,y,size,color=ivory){c.save();c.direction="rtl";c.textAlign="center";c.textBaseline="middle";const fitted=textBoundsSafe(c,s,size,typeof c.canvas.width==="number" && x>0 ? Math.min(c.canvas.width-160,2*Math.min(x,c.canvas.width-x)-40) : 520);c.font="700 "+fitted+'px "Noto Sans Arabic",sans-serif';c.fillStyle=color;c.fillText(s,x,y);c.restore();}
 function poly(c,pts,fill){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();}
 function render({ctx:c,width:w,height:h,t,scene,sceneIndex:i=0}){
 const p=ease(t/.45),cx=w/2,cy=h*.47;
