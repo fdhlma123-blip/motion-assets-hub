@@ -1,0 +1,68 @@
+name: Render Remotion Idea Factory Promo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths:
+      - "src/**"
+      - "package.json"
+      - "tsconfig.json"
+      - "remotion.config.ts"
+      - ".github/workflows/render-remotion-promo.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript validation
+        run: npm run typecheck
+
+      - name: Render 1080x1920 H.264 video
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts IdeaFactoryPromo out/idea-factory-promo.mp4 \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --image-format=png
+
+      - name: Verify MP4 metadata and duration
+        run: |
+          ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate -show_entries format=duration,size -of json out/idea-factory-promo.mp4 | tee out/video-metadata.json
+          python - <<'PY'
+          import json
+          d=json.load(open("out/video-metadata.json"))
+          v=next(x for x in d["streams"] if x.get("codec_name")=="h264")
+          assert (v["width"],v["height"],v["pix_fmt"],v["r_frame_rate"])==(1080,1920,"yuv420p","30/1"),v
+          duration=float(d["format"]["duration"])
+          assert 19.45 <= duration <= 19.60, duration
+          assert int(d["format"]["size"]) > 100_000
+          print("Verified:", duration, "seconds; H.264 1080x1920 30fps yuv420p")
+          PY
+
+      - name: Upload MP4 and metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: idea-factory-promo-remotion-1080x1920
+          path: |
+            out/idea-factory-promo.mp4
+            out/video-metadata.json
+          if-no-files-found: error
+          retention-days: 30
