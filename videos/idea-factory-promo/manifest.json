@@ -45,5 +45,6 @@
     "approve_style": false,
     "humanQaStatus": "pending-human-qa",
     "voiceoverGeneration": true
-  }
+  },
+  "seededComposition": true
 }
