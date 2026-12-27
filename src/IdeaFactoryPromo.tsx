@@ -344,3 +344,5 @@ export const IdeaFactoryPromo: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// The CI workflow validates the final MP4 stream metadata after rendering.
