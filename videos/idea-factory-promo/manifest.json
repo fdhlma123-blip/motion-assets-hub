@@ -19,9 +19,9 @@
   "visualEngine": {
     "mode": "bespoke-project-director",
     "director": "director.js",
-    "identity": "copper-idea-factory-v2",
-    "cameraStyle": "panel-assembly-v2",
-    "transitionStyle": "copper-shape-match-v1",
+    "identity": "idea-factory-morph-v3",
+    "cameraStyle": "cobalt-depth-v3",
+    "transitionStyle": "preview-motion-v3",
     "assets": []
   },
   "audio": {
@@ -79,4 +79,5 @@
   },
   "seededComposition": true
 }
+
 
