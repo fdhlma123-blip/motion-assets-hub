@@ -1,3 +1,4 @@
+// SCREEN_LANGUAGE_ARABIC_ENGLISH_TOOLS_ONLY
 (() => {
 const id="copper-idea-factory-v2", gold="#C98755", ivory="#F5E9D6", dark="#09252E", mid="#24515A";
 const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)};
