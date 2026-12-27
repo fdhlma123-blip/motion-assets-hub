@@ -1,0 +1,59 @@
+name: One sentence promo
+on:
+  push:
+    branches: [feat/one-sentence-promo]
+    paths: ['.github/workflows/one-sentence-promo.yml']
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare isolated Remotion project
+        run: |
+          mkdir -p /tmp/promo
+          cd /tmp/promo
+          npm init -y
+          npm install remotion @remotion/cli @remotion/renderer react react-dom
+          mkdir -p public
+          cat > index.jsx <<'EOF'
+          import React from 'react';
+          import {registerRoot,Composition,AbsoluteFill,useCurrentFrame,interpolate,spring,useVideoConfig,Audio,staticFile} from 'remotion';
+          const clamp=(x,a,b,c,d)=>interpolate(x,[a,b],[c,d],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+          const Film=()=>{
+            const f=useCurrentFrame();const {fps}=useVideoConfig();
+            const s=Math.min(2,Math.floor(f/150));const t=f-s*150;
+            const p=spring({frame:t,fps,config:{damping:15}});
+            const title=['فكرة واحدة','تتحول إلى تصميم','فيديو متكامل'][s];
+            const sub=['اكتب ما تتخيله','نصوص • أشكال • حركة','منتج من جملة'][s];
+            return <AbsoluteFill style={{background:'#0E1520',color:'white',fontFamily:'DejaVu Sans',overflow:'hidden'}}>
+              <Audio src={staticFile('voice.mp3')}/>
+              <AbsoluteFill style={{background:'radial-gradient(ellipse at '+(35+12*Math.sin(f/45))+'% 38%, #203e70, transparent 65%)'}}/>
+              {Array.from({length:16},(_,i)=><div key={i} style={{position:'absolute',left:(i%4)*300+35*Math.sin(f/60+i),top:200+Math.floor(i/4)*350,width:5,height:5,background:'#63a5ff',opacity:.5}}/>)}
+              <div style={{position:'absolute',top:150,left:90,right:90,height:7,background:'#27354d'}}><div style={{height:7,width:clamp(f,0,450,0,100)+'%',background:'#388bff'}}/></div>
+              <div style={{position:'absolute',top:460,left:90,right:90,height:440,transform:'translateY('+((1-p)*100)+'px) scale('+(0.9+0.1*p)+')',opacity:p,border:'3px solid #388bff',borderRadius:42,background:'#17253d',boxShadow:'0 0 90px #388bff55',display:'flex',alignItems:'center',justifyContent:'center',direction:'rtl'}}>
+                {s===0?<div style={{fontSize:60,color:'#9ac6ff'}}>فكرة ← فيديو</div>:s===1?Array.from({length:4},(_,i)=><div key={i} style={{position:'absolute',width:220,height:100,borderRadius:20,background:i%2?'#a855f7':'#388bff',transform:'translate('+((i%2)*180-90)+'px,'+(Math.floor(i/2)*130-65+10*Math.sin(f/12+i))+'px)'}}/>):<div style={{fontSize:110,color:'#75b4ff'}}>▶</div>}
+              </div>
+              <div style={{position:'absolute',top:1050,left:50,right:50,textAlign:'center',direction:'rtl',fontSize:76,fontWeight:700,opacity:p}}>{title}</div>
+              <div style={{position:'absolute',top:1190,left:50,right:50,textAlign:'center',direction:'rtl',fontSize:42,color:'#a8caff'}}>{sub}</div>
+            </AbsoluteFill>
+          };
+          const Root=()=> <Composition id="Promo" component={Film} durationInFrames={450} fps={30} width={1080} height={1920}/>;
+          registerRoot(Root);
+          EOF
+      - name: Generate Arabic narration
+        run: |
+          python -m pip install edge-tts
+          edge-tts --voice ar-SA-HamedNeural --text 'تخيّل أن تصنع فيديو كاملًا من جملة واحدة. تتحول الفكرة إلى عناصر متحركة، ثم إلى فيديو متكامل. منتج من جملة.' --write-media /tmp/promo/public/voice.mp3
+      - name: Render
+        run: |
+          cd /tmp/promo
+          npx remotion render index.jsx Promo /tmp/promo.mp4 --codec=h264 --pixel-format=yuv420p --concurrency=2
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of json /tmp/promo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-sentence-promo
+          path: /tmp/promo.mp4
